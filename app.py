@@ -107,6 +107,7 @@ body { background: radial-gradient(ellipse at 12% 0%, #143f75 0%, transparent 48
 .nx-header {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 18px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#318aff,#243c5e 48%,#ed3d56) 1;}
 .nx-brand {display:flex;align-items:center;gap:12px;}
 .nx-mark {display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#1568da 0%,#17375a 54%,#b5203e 100%);border:1px solid #768fba;box-shadow:0 6px 22px #0005;flex:none;}
+.nx-mark svg {width:100%;height:100%;display:block;}
 .nx-brand strong {display:block;color:#eff6ff;font-size:20px;letter-spacing:-.04em;}
 .nx-brand small {color:#a9c2dd;font-size:12px;letter-spacing:.04em;}
 .nx-badge {display:flex;align-items:center;gap:7px;border:1px solid #335272;background:#132640;border-radius:50px;padding:8px 12px;font-size:12px;color:#accff8;white-space:nowrap;}
@@ -148,10 +149,7 @@ footer {opacity:.85;color:#a6b9d2 !important;}
 HEADER = """
 <header class="nx-header">
   <div class="nx-brand"><span class="nx-mark" aria-hidden="true">
-    <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
-     <path d="M9 29V11l22 18V11" stroke="#ecf6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-     <circle cx="9" cy="11" r="3" fill="#82d9ff"/><circle cx="31" cy="29" r="3" fill="#82d9ff"/>
-    </svg></span><div><strong>Nexus AI</strong><small>Inteligencia artificial propia</small></div>
+    """ + (ROOT/"nexus-logo.svg").read_text(encoding="utf-8") + """</span><div><strong>Nexus AI</strong><small>Inteligencia artificial propia</small></div>
   </div>
   <span class="nx-badge"><i aria-hidden="true"></i> 0.1 experimental</span>
 </header>
@@ -176,4 +174,4 @@ with gr.Blocks(title="Nexus AI",analytics_enabled=False) as demo:
 if __name__=="__main__":
     demo.queue(default_concurrency_limit=1,max_size=16).launch(
         server_name="0.0.0.0",server_port=int(os.getenv("PORT","7860")),
-        theme=NEXUS_THEME,css=NEXUS_CSS)
+        theme=NEXUS_THEME,css=NEXUS_CSS,favicon_path=ROOT/"nexus-logo.svg",footer_links=[])

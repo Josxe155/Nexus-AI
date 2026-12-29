@@ -13,6 +13,6 @@ def main():
         raise SystemExit("El modelo compacto no supera los criterios de demostración")
     api=HfApi(token=token);repo="Josue155/Nexus-AI"
     api.repo_info(repo_id=repo,repo_type="space",revision="main")
-    result=api.upload_folder(repo_id=repo,repo_type="space",revision="main",folder_path=str(root),allow_patterns=["README.md","DATA_SOURCES.md","app.py","requirements*.txt","nexus_ai/*.py","train*.py","prepare_corpus.py","stream_corpus.py","evaluate_lm.py","publish*.py","data/demo.jsonl","tests/*.py","models/nexus-mini/*.json","models/nexus-mini/model.safetensors","reports/mini-release.json"],commit_message="Nexus AI 0.1 experimental: modelo CPU entrenado desde cero")
+    result=api.upload_folder(repo_id=repo,repo_type="space",revision="main",folder_path=str(root),allow_patterns=["README.md","DATA_SOURCES.md","app.py","nexus-logo.svg","requirements*.txt","nexus_ai/*.py","train*.py","prepare_corpus.py","stream_corpus.py","evaluate_lm.py","publish*.py","data/demo.jsonl","tests/*.py","models/nexus-mini/*.json","models/nexus-mini/model.safetensors","reports/mini-release.json"],commit_message="Nexus AI 0.1 experimental: modelo CPU entrenado desde cero")
     print("Publicación:",result.commit_url)
 if __name__=="__main__":main()

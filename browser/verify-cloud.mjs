@@ -8,4 +8,5 @@ assert.throws(()=>validateHistory({chats:Array(36).fill(history.chats[0])}));
 assert.throws(()=>validateHistory({chats:[{...history.chats[0],turns:[{user:"X".repeat(4001),assistant:""}]}]}));
 assert.throws(()=>validateHistory({chats:[{...history.chats[0],turns:[{user:"a",assistant:1}]}]}));
 assert.equal(validateHistory({chats:[{...history.chats[0],turns:[{user:"a",assistant:"",status:"pending"}]}]}).chats[0].turns[0].status,"empty");
-console.log("7/7 pruebas de validación de historial");
+assert.equal(validateHistory({chats:[{...history.chats[0],archived:true}]}).chats[0].archived,true);
+console.log("8/8 pruebas de validación de historial");

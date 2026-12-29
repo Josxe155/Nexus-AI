@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {preferences,applyDictionary,reduceSensitive} from "./settings.mjs";
+const p=preferences();
+p.dictionary=[{from:"Nexos",to:"Nexus"}];
+assert.equal(applyDictionary("Hola Nexos"),"Hola Nexus");
+assert.equal(applyDictionary("Hola mundo"),"Hola mundo");
+assert.equal(applyDictionary("Nexos, Nexos"),"Nexus, Nexus");
+assert.equal(reduceSensitive("Explica la fotosíntesis."),false);
+assert.equal(reduceSensitive("contenido sexual explícito"),true);
+assert.equal(p.voiceLang,"es-ES");
+assert.equal(p.dictationHistory,false);
+console.log("7/7 comprobaciones de preferencias y filtros locales");

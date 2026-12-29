@@ -1,7 +1,7 @@
-// Browser fixtures, not a test of real external OAuth credentials.
+// Browser fixtures: no external OAuth login or deletion.
 const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 (async()=>{let options={headless:true};try{const sp=(await import("@sparticuz/chromium")).default;options={...options,executablePath:await sp.executablePath(),args:sp.args};}catch{}const b=await chromium.launch(options);
-const fakeCloud=`let current=null;const auth={onAuthStateChanged(a,fn){fn(current)},updateProfile:async(u,d)=>Object.assign(u,d)};const a={get currentUser(){return current}};export async function connect(){return {a,auth}};export async function login(method){current={uid:"test-"+method,displayName:"Cuenta de prueba",email:"test@example.invalid",emailVerified:true,providerData:[{providerId:method+".com"}]};return current};export async function logout(){current=null};export async function emailLogin(){return login("email")};export async function linkProvider(){};export async function resetPassword(){};export async function resendVerification(){};export async function saveHistory(){};export async function loadHistory(){return null};export async function eraseHistory(){}`;
+const fakeCloud=`let current=null;const auth={onAuthStateChanged(a,fn){fn(current)},updateProfile:async(u,d)=>Object.assign(u,d)};const a={get currentUser(){return current}};export async function connect(){return {a,auth}};export async function login(method){current={uid:"test-"+method,displayName:"Cuenta de prueba",email:"test@example.invalid",emailVerified:true,providerData:[{providerId:method+".com"}]};return current};export async function logout(){current=null};export async function emailLogin(){return login("email")};export async function linkProvider(){};export async function resetPassword(){};export async function resendVerification(){};export async function saveHistory(){};export async function loadHistory(){return null};export async function eraseHistory(){};export async function activeConnections(){return [Date.now()]};export async function deleteIdentityAccount(){current=null}`;
 for(const [w,h] of [[320,640],[390,844],[768,1024],[1280,900],[1440,900]]){
  const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:"block"});const p=await c.newPage();const errors=[];p.on("pageerror",e=>errors.push(e.message));p.on("dialog",d=>d.accept());
  await c.route("**/*",route=>{const u=new URL(route.request().url());if(u.hostname!=="nexus-test.web.app")return route.abort();const n=u.pathname.slice(1)||"index.html";if(n==="cloud.mjs")return route.fulfill({contentType:"text/javascript",body:fakeCloud});const f=path.resolve("dist-firebase",n);if(!f.startsWith(path.resolve("dist-firebase")+path.sep)||!fs.existsSync(f))return route.fulfill({status:404,body:"missing"});const type=n.endsWith(".mjs")||n.endsWith(".js")?"text/javascript":n.endsWith(".html")?"text/html":n.endsWith(".css")?"text/css":n.endsWith(".json")?"application/json":n.endsWith(".svg")?"image/svg+xml":"application/octet-stream";return route.fulfill({contentType:type,body:fs.readFileSync(f)});});
@@ -17,6 +17,17 @@ for(const [w,h] of [[320,640],[390,844],[768,1024],[1280,900],[1440,900]]){
   await fit(sec);await p.getByRole("button",{name:"Volver",exact:true}).click();
  }
  const search=p.getByRole("searchbox",{name:"Buscar en Configuración"});await search.fill("privacidad");assert.equal(await p.locator(".settings-menu .screen-row:visible").count(),1);await search.fill("");
+ await p.locator(".settings-menu .screen-row").filter({hasText:"Historial y datos"}).first().click();
+ await p.getByRole("button",{name:/Archivar el historial del chat/}).click();
+ await p.getByRole("button",{name:/Ver chats archivados/}).click();
+ await p.getByRole("button",{name:/12\+8/}).click();
+ await p.getByRole("button",{name:"Volver",exact:true}).click();await p.getByRole("button",{name:"Volver",exact:true}).click();
+ await p.locator(".settings-menu .screen-row").filter({hasText:"General"}).first().click();await p.getByLabel("Apariencia").selectOption("light");assert.equal(await p.locator("html").getAttribute("data-theme"),"light");await p.getByLabel("Apariencia").selectOption("dark");await p.getByRole("button",{name:"Volver",exact:true}).click();
+ 
+ await p.getByRole("button",{name:"Volver",exact:true}).click();
+ if(w<875)await p.getByRole("button",{name:"Abrir menú"}).click();
+ await p.getByRole("button",{name:"12+8",exact:true}).click();
+ if(w<875)await p.getByRole("button",{name:"Más",exact:true}).last().click();else await p.getByRole("button",{name:"Configuración",exact:true}).click();
  await p.getByRole("button",{name:"Cambiar de cuenta Elegir otro inicio de sesión"}).click();await p.getByRole("button",{name:"Continuar con Google"}).click();await p.getByText("Cuéntanos sobre ti.",{exact:true}).waitFor();await fit("profile");
  await p.getByRole("button",{name:"Empezar a chatear"}).click();await p.getByRole("button",{name:"No permitir"}).click();await p.getByText("¿En qué puedo ayudarte?",{exact:true}).waitFor();assert.equal(await p.getByText("12 + 8 = 20.",{exact:true}).count(),0);
  if(w<875){await p.getByRole("button",{name:"Abrir menú"}).click();await p.getByRole("button",{name:"Mi cuenta"}).click();}else await p.getByRole("button",{name:"Mi cuenta"}).click();

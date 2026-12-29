@@ -80,7 +80,7 @@ export function validateHistory(value){
    if(typeof t.user!=="string"||t.user.length>4000||typeof t.assistant!=="string"||t.assistant.length>16000)throw Error("Mensaje inválido.");
    return {user:t.user,assistant:t.assistant,status:t.status==="pending"?"empty":(["done","empty","stopped"].includes(t.status)?t.status:"empty"),...(t.tool?{tool:String(t.tool).slice(0,40)}:{}),...(t.feedback==="like"||t.feedback==="dislike"?{feedback:t.feedback}:{})};
   });
-  return {id:c.id,title:c.title,created:Number.isFinite(c.created)?c.created:0,turns};
+  return {id:c.id,title:c.title,created:Number.isFinite(c.created)?c.created:0,turns,...(c.archived===true?{archived:true}:{})};
  });
  return {chats,currentId:seen.has(value.currentId)?value.currentId:null};
 }
@@ -99,4 +99,33 @@ export async function loadHistory(){
 export async function eraseHistory(){
  const c=await connect(),user=c.a.currentUser;if(!user)throw Error("Inicia sesión con Google.");
  await c.fs.deleteDoc(c.fs.doc(c.f,"users",user.uid,"private","history"));
+}
+
+export async function activeConnections(){const c=await connect(),u=c.a.currentUser;if(!u)throw Error("Inicia sesión.");const snapshot=await c.db.get(c.db.ref(c.d,"presence/"+u.uid+"/connections"));return Object.values(snapshot.val()||{}).map(x=>Number(x.connectedAt)).filter(Number.isFinite).sort((a,b)=>b-a);}
+// Account deletion is an explicit user action. Reauthenticate first; if the
+// identity deletion fails, restore the prior backup whenever still signed in.
+export async function deleteIdentityAccount(method,password){
+ const c=await connect(),u=c.a.currentUser;if(!u)throw Error("Inicia sesión.");
+ if(!u.providerData.some(x=>x.providerId===method))throw Error("Método no vinculado.");
+ if(method==="password"){
+  if(!u.email||!password)throw Error("Introduce tu contraseña.");
+  await c.auth.reauthenticateWithCredential(u,c.auth.EmailAuthProvider.credential(u.email,password));
+ }else{
+  const provider=method==="google.com"?new c.auth.GoogleAuthProvider():method==="github.com"?new c.auth.GithubAuthProvider():method==="facebook.com"?new c.auth.FacebookAuthProvider():null;
+  if(!provider)throw Error("Método no compatible.");
+  await c.auth.reauthenticateWithPopup(u,provider);
+ }
+ const target=c.fs.doc(c.f,"users",u.uid,"private","history");
+ const data=await c.fs.getDocFromServer(target);
+ if(data.exists())await c.fs.deleteDoc(target);
+ try{
+  if(presenceStop){await presenceStop();presenceStop=null;}
+  const connections=c.db.ref(c.d,"presence/"+u.uid+"/connections");
+  const active=await c.db.get(connections);
+  await Promise.all(Object.keys(active.val()||{}).map(id=>c.db.remove(c.db.ref(c.d,"presence/"+u.uid+"/connections/"+id))));
+  await c.auth.deleteUser(u);
+ }catch(error){
+  if(data.exists()&&c.a.currentUser?.uid===u.uid)try{await c.fs.setDoc(target,{payload:data.data().payload,updatedAt:c.fs.serverTimestamp()});}catch{throw Error("No se pudo terminar la eliminación ni restaurar la copia. Conserva el historial local y solicita ayuda.");}
+  throw error;
+ }
 }

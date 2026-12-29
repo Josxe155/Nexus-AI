@@ -64,3 +64,5 @@ python app.py
 ```
 
 La primera edición tiene pesos propios y un tokenizador BPE entrenado sobre ejemplos originales. El criterio de publicar como experimento no equivale a aprobar la puerta de calidad de v2. Los checkpoints definitivos siguen sujetos a la evaluación general.
+
+El entrenamiento de la edición 0.1 se hizo exclusivamente en CPU. El Space existente está configurado en la modalidad gratuita ZeroGPU; su servidor utiliza la GPU temporal únicamente para inferencia dentro de la cuota gratuita. La aplicación local conserva la ruta CPU. No se contrata hardware de pago.

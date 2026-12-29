@@ -5,12 +5,13 @@ import {createHash,randomBytes,timingSafeEqual} from "node:crypto";
 import {readFile,stat} from "node:fs/promises";
 import {resolve,sep,extname} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
-import {LLM_MODELS,modelStatus,runLLM} from "./llm.mjs";
+import {LLM_MODELS,modelStatus,visionStatus,validateImageBytes,runLLM} from "./llm.mjs";
 import {imageStatus,runImage} from "./image.mjs";
+import {INSTALL_IDS,installLocalModel} from "./install-model.mjs";
 import {voiceStatus,runVoice} from "./voice.mjs";
 const ROOT=fileURLToPath(new URL("../dist-firebase/",import.meta.url));
 const HASH=v=>createHash("sha256").update(v).digest();
-const MAX_JSON=48*1024,MAX_AUDIO=4*1024*1024;
+const MAX_JSON=48*1024,MAX_AUDIO=4*1024*1024,MAX_VISION=2_100_000;
 const ALLOWED=new Set(["https://nexus-ia-web.web.app","https://nexus-ia-web.firebaseapp.com"]);
 const mime={".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json",".safetensors":"application/octet-stream"};
 export const generatePairingKey=()=>"nexus_models_"+randomBytes(32).toString("base64url");
@@ -31,12 +32,12 @@ async function body(req,limit){
  const chunks=[];let size=0;for await(const c of req){size+=c.length;if(size>limit)throw new HttpError(413,"Solicitud demasiado grande.");chunks.push(c);}
  return Buffer.concat(chunks);
 }
-async function jsonBody(req){
+async function jsonBody(req,limit=MAX_JSON){
  if(!/^application\/json(?:\s*;|$)/i.test(req.headers["content-type"]||""))throw new HttpError(415,"Se requiere JSON.");
- try{return JSON.parse((await body(req,MAX_JSON)).toString("utf8"));}catch(e){if(e instanceof HttpError)throw e;throw new HttpError(400,"JSON inválido.");}
+ try{return JSON.parse((await body(req,limit)).toString("utf8"));}catch(e){if(e instanceof HttpError)throw e;throw new HttpError(400,"JSON inválido.");}
 }
 const errText=e=>e?.status?e.message:"El motor no completó la solicitud. Revisa su terminal y los archivos del modelo.";
-export function createModelServer({key=generatePairingKey(),root=ROOT,adapters={llm:runLLM,image:runImage,voice:runVoice},statusAdapters={llm:modelStatus,image:imageStatus,voice:voiceStatus}}={}){
+export function createModelServer({key=generatePairingKey(),root=ROOT,adapters={llm:runLLM,image:runImage,voice:runVoice,install:installLocalModel},statusAdapters={llm:modelStatus,vision:()=>process.env.NEXUS_EXPERIMENTAL_VISION==="1"?visionStatus():{available:false},image:imageStatus,voice:voiceStatus}}={}){
  if(typeof key!=="string"||!/^[-_A-Za-z0-9]{32,120}$/.test(key))throw Error("Clave de emparejamiento inválida.");
  const secret=HASH(key);let running=false;
  const server=http.createServer({requestTimeout:15000,headersTimeout:5000,keepAliveTimeout:2000,maxHeaderSize:8192},async(req,res)=>{
@@ -57,26 +58,44 @@ export function createModelServer({key=generatePairingKey(),root=ROOT,adapters={
   if(!timingSafeEqual(HASH(typeof auth==="string"&&auth.startsWith("Bearer ")?auth.slice(7):""),secret))return send(401,{error:"Clave del motor local requerida."});
   if(req.method==="GET"&&url.pathname==="/v1/models"){
    const data=await Promise.all(modelIds().map(async id=>({id,kind:"text",...boolStatus(await statusAdapters.llm(id))})));
-   data.push({id:"nexus-vision-pro",kind:"image",...boolStatus(await statusAdapters.image())},{id:"nexus-live-whisper",kind:"voice",...boolStatus(await statusAdapters.voice())});
+   data.push({id:"nexus-astrion-vision",kind:"vision",...boolStatus(await (statusAdapters.vision?.()??{available:false}))},{id:"nexus-vision-pro",kind:"image",...boolStatus(await statusAdapters.image())},{id:"nexus-live-whisper",kind:"voice",...boolStatus(await statusAdapters.voice())});
    // No local filesystem paths or private error detail in the listing.
    return send(200,{data:data.map(m=>({id:m.id,kind:m.kind,available:m.available===true})),runtime:"nexus-local-models",version:1});
   }
-  if(req.method!=="POST"||!["/v1/chat","/v1/image","/v1/voice"].includes(url.pathname))return send(404,{error:"Ruta no disponible."});
+  if(req.method!=="POST"||!["/v1/chat","/v1/analyze-image","/v1/image","/v1/voice","/v1/install"].includes(url.pathname))return send(404,{error:"Ruta no disponible."});
   if(running)return send(429,{error:"Hay otro modelo ejecutándose. Espera o detén la tarea."});
   running=true;
   const controller=new AbortController(),disconnect=()=>controller.abort();
   res.once("close",disconnect);
   try{
-   if(url.pathname==="/v1/chat"){
-    const input=await jsonBody(req);
-    if(!modelIds().includes(input?.model))throw new HttpError(400,"Modelo no reconocido.");
-    const messages=validateMessages(input.messages);
-    if(!boolStatus(await statusAdapters.llm(input.model))?.available)throw new HttpError(409,"Instala el modelo y el motor local antes de seleccionarlo.");
+   if(url.pathname==="/v1/install"){
+    const input=await jsonBody(req,2048);
+    if(!input||typeof input!=="object"||Array.isArray(input)||Object.keys(input).some(k=>!["model","acceptLicense"].includes(k))||!INSTALL_IDS.includes(input.model))throw new HttpError(400,"Modelo no instalable.");
+    if(input.model==="nexus-vision-pro"&&input.acceptLicense!==true)throw new HttpError(400,"Se requiere aceptar la licencia CreativeML Open RAIL-M.");
+    if(typeof adapters.install!=="function")throw new HttpError(409,"Actualiza el motor local para instalar desde Nexus.");
+    res.writeHead(200,{...headers,"Content-Type":"application/x-ndjson; charset=utf-8","X-Accel-Buffering":"no"});res.flushHeaders();
+    const emit=(type,obj={})=>{if(!res.destroyed&&!res.writableEnded)res.write(JSON.stringify({type,...obj})+"\n");};
+    try{
+     const answer=await adapters.install({id:input.model,acceptLicense:input.acceptLicense===true,signal:controller.signal,onStatus:text=>emit("status",{text:String(text).slice(0,150)})});
+     if(!controller.signal.aborted){emit("done",{answer:String(answer).slice(0,200)});res.end();}
+    }catch(e){if(!controller.signal.aborted){emit("error",{text:"No se completó la instalación. Comprueba Python, el espacio y la conexión."});res.end();}}
+   }else if(url.pathname==="/v1/chat"||url.pathname==="/v1/analyze-image"){
+    const visual=url.pathname==="/v1/analyze-image",input=await jsonBody(req,visual?MAX_VISION:MAX_JSON);
+    const model=visual?"nexus-astrion":input?.model;
+    if(!modelIds().includes(model))throw new HttpError(400,"Modelo no reconocido.");
+    let imageBytes;let messages;
+    if(visual){
+     if(typeof input?.prompt!=="string"||!input.prompt.trim()||input.prompt.length>800||typeof input.image!=="string"||input.image.length>2_000_000||!/^[A-Za-z0-9+/]+={0,2}$/.test(input.image))throw new HttpError(400,"Envía una imagen PNG y una pregunta válida.");
+     try{imageBytes=validateImageBytes(Buffer.from(input.image,"base64"));}catch(e){throw new HttpError(400,e.message);}
+     messages=validateMessages([{role:"user",content:input.prompt.trim()}]);
+     if(!boolStatus(await (statusAdapters.vision?.()??{available:false}))?.available)throw new HttpError(409,"Instala Astrion y su proyector visual.");
+    }else messages=validateMessages(input.messages);
+    if(!boolStatus(await statusAdapters.llm(model))?.available)throw new HttpError(409,"Instala el modelo y el motor local antes de seleccionarlo.");
     res.writeHead(200,{...headers,"Content-Type":"application/x-ndjson; charset=utf-8","X-Accel-Buffering":"no"});res.flushHeaders();
     const emit=(type,obj={})=>{if(!res.destroyed&&!res.writableEnded)res.write(JSON.stringify({type,...obj})+"\n");};
     emit("status",{text:"Cargando modelo preentrenado en el dispositivo…"});
     try{
-     const answer=await adapters.llm({modelId:input.model,messages,signal:controller.signal,onToken:text=>emit("token",{text:String(text).slice(0,16000)}),maxTokens:384});
+     const answer=await adapters.llm({modelId:model,messages,...(imageBytes?{imageBytes}:{}),signal:controller.signal,onToken:text=>emit("token",{text:String(text).slice(0,16000)}),maxTokens:visual?192:384,...(model==="nexus-astrion"?{contextSize:visual?1024:2048}:{})});
      if(!controller.signal.aborted){emit("done",{answer:String(answer||"").slice(0,16000)});res.end();}
     }catch(e){if(!controller.signal.aborted){emit("error",{text:errText(e)});res.end();}}
    }else if(url.pathname==="/v1/image"){

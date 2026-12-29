@@ -25,9 +25,9 @@ export async function refreshModelEngine(signal){
  if(d.runtime!=="nexus-local-models"||!Array.isArray(d.data))throw Error("Motor no reconocido.");
  cache=d.data.map(m=>({id:String(m.id),available:m.available===true}));return cache;
 }
-export async function generateLocalText({model,messages,signal,onToken=()=>{},onStatus=()=>{}}){
+async function generateStream(path,data,{signal,onToken=()=>{},onStatus=()=>{}}={}){
  if(!pairingKey)throw Error("Conecta el motor local en Seleccionar modelo.");
- const r=await req("/v1/chat",{method:"POST",body:JSON.stringify({model,messages}),signal});
+ const r=await req(path,{method:"POST",body:JSON.stringify(data),signal});
  if(!r.body)throw Error("No se recibió una respuesta del motor.");
  const reader=r.body.getReader(),decoder=new TextDecoder();let remainder="",answer="",complete=false;
  const line=s=>{if(!s.trim())return;const e=JSON.parse(s);if(e.type==="token")onToken(String(e.text||""));else if(e.type==="status")onStatus(String(e.text||""));else if(e.type==="error")throw Error(String(e.text||"Error del modelo."));else if(e.type==="done"){complete=true;answer=String(e.answer||"");}};
@@ -36,6 +36,19 @@ export async function generateLocalText({model,messages,signal,onToken=()=>{},on
   remainder+=decoder.decode();if(remainder.trim())line(remainder);if(!complete)throw Error("La conexión con el motor se interrumpió.");
   return answer;
  }finally{try{await reader.cancel();}catch{}reader.releaseLock();}
+}
+export function installLocalModel({model,acceptLicense,signal,onStatus}){return generateStream("/v1/install",{model,acceptLicense},{signal,onStatus});}
+export function generateLocalText({model,messages,signal,onToken,onStatus}){return generateStream("/v1/chat",{model,messages},{signal,onToken,onStatus});}
+export function analyzeLocalImage({prompt,image,signal,onToken,onStatus}){return generateStream("/v1/analyze-image",{prompt,image},{signal,onToken,onStatus});}
+export async function prepareAnalysisImage(file){
+ if(!file||file.size>12*1024*1024||!["image/png","image/jpeg","image/webp"].includes(file.type))throw Error("Elige una imagen PNG, JPEG o WebP de hasta 12 MB.");
+ const bitmap=await createImageBitmap(file);
+ try{
+  const scale=Math.min(1,512/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext("2d",{alpha:false});ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const url=canvas.toDataURL("image/png");const value=url.split(",")[1];if(!value||value.length>2_000_000)throw Error("La imagen sigue siendo demasiado grande.");return value;
+ }finally{bitmap.close();}
 }
 export async function generateLocalImage(prompt,signal){
  const r=await req("/v1/image",{method:"POST",body:JSON.stringify({prompt}),signal});const data=await r.json();

@@ -1,9 +1,9 @@
-import {generateLocalText} from "./local-model-client.mjs?v=20";
+import {generateLocalText} from "./local-model-client.mjs?v=21";
 import {setupDot} from "./dot.mjs?v=19";
-import {setupSettings,preferences,selectedModel,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=20";
+import {setupSettings,preferences,selectedModel,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=21";
 import {calculate} from "./tools.mjs";
 import {summarizeText} from "./creative.mjs?v=19";
-import {generationOptions} from "./model-catalog.mjs?v=20";
+import {generationOptions} from "./model-catalog.mjs?v=21";
 import {makeIcon,refreshStaticIcons,decorateMoreIcons} from "./icons.mjs?v=19";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
 const STORAGE="nexus-ai-chats-v2",MAX_CHATS=35,MAX_TURNS=80,MAX_CONTEXT_TURNS=12;

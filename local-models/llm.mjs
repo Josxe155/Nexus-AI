@@ -50,55 +50,27 @@ function modelFile(modelDir, name, expectedSize) {
   } catch { return null; }
   finally { if(fd!==undefined) closeSync(fd); }
 }
-// Meta weights are not distributed by us. Check bounded GGUF metadata so
-// unrelated architectures cannot masquerade as the requested Llama profile.
-// Metadata can be forged; this does NOT replace verifying source/licence/hash.
-function matchesMetaProfile(file){
-  let fd;
-  try{
-    fd=openSync(file,'r');
-    const buffer=Buffer.alloc(Math.min(statSync(file).size,8*1024*1024));
-    const end=readSync(fd,buffer,0,buffer.length,0);let pos=4;
-    const take=n=>{if(!Number.isSafeInteger(n)||n<0||pos+n>end)throw Error('GGUF metadata exceeds limit');const at=pos;pos+=n;return at;};
-    const u32=()=>buffer.readUInt32LE(take(4));
-    const u64=()=>{const n=buffer.readBigUInt64LE(take(8));if(n>BigInt(Number.MAX_SAFE_INTEGER))throw Error('GGUF metadata value exceeds limit');return Number(n);};
-    const str=(read=true)=>{const n=u64();const at=take(n);return read?buffer.toString('utf8',at,at+n):null;};
-    const numericSizes={0:1,1:1,2:2,3:2,4:4,5:4,6:4,7:1,10:8,11:8,12:8};
-    const value=(type,read)=>{
-      if(type===8)return str(read);
-      if(type===9){const item=u32(),n=u64();if(item===8){if(n>500000)throw Error('GGUF array limit');for(let j=0;j<n;j++)str(false);}else{const unit=numericSizes[item];if(!unit)throw Error('GGUF unsupported array');take(n*unit);}return null;}
-      const n=numericSizes[type];if(!n)throw Error('GGUF unknown value type');
-      const at=take(n);if(!read)return null;
-      if(type===4)return buffer.readUInt32LE(at);
-      if(type===10){const x=buffer.readBigUInt64LE(at);return x<=BigInt(Number.MAX_SAFE_INTEGER)?Number(x):null;}
-      return null;
-    };
-    const version=u32();if(version!==2&&version!==3)return false;
-    u64();const count=u64();if(count<1||count>4096)return false;
-    const want=new Set(['general.architecture','general.name','general.basename','general.version','general.finetune','general.size_label','llama.block_count','llama.embedding_length','llama.attention.head_count','llama.attention.head_count_kv','llama.context_length']);
-    const meta={};
-    const compatible=()=>{
-      const identity=[meta['general.name'],meta['general.basename'],meta['general.version'],meta['general.finetune'],meta['general.size_label']].filter(Boolean).join(' ').toLowerCase();
-      return meta['general.architecture']==='llama'&&meta['llama.block_count']===32&&meta['llama.embedding_length']===4096&&
-        meta['llama.attention.head_count']===32&&meta['llama.attention.head_count_kv']===8&&meta['llama.context_length']>=131072&&
-        /llama/.test(identity)&&/3[. _-]1(?:\D|$)/.test(identity)&&/\b8\s*b\b/.test(identity)&&/instruct/.test(identity);
-    };
-    for(let i=0;i<count;i++){
-      const k=str(),type=u32(),v=value(type,want.has(k));
-      if(want.has(k))meta[k]=v;
-      if(compatible())return true;
-    }
-    return false;
-  }catch{return false;}finally{if(fd!==undefined)closeSync(fd);}
-}
 export function modelStatus(modelId,{modelDir=DEFAULT_DIR,binary=DEFAULT_BINARY}={}) {
   const model=LLM_MODELS[modelId];
   if(!model) return {available:false,reason:'Modelo LLM desconocido.'};
   const exe=executablePath(binary), file=modelFile(modelDir,model.filename,model.size);
   if(!exe) return {available:false,reason:'Falta llama-server de llama.cpp.',modelId,missing:'binary'};
-  if(!file) return {available:false,reason:model.userProvided?'Falta el GGUF obtenido legítimamente por el usuario.':'Faltan los pesos GGUF completos; descarga y valida el modelo.',modelId,missing:'weights'};
-  if(model.userProvided&&!matchesMetaProfile(file))return {available:false,reason:'Los metadatos GGUF no identifican Llama 3.1 8B Instruct. Obtén el modelo permitido de una fuente legítima.',modelId,missing:'metadata'};
+  if(!file) return {available:false,reason:'Faltan los pesos GGUF completos; descarga y valida el modelo.',modelId,missing:'weights'};
   return {available:true,modelId};
+}
+export function visionStatus(modelId="nexus-astrion",{modelDir=DEFAULT_DIR,binary=DEFAULT_BINARY}={}){
+ const status=modelStatus(modelId,{modelDir,binary}),model=LLM_MODELS[modelId];
+ if(!status.available)return status;
+ if(!model?.vision||!modelFile(modelDir,model.vision.filename,model.vision.size))return {available:false,reason:"Falta el proyector visual verificado.",modelId,missing:"projector"};
+ return {available:true,modelId};
+}
+export function validateImageBytes(bytes){
+ if(!(bytes instanceof Uint8Array)||bytes.length<33||bytes.length>1_500_000)throw Error("Imagen PNG inválida.");
+ const b=Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ if(!b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||b.readUInt32BE(8)!==13||b.toString("ascii",12,16)!=="IHDR")throw Error("Imagen PNG inválida.");
+ const w=b.readUInt32BE(16),h=b.readUInt32BE(20);
+ if(!w||!h||w>768||h>768)throw Error("La imagen debe medir hasta 768 píxeles por lado.");
+ return b;
 }
 function abortError(signal) { return signal?.reason instanceof Error ? signal.reason : new DOMException('Operación cancelada.','AbortError'); }
 // Verify a pinned download before passing it to the native parser. A successful
@@ -130,7 +102,7 @@ function ephemeralPort() {
     });
   });
 }
-function messagesFor(model,messages) {
+function messagesFor(model,messages,imageBytes) {
   if(!Array.isArray(messages)||!messages.length||messages.length>128) throw new Error('Conversación no válida.');
   const clean=[];let total=0;
   for(const m of messages) {
@@ -141,18 +113,19 @@ function messagesFor(model,messages) {
   if(clean.at(-1).role!=='user') throw new Error('La conversación debe terminar con un mensaje del usuario.');
   // Qwen3-Instruct-2507 is non-thinking; do not insert /think or force a
   // custom chat template. llama.cpp applies the exact GGUF chat template.
+  if(imageBytes){if(!model.vision)throw Error("Este modelo no admite visión.");const b=validateImageBytes(imageBytes);const last=clean.at(-1);last.content=[{type:"text",text:last.content},{type:"image_url",image_url:{url:"data:image/png;base64,"+b.toString("base64")}}];}
   return clean;
 }
 let running=false;
 export async function runLLM({
-  modelId,messages,signal,onToken=()=>{},modelDir=DEFAULT_DIR,binary=DEFAULT_BINARY,
+  modelId,messages,imageBytes,signal,onToken=()=>{},modelDir=DEFAULT_DIR,binary=DEFAULT_BINARY,
   maxTokens=512,contextSize=4096,startupTimeoutMs=180000,generationTimeoutMs=300000,threads
 }={}) {
   if(running) throw new Error('Hay otro modelo local ejecutándose.');
-  const model=LLM_MODELS[modelId], status=modelStatus(modelId,{modelDir,binary});
+  const model=LLM_MODELS[modelId], status=imageBytes?visionStatus(modelId,{modelDir,binary}):modelStatus(modelId,{modelDir,binary});
   if(!status.available) throw new Error(status.reason);
   if(signal?.aborted) throw abortError(signal);
-  const input=messagesFor(model,messages);
+  const input=messagesFor(model,messages,imageBytes);
   if(!Number.isSafeInteger(maxTokens)||maxTokens<1||maxTokens>2048) throw new Error('Límite de tokens no válido.');
   if(!Number.isSafeInteger(contextSize)||contextSize<1024||contextSize>8192||maxTokens>=contextSize) throw new Error('Contexto no válido.');
   const cpu=typeof availableParallelism==='function' ? availableParallelism() : 2;
@@ -172,16 +145,20 @@ export async function runLLM({
   };
   try {
     const exe=executablePath(binary), file=modelFile(modelDir,model.filename,model.size);
-    if(!exe||!file||(model.userProvided&&!matchesMetaProfile(file))) throw new Error('El motor o los pesos locales dejaron de estar disponibles.');
+    const projector=imageBytes?modelFile(modelDir,model.vision.filename,model.vision.size):null;
+    if(!exe||!file||(imageBytes&&!projector)) throw new Error('El motor o los pesos locales dejaron de estar disponibles.');
     setDeadline(startupTimeoutMs,'El modelo no terminó de verificarse a tiempo.');
     await verifyPinnedFile(file,model,localAbort.signal);
+    if(projector)await verifyPinnedFile(projector,model.vision,localAbort.signal);
     const port=await ephemeralPort(), secret=randomBytes(32).toString('hex');
     if(localAbort.signal.aborted) throw abortError(localAbort.signal);
     const base='http://127.0.0.1:'+port, headers={Authorization:'Bearer '+secret};
     const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^LLAMA_(?:ARG_|API_KEY)/i.test(k)));
     child=spawn(exe,['--model',file,'--host','127.0.0.1','--port',String(port),'--api-key',secret,
       '--alias',modelId,'--ctx-size',String(contextSize),'--n-gpu-layers','0','--threads',String(workers),
-      '--parallel','1','--batch-size','512','--ubatch-size','128','--jinja','--no-webui'],{shell:false,stdio:['ignore','ignore','ignore'],env,windowsHide:true,cwd:dirname(exe)});
+      '--parallel','1','--batch-size',projector?'128':'512','--ubatch-size',projector?'64':'128','--jinja','--no-webui',
+      ...(model.disableThinking?['--chat-template-kwargs','{"enable_thinking":false}','--reasoning-budget','0','--no-warmup']:[]),
+      ...(projector?['--mmproj',projector,'--no-mmproj-offload','--image-min-tokens','64','--image-max-tokens','512']:[])],{shell:false,stdio:['ignore','ignore','ignore'],env,windowsHide:true,cwd:dirname(exe)});
     exitWait=new Promise(ok=>{
       child.once('error',e=>{childError=e;exited=true;ok();});
       child.once('close',()=>{exited=true;ok();});

@@ -1,6 +1,6 @@
 # Modelos lingüísticos preentrenados locales
 
-Las etiquetas de producto Nexus 6.1, Galact 1.2 Pro y Nexus Meta identifican
+Las etiquetas de producto Nexus 6.1, Galact 1.2 Pro y Nexus Astrion identifican
 integraciones de modelos de terceros, **no** pesos entrenados por Nexus.
 Se ejecutan con [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT), mediante
 el binario nativo `llama-server` en CPU, sin enviar los mensajes a ningún
@@ -10,9 +10,9 @@ proveedor externo.
 | --- | --- | --- | --- |
 | Nexus 6.1 | [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) ([código fuente de Qwen3](https://github.com/QwenLM/Qwen3)) | [Unsloth Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/blob/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf), 2,497,281,120 bytes | Apache-2.0 |
 | Galact 1.2 Pro | [Qwen2.5-Coder-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct) ([código fuente de Qwen2.5-Coder](https://github.com/QwenLM/Qwen2.5-Coder)) | [Qwen Q4_K_M oficial](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/blob/13fb94bfda8c8cf22497dc57b78f391a9acb426a/qwen2.5-coder-7b-instruct-q4_k_m.gguf), 4,683,073,536 bytes | Apache-2.0 |
-| Nexus Meta | [Meta Llama 3.1 8B Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) ([código](https://github.com/meta-llama/llama-models)) | GGUF aportado legítimamente por el usuario como `nexus-meta.gguf`; no se descarga ni se distribuye | Llama 3.1 Community License |
+| Nexus Astrion | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) ([proyecto Qwen](https://github.com/QwenLM/Qwen3.5)) | [Unsloth Q4_K_M](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf), 5.680.522.464 bytes, proyector visual F16 opcional 918.166.080 bytes | Apache-2.0 |
 
-Las revisiones, tamaños y hashes de las dos descargas abiertas aparecen en
+Las revisiones, tamaños y hashes de las tres descargas abiertas aparecen en
 `llm-models.json`. El descargador comprueba SHA-256 de todos los bytes, no
 sobrescribe archivos existentes no verificados y no descarga nada
 automáticamente. Los pesos no deben subirse a GitHub ni Firebase Hosting.
@@ -42,14 +42,16 @@ desde el repositorio oficial y configurar `LLAMA_SERVER` con la ruta absoluta
 del ejecutable. Si deseas guardar los pesos en otro disco, usa
 `NEXUS_LLM_MODEL_DIR` (misma ubicación al descargar y al iniciar el servidor).
 
-Nexus Meta requiere obtener los pesos en virtud de la licencia del usuario,
-incluyendo los requisitos de uso de Meta; no se hace ningún intento de acceder
-a los pesos restringidos. No se garantizan las características de un GGUF
-suministrado por el usuario: se comprueba la identidad indicada por metadatos
-GGUF (arquitectura Llama, configuración 8B, contexto 3.1, nombre Instruct),
-pero los metadatos son modificables y no prueban criptográficamente que se trate
-de los pesos originales. No uses archivos de
-fuentes desconocidas.
+Nexus Astrion utiliza Qwen3.5-9B, un modelo general de texto y visión (la fuente oficial registra 9.653.104.368 parámetros contando el componente visual). Descarga el modelo por separado:
+
+```sh
+python local-models/download-models.py nexus-astrion
+# Opcional: habilita comprensión de imagen:
+python local-models/download-models.py nexus-astrion --vision-only
+```
+
+El motor usa únicamente PNG locales acotados, sin URLs de imágenes externas. El chat utiliza el modo no-thinking y una ventana de contexto ajustada al dispositivo. Astrion Visión experimental usa su proyector F16 verificado cuando se habilita expresamente; nunca se hace pasar un clasificador o un generador de imágenes por un modelo multimodal. Los pesos originales y las conversiones conservan atribución y licencia Apache-2.0.
+
 
 ## Operación
 
@@ -71,6 +73,7 @@ node --test local-models/llm-test.mjs
 # Inferencia real CPU (requiere el motor y los pesos verificados):
 node local-models/llm-smoke.mjs nexus-6-1
 node local-models/llm-smoke.mjs galact-1-2-pro
+node local-models/llm-smoke.mjs nexus-astrion
 ```
 
 Se ha comprobado el flujo real de Qwen3-4B-Instruct-2507 en Linux x64/CPU con
@@ -93,5 +96,22 @@ function double(x) {
 La prueba real recibió 17 actualizaciones acumulativas en 30,1 segundos
 (incluyendo verificación, carga y generación). Un arranque inicial falló
 mientras coincidían otras pruebas de navegador; la prueba final aislada
-funcionó. No se ha verificado inferencia de Llama 3.1 8B porque requiere que
-el usuario aporte pesos legítimamente obtenidos.
+funcionó.
+
+### Astrion: comprobación real
+
+`node local-models/astrion-smoke.mjs text` realizó inferencia real con
+Qwen3.5-9B Q4_K_M en Linux x64/CPU (2 hilos, contexto 1024). Verificó
+5.680.522.464 bytes de pesos y obtuvo correctamente Quito, 133 (19 × 7)
+y `def doble(x): return x * 2`. Recibió 43 actualizaciones de texto
+acumulativo en 66,3 s, incluida la inicialización. Es una prueba funcional,
+no una evaluación exhaustiva de capacidad.
+
+El proyector F16 de 918.166.080 bytes también fue descargado y verificado
+por SHA-256. La inferencia visual no finalizó: llama-server terminó antes
+de cargar el modelo con el proyector en el equipo CPU de prueba, incluso
+al reducir la ventana y los lotes. La interfaz de visión permanece
+experimental y desactivada por defecto; no se declara una prueba visual
+exitosa. Los usuarios con un equipo adecuado pueden probar
+`node local-models/astrion-smoke.mjs vision` y activar voluntariamente
+`NEXUS_EXPERIMENTAL_VISION=1` en el puente local.

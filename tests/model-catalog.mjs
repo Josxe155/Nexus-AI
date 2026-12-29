@@ -30,5 +30,5 @@ assert.equal(rows["nexus-creative"].attrs["aria-pressed"],"true");
 assert.equal(rows["nexus-mini"].attrs["aria-pressed"],"false");
 rows["nexus-mini"].handlers.click();assert.deepEqual(selected,["nexus-mini"]);
 rows["nexus-codex"].handlers.click();assert.equal(codex,1);rows["nexus-vision-mini"].handlers.click();assert.equal(vision,1);
-for(const id of ["nexus-6-1","galact-1-2-pro","nexus-meta"]){assert.equal(rows[id].tag,"button");assert.equal(rows[id].attrs["aria-pressed"],"false");assert.equal(lookupModel(id).kind,"external");rows[id].handlers.click();assert.equal(selected.at(-1),id);}
+for(const id of ["nexus-6-1","galact-1-2-pro","nexus-astrion"]){assert.equal(rows[id].tag,"button");assert.equal(rows[id].attrs["aria-pressed"],"false");assert.equal(lookupModel(id).kind,"external");rows[id].handlers.click();assert.equal(selected.at(-1),id);}
 console.log("Modelo propio, modos, perfiles externos y callbacks: aprobados.");

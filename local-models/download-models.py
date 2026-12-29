@@ -23,10 +23,11 @@ def sha256(path):
 def valid(path,m):
     return (path.is_file() and not path.is_symlink() and path.stat().st_size==m['size']
             and sha256(path)==m['sha256'])
-def download(model_id,directory):
-    m=MODELS[model_id]
-    if m.get('userProvided'):
-        raise SystemExit('Obtén tu propio GGUF con una licencia Meta válida; no se automatiza esta descarga.')
+def download(model_id,directory,projector=False):
+    base=MODELS[model_id]
+    if projector and not base.get("vision"):
+        raise SystemExit("Este modelo no tiene proyector visual.")
+    m={**base,**base["vision"]} if projector else base
     destination=directory/m['filename']
     if valid(destination,m):
         print('Verificado:',destination,flush=True);return
@@ -65,8 +66,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('model',choices=[*MODELS,'all'])
     p.add_argument('--model-dir',default=os.environ.get('NEXUS_LLM_MODEL_DIR',str(HERE/'weights')))
+    p.add_argument("--vision",action="store_true",help="Descargar también el proyector visual de los modelos compatibles.")
+    p.add_argument("--vision-only",action="store_true",help="Descargar solo el proyector visual, sin repetir los pesos de texto.")
     args=p.parse_args()
     directory=Path(args.model_dir).expanduser().resolve();directory.mkdir(parents=True,exist_ok=True)
-    selected=([k for k,m in MODELS.items() if not m.get('userProvided')] if args.model=='all' else [args.model])
-    for key in selected:download(key,directory)
+    selected=list(MODELS) if args.model=='all' else [args.model]
+    if args.vision_only and not any(MODELS[k].get('vision') for k in selected):
+        raise SystemExit('El modelo elegido no ofrece visión.')
+    for key in selected:
+        if not args.vision_only:download(key,directory)
+        if (args.vision or args.vision_only) and MODELS[key].get('vision'):download(key,directory,True)
 if __name__=='__main__':main()

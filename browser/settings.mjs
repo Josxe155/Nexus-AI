@@ -1,8 +1,8 @@
-import {createEnginePanel,createAdvancedModelPanel} from "./local-model-panel.mjs?v=20";
-import {localModelStatus,refreshModelEngine,engineConnected,disconnectModelEngine} from "./local-model-client.mjs?v=20";
+import {createEnginePanel,createAdvancedModelPanel,createAnalysisPanel} from "./local-model-panel.mjs?v=21";
+import {localModelStatus,refreshModelEngine,engineConnected,disconnectModelEngine} from "./local-model-client.mjs?v=21";
 import {historySync} from "./history-sync.mjs?v=19";
 import {createVisionStudio} from "./vision-studio.mjs?v=19";
-import {createModelSelector,DEFAULT_MODEL_ID,resolveModel,modelDisplayName} from "./model-catalog.mjs?v=20";
+import {createModelSelector,DEFAULT_MODEL_ID,resolveModel,modelDisplayName} from "./model-catalog.mjs?v=21";
 import {createCanvas,createCodeStudio,safeHtmlPreview} from "./studio.mjs?v=19";
 import {createCommunication} from "./communication.mjs?v=19";
 import {createSummary,createImageStudio} from "./creative.mjs?v=19";
@@ -54,8 +54,8 @@ export function setupSettings(ctx){
  });
  const shell=make("dialog","nexus-screen");shell.id="nexus-screen";document.body.append(shell);
  const root=make("div","screen-shell");shell.append(root);
- let page="",cloud=null,session=null,authBusy=false,authObserver=null,communication=null,advancedModelPanel=null;
- const disposeCommunication=()=>{communication?.dispose();communication=null;advancedModelPanel?.dispose();advancedModelPanel=null;};
+ let page="",cloud=null,session=null,authBusy=false,authObserver=null,communication=null,advancedModelPanel=null,enginePanel=null;
+ const disposeCommunication=()=>{communication?.dispose();communication=null;advancedModelPanel?.dispose();advancedModelPanel=null;enginePanel?.dispose();enginePanel=null;};
  const settingsPages=new Set(["settings","account","personalize","general","usage","notifications","voice","safety","security","tools","storage","privacy","history","memory","behavior","dictionary","dictlog","archive","providers","sessions","trusted","about","refs","browse","location","delete","developer"]);
  const show=(name,title,body,back=()=>settings())=>{
   disposeCommunication();page=name;shell.dataset.page=name;shell.dataset.settings=String(settingsPages.has(name));root.replaceChildren();const bar=make("header","screen-bar");
@@ -68,7 +68,7 @@ export function setupSettings(ctx){
  shell.addEventListener("close",disposeCommunication);window.addEventListener("pagehide",disposeCommunication);
  shell.addEventListener("cancel",e=>{e.preventDefault();if(page==="settings"||page==="welcome"||page==="more")close();else settings();});
  function applyIdentity(u){
-  const previous=user;if((previous?.uid||null)!==(u?.uid||null)){disposeCommunication();disconnectModelEngine();if(["next","code","canvas","summary","image-create","vision","images","plugins","developer","models","advanced-image","advanced-voice"].includes(page)&&shell.open){close();root.replaceChildren();}}user=u||null;ctx.changeScope(user?.uid||null);
+  const previous=user;if((previous?.uid||null)!==(u?.uid||null)){disposeCommunication();disconnectModelEngine();if(["next","code","canvas","summary","image-create","vision","images","plugins","developer","models","advanced-image","advanced-voice","advanced-analysis"].includes(page)&&shell.open){close();root.replaceChildren();}}user=u||null;ctx.changeScope(user?.uid||null);
   sync.change(user?.uid||null);
   if(user&&session)void sync.start(session,cloud.validateHistory).catch(()=>sync.disable("Almacenamiento no disponible"));
   if(user)ctx.visit();
@@ -123,8 +123,9 @@ export function setupSettings(ctx){
  function plugins(){const body=make("div","screen-stack");body.append(card(row("lock","Google","Inicio de sesión disponible",account),row("search","Búsqueda web","Abre Google",browserTools),row("account","Ubicación","Permiso a petición",locationPage),row("code","Calculadora y archivos","Herramientas locales",()=>{close();ctx.openTools();})),createIntegrationTools(),section("Por conectar",card(...["Gmail","Google Calendar","Google Drive","Contactos","Canva","GitHub"].map(l=>row("lock",l,"No conectado",()=>infoPage(l,"La conexión de datos necesita un permiso específico y una integración segura. No se solicita ni se almacena tu contraseña en Nexus AI.",plugins))))),txt("Las integraciones de datos no se activan automáticamente con el inicio de sesión."));show("plugins","Complementos",body,more);}
  function saveText(text,name,type="text/plain"){const a=make("a"),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
  function advancedModel(kind,back=models){
-  const panel=createAdvancedModelPanel(kind,{canUse:()=>!ctx.isBusy(),onUse:t=>{close();ctx.prepare(t.slice(0,4000));}});
-  show("advanced-"+kind,kind==="image"?"Nexus Vision Pro":"Nexus Live · Whisper",panel.element,back);advancedModelPanel=panel;
+  const factory=kind==="analysis"?options=>createAnalysisPanel(options):options=>createAdvancedModelPanel(kind,options);
+  const panel=factory({canUse:()=>!ctx.isBusy(),onUse:t=>{close();ctx.prepare(t.slice(0,4000));}});
+  show("advanced-"+kind,kind==="analysis"?"Nexus Astrion · Visión":kind==="image"?"Nexus Vision Pro":"Nexus Live · Whisper",panel.element,back);advancedModelPanel=panel;
  }
  function models(){
   ctx.closeMenu();let body=make("div","screen-stack");const local=createEnginePanel({onRefresh:()=>{if(shell.open&&shell.dataset.page==="models")models();}});
@@ -132,14 +133,14 @@ export function setupSettings(ctx){
    if(ctx.isBusy())return;
    if(entry.kind==="external"){
     if(!engineConnected()){local.status.textContent="Conecta el motor local con la clave de la terminal para utilizar "+entry.name+".";local.element.scrollIntoView({block:"start",behavior:"smooth"});return;}
-    try{await refreshModelEngine(AbortSignal.timeout(10000));if(!localModelStatus(id)){local.status.textContent="El modelo "+entry.name+" aún no está instalado. Consulta la guía.";return;}}
+    try{await refreshModelEngine(AbortSignal.timeout(10000));if(!localModelStatus(id)){local.status.textContent="El modelo "+entry.name+" aún no está instalado. Usa Instalar modelos en Nexus.";return;}}
     catch(e){local.status.textContent=e.message;return;}
    }
    if(!shell.open||shell.dataset.page!=="models"||ctx.isBusy())return;
    save("modelId",resolveModel(id).id);close();
   };
-  body.append(createModelSelector({selected:prefs.modelId,onSelect:choose,onCodex:codePanel,onVision:visionStudio,onAdvancedImage:()=>advancedModel("image"),onAdvancedVoice:()=>advancedModel("voice"),isInstalled:localModelStatus}),local.element);
-  show("models","Seleccionar modelo",body,close);
+  body.append(createModelSelector({selected:prefs.modelId,onSelect:choose,onCodex:codePanel,onVision:visionStudio,onAdvancedImage:()=>advancedModel("image"),onAdvancedVoice:()=>advancedModel("voice"),onAdvancedAnalysis:()=>advancedModel("analysis"),isInstalled:localModelStatus}),local.element);
+  show("models","Seleccionar modelo",body,close);enginePanel=local;
  }
  function codePanel(){const body=make("div","screen-stack");body.append(card(row("spark","Modelos de Nexus Codex","Galact 1.2 Pro · modelo preentrenado local",models)),createCodeStudio({initial:prefs.codeDraft||"",onChange:v=>save("codeDraft",v),onAsk:v=>{close();ctx.prepare(v.slice(0,4000));}}));show("code","Nexus Codex",body,more);}
  function canvas(value){const incoming=typeof value==="string";const initial=incoming?{title:"Respuesta de Nexus AI",text:value}:prefs.canvasDraft;const body=createCanvas({initial,onChange:v=>save("canvasDraft",v),onAsk:v=>{close();ctx.prepare(v.slice(0,4000));}});show("canvas","Canvas",body,more);}
@@ -306,7 +307,7 @@ export function setupSettings(ctx){
  }
  function privacy(){const body=make("div","screen-stack"),hero=make("div","privacy-hero"),symbol=make("div","privacy-icon");symbol.append(ico("shield"));hero.append(symbol,make("h3","","Centro de privacidad"),txt("Respuestas claras sobre privacidad. Controla tus datos y las opciones de tu cuenta."));body.append(hero,section("Explora tus opciones",card(row("history","Chats y anuncios personalizados","Nexus no muestra anuncios personalizados",()=>infoPage("Chats y anuncios","No hay publicidad ni personalización publicitaria en esta versión.",privacy)),row("shield","Privacidad del chat","",()=>infoPage("Privacidad del chat","Las respuestas se generan localmente. Los mensajes quedan en el navegador y se copian a Firestore al guardar una copia o activar la sincronización. La nube no usa cifrado de extremo a extremo.",privacy)),row("disk","Uso y acceso a datos","",history))),section("Nuestro enfoque sobre la privacidad",card(row("lock","Procesamiento local","No se transmite la consulta para generar la respuesta"),row("shield","Acceso privado","Las reglas de Firebase restringen copias y presencia al UID correspondiente"))),section("Obtén información y actúa",card(row("info","Cómo aprende Nexus AI","",()=>infoPage("Mejora del modelo","El modelo experimental se entrena con datos públicos y ejemplos creados para el proyecto, no con tus chats privados.",privacy)),row("info","Protege tu cuenta","",security))),section("Recursos útiles",card(row("shield","Información de privacidad","",()=>infoPage("Información de privacidad","La cuenta de Firebase y los proveedores procesan identidad, y la copia opcional se guarda en Firestore. Puedes exportar, borrar y gestionar los datos desde Historial y datos. Estas son notas del prototipo, no documentación legal definitiva.",privacy)),row("history","Gestionar o eliminar datos","",history),row("info","Centro de ayuda","",about),row("info","Cómo funciona la mejora del modelo","",()=>infoPage("Entrenamiento","El entrenamiento usa corpus separados y no recopila conversaciones privadas.",privacy)))));show("privacy","Centro de privacidad",body);}
  function legal(){show("legal","Condiciones de uso",txt("Nexus AI es un modelo experimental gratuito. Sus respuestas pueden ser incorrectas. No introduzcas contraseñas, códigos de verificación ni datos sensibles. Estas son notas de uso del prototipo, no condiciones legales definitivas."),welcome);}
- function about(){show("about","Acerca de Nexus AI",card(row("info","Versión","Web v20 · "+modelDisplayName(prefs.modelId),models),row("info","Procesamiento","Local en el navegador"),row("shield","Privacidad","",privacy)),settings);}
+ function about(){show("about","Acerca de Nexus AI",card(row("info","Versión","Web v21 · "+modelDisplayName(prefs.modelId),models),row("info","Procesamiento","Local en el navegador"),row("shield","Privacidad","",privacy)),settings);}
  const syncUser=async()=>{if(!ctx.hosted)return false;try{await getCloud();return Boolean(user);}catch{return null;}};
  setScope(null);
  return {sync,settings,account,welcome,syncUser,setUser:u=>{user=u;},profile,more,next,plugins,projects,images,space,codePanel,canvas,summary,imageStudio,visionStudio,developer,models,communicationActive:()=>!!communication?.active,receiveVoice:text=>communication?.receive(text)};

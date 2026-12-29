@@ -15,8 +15,10 @@ export const MODEL_CATALOG=Object.freeze([
   note:"Qwen3-4B-Instruct-2507 · Apache-2.0",description:"Modelo preentrenado de terceros para conversación, escritura y razonamiento general. Requiere motor local y pesos GGUF (~2,5 GB)."}),
  Object.freeze({id:"galact-1-2-pro",name:"Galact 1.2 Pro",shortName:"Galact",kind:"external",available:true,engine:"local-model",sample:false,parameters:7610000000,
   note:"Qwen2.5-Coder-7B-Instruct · Apache-2.0",description:"Modelo preentrenado de terceros para programación y explicación de código. Requiere motor local y pesos (~4,7 GB)."}),
- Object.freeze({id:"nexus-meta",name:"Nexus Meta",shortName:"Meta",kind:"external",available:true,engine:"local-model",sample:false,parameters:8000000000,
-  note:"Meta Llama 3.1 8B Instruct · licencia de Meta",description:"Usa únicamente un GGUF obtenido legítimamente por el usuario tras aceptar las condiciones de Meta. Requiere motor local."}),
+ Object.freeze({id:"nexus-astrion",name:"Nexus Astrion",shortName:"Astrion",kind:"external",available:true,engine:"local-model",sample:false,parameters:9653104368,
+  note:"Qwen3.5-9B · Apache-2.0",description:"Modelo general multimodal preentrenado: conversación, razonamiento, idiomas y código. Requiere motor local y pesos GGUF (~5,68 GB); el modelo base incluye componente visual."}),
+ Object.freeze({id:"nexus-astrion-vision",name:"Nexus Astrion · Visión",shortName:"Astrion Visión",kind:"external-analysis",available:true,
+  note:"Visión experimental · todavía no validada en CPU",description:"El proyector opcional (918 MB) requiere más RAM; la prueba real no pudo cargarlo. Desactivado por defecto."}),
  Object.freeze({id:"nexus-vision-pro",name:"Nexus Vision Pro",shortName:"Vision Pro",kind:"external-image",available:true,
   note:"Stable Diffusion · generación desde texto",description:"Modelo de difusión preentrenado de terceros. Requiere pesos y motor local instalados."}),
  Object.freeze({id:"nexus-live-whisper",name:"Nexus Live · Whisper",shortName:"Whisper",kind:"external-voice",available:true,
@@ -35,7 +37,7 @@ export function generationOptions(id,{regenerate=false}={}){
  const entry=resolveModel(id);return {engine:entry.engine,sample:entry.sample||!!regenerate};
 }
 export function modelDisplayName(id){return resolveModel(id).name;}
-export function createModelSelector({selected=DEFAULT_MODEL_ID,onSelect=()=>{},onCodex=()=>{},onVision=()=>{},onAdvancedImage=()=>{},onAdvancedVoice=()=>{},isInstalled=()=>false,document:doc=globalThis.document}={}){
+export function createModelSelector({selected=DEFAULT_MODEL_ID,onSelect=()=>{},onCodex=()=>{},onVision=()=>{},onAdvancedImage=()=>{},onAdvancedVoice=()=>{},onAdvancedAnalysis=()=>{},isInstalled=()=>false,document:doc=globalThis.document}={}){
  const active=resolveModel(selected);
  const create=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  const root=create("section","model-catalog screen-stack");root.setAttribute("aria-label","Modelos y herramientas");
@@ -45,13 +47,13 @@ export function createModelSelector({selected=DEFAULT_MODEL_ID,onSelect=()=>{},o
   ["Modelos propios",MODEL_CATALOG.filter(e=>e.kind==="model"||e.kind==="mode")],
   ["Modelos preentrenados",MODEL_CATALOG.filter(e=>e.kind==="external"&&e.id!=="galact-1-2-pro")],
   ["Programación",MODEL_CATALOG.filter(e=>e.kind==="tool"||e.id==="galact-1-2-pro")],
-  ["Imágenes",MODEL_CATALOG.filter(e=>e.kind==="visual"||e.kind==="external-image")],
+  ["Imágenes",MODEL_CATALOG.filter(e=>e.kind==="visual"||e.kind==="external-image"||e.kind==="external-analysis")],
   ["Voz",MODEL_CATALOG.filter(e=>e.kind==="external-voice")]
  ]){
   const group=create("section","settings-section");group.append(create("h3","settings-section-title",title));
   const card=create("div","screen-card");
   for(const entry of entries){
-   const clickable=(entry.kind==="tool"||entry.kind==="visual"||entry.kind==="external-image"||entry.kind==="external-voice")||selectableModel(entry.id);
+   const clickable=(entry.kind==="tool"||entry.kind==="visual"||entry.kind==="external-image"||entry.kind==="external-voice"||entry.kind==="external-analysis")||selectableModel(entry.id);
    const row=create(clickable?"button":"div","screen-row model-catalog-row");
    row.dataset.model=entry.id;
    if(clickable)row.type="button";else row.setAttribute("aria-disabled","true");
@@ -63,8 +65,8 @@ export function createModelSelector({selected=DEFAULT_MODEL_ID,onSelect=()=>{},o
    if(selectableModel(entry.id)){
     if(entry.id===active.id){const mark=create("span","screen-chevron","✓");mark.setAttribute("aria-label","Seleccionado");row.append(mark);}
     row.addEventListener("click",()=>onSelect(entry.id,entry));
-   }else if(entry.kind==="tool"||entry.kind==="visual"||entry.kind==="external-image"||entry.kind==="external-voice"){
-    row.append(create("span","screen-chevron","›"));row.addEventListener("click",entry.kind==="external-image"?onAdvancedImage:entry.kind==="external-voice"?onAdvancedVoice:entry.kind==="visual"?onVision:onCodex);
+   }else if(entry.kind==="tool"||entry.kind==="visual"||entry.kind==="external-image"||entry.kind==="external-voice"||entry.kind==="external-analysis"){
+    row.append(create("span","screen-chevron","›"));row.addEventListener("click",entry.kind==="external-image"?onAdvancedImage:entry.kind==="external-analysis"?onAdvancedAnalysis:entry.kind==="external-voice"?onAdvancedVoice:entry.kind==="visual"?onVision:onCodex);
    }
    card.append(row);
   }

@@ -28,7 +28,7 @@ html .icon:hover,html .composer-icon:hover{background:var(--surface-active)}
 html button:focus-visible,html a:focus-visible,html input:focus-visible,html textarea:focus-visible,html select:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 html .welcome-copy h1{font-weight:570;font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;margin:0 0 8px}
 html .welcome-copy p{font-size:clamp(22px,3vw,28px);letter-spacing:-.035em}
-.welcome-copy::before{content:"";display:block;width:56px;height:56px;margin:0 auto 18px;background:url('./nexus-logo.svg?v=18') center/contain no-repeat;opacity:.98}
+.welcome-copy::before{content:"";display:block;width:56px;height:56px;margin:0 auto 18px;background:url('./nexus-logo.svg?v=19') center/contain no-repeat;opacity:.98}
 html .chat{scrollbar-color:var(--surface-active) transparent}
 html .message.assistant>.content{padding-top:2px}
 html .message .bubble{font-size:15px;line-height:1.7}
@@ -216,3 +216,5 @@ html .model-state{font-size:11px;margin-top:10px}
  html #welcome h1{margin:9px 0 3px;font-size:23px}
  html .model-state{margin-top:5px}
 }
+#sync-state{font-size:12px;color:var(--ember);background:none;border:0;padding:4px 6px}
+#sync-state:hover{text-decoration:underline}

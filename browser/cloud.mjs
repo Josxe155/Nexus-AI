@@ -1,5 +1,5 @@
 // Optional Firebase integration. Inference remains local, and no chats are
-// transmitted until the account owner explicitly requests a cloud backup.
+// transmitted until the account owner requests a copy or enables private sync.
 const SDK="https://www.gstatic.com/firebasejs/13.5.0/";
 let client, loading, presenceStop;
 export async function connect(){
@@ -24,8 +24,10 @@ export async function connect(){
   try{await auth.getRedirectResult(a);}catch(e){if(!a.currentUser)throw Error("No se completó el acceso: "+e.code);}
   client={a,f,d,auth,fs,db};
   auth.onAuthStateChanged(a,async user=>{
-   if(presenceStop){await presenceStop();presenceStop=null;}
-   if(!user)return;
+   const cleanup=presenceStop;
+   presenceStop=null;
+   if(cleanup)void cleanup();
+   if(!user||a.currentUser?.uid!==user.uid)return;
    const p=db.push(db.ref(d,"presence/"+user.uid+"/connections"));
    let cancelled=false;
    const unsubscribe=db.onValue(db.ref(d,".info/connected"),async snap=>{
@@ -73,7 +75,7 @@ export async function linkProvider(method){
  return (await c.auth.linkWithPopup(user,provider)).user;
 }
 export async function logout(){
- const c=await connect();const cleanup=presenceStop;presenceStop=null;if(cleanup)void cleanup();await c.auth.signOut(c.a);
+ const c=await connect();const cleanup=presenceStop;presenceStop=null;if(cleanup)await Promise.race([cleanup(),new Promise(resolve=>setTimeout(resolve,1800))]);await c.auth.signOut(c.a);
 }
 export function validateHistory(value){
  if(!value||!Array.isArray(value.chats)||value.chats.length>35)throw Error("Historial inválido.");
@@ -89,20 +91,22 @@ export function validateHistory(value){
  });
  return {chats,currentId:seen.has(value.currentId)?value.currentId:null};
 }
-export async function saveHistory(value){
- const c=await connect(), user=c.a.currentUser;if(!user)throw Error("Inicia sesión con Google.");
+export async function saveHistory(value,owner){
+ const c=await connect(), user=c.a.currentUser;if(!user)throw Error("Inicia sesión.");
+ if(owner&&user.uid!==owner)throw Error("Cambió la cuenta.");
  const payload=JSON.stringify(validateHistory(value));
  // Limit writes well below Firestore's 1 MiB document cap, never truncate silently.
  if(new TextEncoder().encode(payload).byteLength>650000)throw Error("El historial supera el límite de copia. Exporta conversaciones antes de reducirlo.");
  await c.fs.setDoc(c.fs.doc(c.f,"users",user.uid,"private","history"),{payload,updatedAt:c.fs.serverTimestamp()});
 }
 export async function loadHistory(){
- const c=await connect(), user=c.a.currentUser;if(!user)throw Error("Inicia sesión con Google.");
+ const c=await connect(), user=c.a.currentUser;if(!user)throw Error("Inicia sesión.");
  const record=await c.fs.getDocFromServer(c.fs.doc(c.f,"users",user.uid,"private","history"));
  return record.exists()?validateHistory(JSON.parse(record.data().payload)):null;
 }
-export async function eraseHistory(){
- const c=await connect(),user=c.a.currentUser;if(!user)throw Error("Inicia sesión con Google.");
+export async function eraseHistory(owner){
+ const c=await connect(),user=c.a.currentUser;if(!user)throw Error("Inicia sesión.");
+ if(owner&&user.uid!==owner)throw Error("Cambió la cuenta.");
  await c.fs.deleteDoc(c.fs.doc(c.f,"users",user.uid,"private","history"));
 }
 

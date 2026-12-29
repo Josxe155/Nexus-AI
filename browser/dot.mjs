@@ -1,4 +1,4 @@
-import model from "./dot-weights.mjs?v=18";
+import model from "./dot-weights.mjs?v=19";
 
 const actions = {
   canvas:["Escribir en Canvas","Documentos y Markdown"],

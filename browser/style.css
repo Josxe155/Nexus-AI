@@ -359,7 +359,7 @@ html[data-motion=no] .typing-dots i,html[data-motion=no] .streaming-response.has
   aspect-ratio:1;
   margin:auto;
   position:relative;
-  background:url("./nexus-logo.svg?v=18") center/42% no-repeat;
+  background:url("./nexus-logo.svg?v=19") center/42% no-repeat;
   isolation:isolate;
 }
 .orbit::before,.orbit::after {

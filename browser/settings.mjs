@@ -1,9 +1,10 @@
-import {createVisionStudio} from "./vision-studio.mjs?v=18";
-import {createModelSelector,DEFAULT_MODEL_ID,resolveModel,modelDisplayName} from "./model-catalog.mjs?v=18";
-import {createCanvas,createCodeStudio,safeHtmlPreview} from "./studio.mjs?v=18";
-import {createCommunication} from "./communication.mjs?v=18";
-import {createSummary,createImageStudio} from "./creative.mjs?v=18";
-import {createIntegrationTools,createDeveloperPanel} from "./integration-tools.mjs?v=18";
+import {historySync} from "./history-sync.mjs?v=19";
+import {createVisionStudio} from "./vision-studio.mjs?v=19";
+import {createModelSelector,DEFAULT_MODEL_ID,resolveModel,modelDisplayName} from "./model-catalog.mjs?v=19";
+import {createCanvas,createCodeStudio,safeHtmlPreview} from "./studio.mjs?v=19";
+import {createCommunication} from "./communication.mjs?v=19";
+import {createSummary,createImageStudio} from "./creative.mjs?v=19";
+import {createIntegrationTools,createDeveloperPanel} from "./integration-tools.mjs?v=19";
 // Nexus AI account and preferences: device-local settings, real OAuth through
 // Firebase, no enumeration of the device's accounts and no extra scopes.
 const key="nexus-ai-prefs-v1";
@@ -16,7 +17,7 @@ function apply(){document.documentElement.dataset.theme=prefs.theme==="system"?(
 function save(k,v){prefs[k]=v;try{localStorage.setItem(key+":"+scope,JSON.stringify(prefs));}catch{}apply();}
 export async function notifyComplete(){
  if(!prefs.notifications||!prefs.notifyResponses||!document.hidden||typeof Notification==="undefined"||Notification.permission!=="granted")return;
- try{const r=await navigator.serviceWorker?.ready;if(r)await r.showNotification("Nexus AI",{body:"Tu respuesta está lista.",icon:"./nexus-logo.svg?v=18",tag:"nexus-response"});else new Notification("Nexus AI",{body:"Tu respuesta está lista."});}catch{}
+ try{const r=await navigator.serviceWorker?.ready;if(r)await r.showNotification("Nexus AI",{body:"Tu respuesta está lista.",icon:"./nexus-logo.svg?v=19",tag:"nexus-response"});else new Notification("Nexus AI",{body:"Tu respuesta está lista."});}catch{}
 }
 export function applyDictionary(text){let out=String(text||"");for(const pair of prefs.dictionary||[]){if(pair.from&&pair.to)out=out.split(pair.from).join(pair.to);}return out;}
 export function recordDictation(text){if(prefs.dictationHistory&&text)save("dictationLog",[{text:String(text).slice(0,400),at:Date.now()},...(prefs.dictationLog||[])].slice(0,30));}
@@ -33,6 +34,22 @@ function toggle(icon,label,detail,k){const r=row(icon,label,detail);const checkb
 function txt(value){return make("p","screen-copy",value);}
 function blobDownload(value){const a=make("a");const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"}));a.href=u;a.download="Nexus-AI-historial.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 export function setupSettings(ctx){
+ const syncButton=document.getElementById("sync-state");
+ const sync=historySync({
+  read:ctx.getHistory,restore:data=>ctx.restoreHistory(data,true),locked:()=>!ctx.canRestore(),
+  notify:message=>{
+   syncButton.hidden=!user;
+   syncButton.textContent=message||"Sincronizar chats";
+   const current=document.getElementById("sync-detail");
+   if(current)current.textContent=message||"Sincronización desactivada";
+   const label=document.querySelector("#sync-control .row-label span");
+   if(label)label.textContent=sync.enabled()?"Desactivar sincronización":"Activar sincronización";
+  }
+ });
+ syncButton.onclick=()=>history();
+ window.addEventListener("storage",e=>{
+  if(sync.enabled()&&e.key===sync.key()&&!e.newValue)sync.disable();
+ });
  const shell=make("dialog","nexus-screen");shell.id="nexus-screen";document.body.append(shell);
  const root=make("div","screen-shell");shell.append(root);
  let page="",cloud=null,session=null,authBusy=false,authObserver=null,communication=null;
@@ -50,13 +67,15 @@ export function setupSettings(ctx){
  shell.addEventListener("cancel",e=>{e.preventDefault();if(page==="settings"||page==="welcome"||page==="more")close();else settings();});
  function applyIdentity(u){
   const previous=user;if((previous?.uid||null)!==(u?.uid||null)){disposeCommunication();if(["next","code","canvas","summary","image-create","vision","images","plugins","developer","models"].includes(page)&&shell.open){close();root.replaceChildren();}}user=u||null;ctx.changeScope(user?.uid||null);
+  sync.change(user?.uid||null);
+  if(user&&session)void sync.start(session,cloud.validateHistory).catch(()=>sync.disable("Almacenamiento no disponible"));
   if(user)ctx.visit();
   if(previous&&!user&&!authBusy&&shell.open&&page!=="welcome")welcome();
   if(!previous&&user&&!authBusy&&shell.open&&page==="welcome")close();
  }
  async function getCloud(){
   if(!ctx.hosted)throw Error("Las cuentas están disponibles en la página de Firebase.");
-  if(!cloud)cloud=await import("./cloud.mjs?v=18");
+  if(!cloud)cloud=await import("./cloud.mjs?v=19");
   session=await cloud.connect();
   applyIdentity(session.a.currentUser);
   if(!authObserver)authObserver=session.auth.onAuthStateChanged(session.a,u=>applyIdentity(u))||true;
@@ -135,7 +154,7 @@ export function setupSettings(ctx){
   if(prefs.avatar){const img=make("img");img.src=prefs.avatar;img.alt="Foto de perfil";avatar.replaceChildren(img);}
   const edit=btn("Editar perfil",()=>profile(false),"screen-outline");hero.append(avatar,make("h3","",user.displayName||prefs.name||"Cuenta Nexus"),edit);body.append(hero);
   body.append(card(row("mail","Correo electrónico",user.email||"Sin correo vinculado"),row("phone","Número de teléfono",user.phoneNumber||"Sin número vinculado"),row("account","Edad",prefs.age||"No indicada"),row("spark","Plan","Gratuito")));
-  body.append(card(row("lock","Seguridad e inicio de sesión","Métodos vinculados",security),row("exit","Cerrar sesión","",async()=>{if(!confirm("¿Cerrar sesión de Nexus AI en este dispositivo?"))return;await cloud.logout();ctx.changeScope(null);user=null;welcome();})));
+  body.append(card(row("lock","Seguridad e inicio de sesión","Métodos vinculados",security),row("exit","Cerrar sesión","",async()=>{if(!confirm("¿Cerrar sesión de Nexus AI en este dispositivo?"))return;await cloud.logout();applyIdentity(null);welcome();})));
   body.append(p);show("account","Cuenta",body);
  }
  function welcome(){
@@ -148,11 +167,11 @@ export function setupSettings(ctx){
   show("welcome","",body,()=>{ctx.visit();close();});
  }
  async function afterLogin(u){
-  user=u;ctx.visit();ctx.changeScope(u.uid);let seen=false;try{seen=localStorage.getItem("nexus-profile-seen:"+u.uid);}catch{}
+  applyIdentity(u);ctx.visit();let seen=false;try{seen=localStorage.getItem("nexus-profile-seen:"+u.uid);}catch{}
   if(!seen)profile(true);else account();
  }
  function loginMethods(){
-  const body=make("div","screen-stack auth-methods");const img=make("img","auth-logo");img.src="./nexus-logo.svg?v=18";img.alt="";
+  const body=make("div","screen-stack auth-methods");const img=make("img","auth-logo");img.src="./nexus-logo.svg?v=19";img.alt="";
   body.append(img,make("h3","auth-heading","Inicia sesión o regístrate"),txt("Accede a tu cuenta para guardar una copia privada de tus conversaciones."));
   const p=txt("");const email=field("Correo electrónico","email");email.required=true;email.autocomplete="email";
   body.append(email,btn("Continuar",()=>{if(email.reportValidity())emailPassword(email.value.trim(),false);},"screen-primary"));
@@ -183,7 +202,7 @@ export function setupSettings(ctx){
  async function switchAccount(){
   if(ctx.isBusy()){ctx.notice("Espera a que termine la respuesta.");return;}
   if(ctx.hosted){try{await getCloud();}catch{}}
-  if(user){if(!confirm("¿Cambiar de cuenta? El historial local de esta cuenta se conservará separado."))return;await cloud.logout();ctx.changeScope(null);user=null;}
+  if(user){if(!confirm("¿Cambiar de cuenta? El historial local de esta cuenta se conservará separado."))return;await cloud.logout();applyIdentity(null);}
   welcome();
  }
  function personalize(){
@@ -234,19 +253,41 @@ export function setupSettings(ctx){
    section("Voz",card(row("voice","Incluye tus grabaciones de audio","Desactivado · no se guardan grabaciones"),row("voice","Incluye tus grabaciones de video","Desactivado · no se graba video"))),
    section("Ejecución de código",card(row("code","Acceso a la red","No disponible: no hay ejecución de shell"))),
    section("Aplicaciones con acceso",card(row("lock","Ninguna aplicación tiene acceso a tus contactos","Los proveedores de inicio de sesión no son complementos de datos."))),
-   section("Historial del chat",card(row("history","Ver chats archivados","",archived),row("history","Archivar el historial del chat","Conservar sin mostrar en la barra lateral",()=>{if(!ctx.isBusy()&&confirm("¿Archivar todas las conversaciones?")){ctx.archiveAll();p.textContent="Historial archivado.";}}),row("history","Borrar el historial del chat","Solo esta cuenta o invitado",()=>{if(!ctx.isBusy()&&confirm("¿Eliminar todo el historial local de esta cuenta?")){ctx.clearHistory();p.textContent="Historial local eliminado.";}}))),p);
-  if(ctx.hosted){const cloudCard=card();for(const [label,fn] of [["Guardar copia privada",async()=>{const api=await getCloud();if(!user)throw Error("Primero inicia sesión.");if(confirm("¿Reemplazar la copia privada en Firestore por tu historial actual?")){await api.saveHistory(ctx.getHistory());p.textContent="Copia guardada.";}}],["Restaurar copia privada",async()=>{const api=await getCloud();if(!user)throw Error("Primero inicia sesión.");if(!ctx.isBusy()&&confirm("¿Reemplazar el historial local con la copia de tu cuenta?")){const v=await api.loadHistory();if(v){ctx.restoreHistory(v);p.textContent="Historial restaurado.";}else p.textContent="No hay copia guardada.";}}],["Eliminar copia de la nube",async()=>{const api=await getCloud();if(!user)throw Error("Primero inicia sesión.");if(confirm("¿Eliminar permanentemente la copia de Firestore?")){await api.eraseHistory();p.textContent="Copia eliminada.";}}]]){const b=row("disk",label,"",()=>{});b.onclick=doAction(b,p,fn);cloudCard.append(b);}body.append(section("Nube privada",cloudCard));}
+   section("Historial del chat",card(row("history","Ver chats archivados","",archived),row("history","Archivar el historial del chat","Conservar sin mostrar en la barra lateral",()=>{if(!ctx.isBusy()&&confirm("¿Archivar todas las conversaciones?")){ctx.archiveAll();p.textContent="Historial archivado.";}}),row("history","Borrar el historial del chat","Solo esta cuenta o invitado",()=>{if(!ctx.isBusy()&&confirm("¿Eliminar todo el historial de esta cuenta? Si sincronizas, también se borrará en Firestore.")){ctx.clearHistory();p.textContent="Historial eliminado en este dispositivo.";}}))),p);
+  if(ctx.hosted&&user){
+   const owner=user.uid;
+   const detail=txt(syncButton.textContent==="Sincronizar chats"?"Sincronización desactivada":syncButton.textContent);
+   detail.id="sync-detail";
+   const control=row("disk",sync.enabled()?"Desactivar sincronización":"Activar sincronización",
+    "Guarda y restaura tus chats en Firestore en los dispositivos que actives. Los cambios y borrados se comparten. No hay cifrado de extremo a extremo.",async()=>{
+      if(owner!==user?.uid)return;
+      if(sync.enabled())sync.disable();
+      else{
+       if(!confirm("¿Sincronizar los chats actuales y futuros de esta cuenta con Firestore? Los cambios y borrados se aplicarán en tus dispositivos sincronizados."))return;
+       try{await sync.start(session,cloud.validateHistory,true);}
+       catch{detail.textContent="No se pudo activar la sincronización.";return;}
+      }
+      history();
+    });
+   control.id="sync-control";
+   body.prepend(section("Sincronización privada",card(control),detail,
+    txt("Si hay un conflicto, exporta tus datos y elige Guardar para conservar la versión local o Restaurar para usar la de Firestore. Luego vuelve a activar la sincronización.")));
+   const cloudCard=card();for(const [label,fn] of [["Guardar copia privada",async()=>{const api=await getCloud();if(owner!==user?.uid)return;if(confirm("¿Reemplazar la copia privada en Firestore por tu historial actual?")){await api.saveHistory(ctx.getHistory(),owner);p.textContent="Copia guardada.";}}],["Restaurar copia privada",async()=>{const api=await getCloud();if(!user)throw Error("Primero inicia sesión.");if(!ctx.isBusy()&&confirm("¿Reemplazar el historial local con la copia de tu cuenta?")){const v=await api.loadHistory();if(owner!==user?.uid)return;if(v){ctx.restoreHistory(v);p.textContent="Historial restaurado.";}else p.textContent="No hay copia guardada.";}}],["Eliminar copia de la nube",async()=>{const api=await getCloud();if(owner!==user?.uid)return;if(confirm("¿Eliminar permanentemente la copia de Firestore?")){await api.eraseHistory(owner);p.textContent="Copia eliminada.";}}]]){const b=row("disk",label,"",()=>{});b.onclick=doAction(b,p,async()=>{
+    if(owner!==user?.uid)return;
+    if(sync.enabled()){p.textContent="Desactiva la sincronización antes de administrar la copia manual.";return;}
+    await fn();
+   });cloudCard.append(b);}body.append(section("Nube privada",cloudCard));}
   show("history","Historial y datos",body);
  }
  async function deleteAccount(){
   const body=make("div","screen-stack"),p=txt("Para eliminar tu cuenta se requiere una verificación reciente y una confirmación escrita. El historial local y copia privada de esta cuenta se eliminarán. No afecta a tu cuenta del proveedor externo.");
   body.append(p);show("delete","Eliminar cuenta Nexus",body,history);
-  try{await getCloud();if(!user){body.append(txt("Inicia sesión para administrar tu cuenta."),btn("Iniciar sesión",welcome));return;}const select=make("select","screen-input");select.setAttribute("aria-label","Volver a verificar con");for(const id of user.providerData.map(x=>x.providerId).filter(x=>["password","google.com","github.com","facebook.com"].includes(x))){const o=make("option","",id==="password"?"Correo y contraseña":id.split(".")[0]);o.value=id;select.append(o);}if(!select.options.length)throw Error("Método de verificación no compatible.");const password=field("Contraseña","password");password.autocomplete="current-password";const confirmText=field("Escribe ELIMINAR");password.hidden=select.value!=="password";select.onchange=()=>password.hidden=select.value!=="password";body.append(select,password,confirmText);const action=btn("Eliminar cuenta permanentemente",()=>{},"screen-danger");action.onclick=doAction(action,p,async()=>{if(confirmText.value!=="ELIMINAR"||ctx.isBusy())throw Error("Escribe ELIMINAR y espera a que terminen las respuestas.");const uid=user.uid,pwd=password.value;password.value="";await cloud.deleteIdentityAccount(select.value,pwd);ctx.changeScope(null);ctx.eraseAccountLocal(uid);try{localStorage.removeItem(key+":"+uid);localStorage.removeItem("nexus-profile-seen:"+uid);}catch{}user=null;p.textContent="Cuenta Nexus eliminada.";welcome();});body.append(action);}catch(e){p.textContent=e.message;}
+  try{await getCloud();if(!user){body.append(txt("Inicia sesión para administrar tu cuenta."),btn("Iniciar sesión",welcome));return;}const select=make("select","screen-input");select.setAttribute("aria-label","Volver a verificar con");for(const id of user.providerData.map(x=>x.providerId).filter(x=>["password","google.com","github.com","facebook.com"].includes(x))){const o=make("option","",id==="password"?"Correo y contraseña":id.split(".")[0]);o.value=id;select.append(o);}if(!select.options.length)throw Error("Método de verificación no compatible.");const password=field("Contraseña","password");password.autocomplete="current-password";const confirmText=field("Escribe ELIMINAR");password.hidden=select.value!=="password";select.onchange=()=>password.hidden=select.value!=="password";body.append(select,password,confirmText);const action=btn("Eliminar cuenta permanentemente",()=>{},"screen-danger");action.onclick=doAction(action,p,async()=>{if(confirmText.value!=="ELIMINAR"||ctx.isBusy())throw Error("Escribe ELIMINAR y espera a que terminen las respuestas.");const uid=user.uid,pwd=password.value;password.value="";sync.disable();await cloud.deleteIdentityAccount(select.value,pwd);ctx.changeScope(null);ctx.eraseAccountLocal(uid);try{localStorage.removeItem(key+":"+uid);localStorage.removeItem("nexus-profile-seen:"+uid);}catch{}user=null;p.textContent="Cuenta Nexus eliminada.";welcome();});body.append(action);}catch(e){p.textContent=e.message;}
  }
- function privacy(){const body=make("div","screen-stack"),hero=make("div","privacy-hero"),symbol=make("div","privacy-icon");symbol.append(ico("shield"));hero.append(symbol,make("h3","","Centro de privacidad"),txt("Respuestas claras sobre privacidad. Controla tus datos y las opciones de tu cuenta."));body.append(hero,section("Explora tus opciones",card(row("history","Chats y anuncios personalizados","Nexus no muestra anuncios personalizados",()=>infoPage("Chats y anuncios","No hay publicidad ni personalización publicitaria en esta versión.",privacy)),row("shield","Privacidad del chat","",()=>infoPage("Privacidad del chat","Las respuestas se generan localmente. Los mensajes quedan en el navegador y solo se copian a Firestore si el usuario lo solicita. La nube no usa cifrado de extremo a extremo.",privacy)),row("disk","Uso y acceso a datos","",history))),section("Nuestro enfoque sobre la privacidad",card(row("lock","Procesamiento local","No se transmite la consulta para generar la respuesta"),row("shield","Acceso privado","Las reglas de Firebase restringen copias y presencia al UID correspondiente"))),section("Obtén información y actúa",card(row("info","Cómo aprende Nexus AI","",()=>infoPage("Mejora del modelo","El modelo experimental se entrena con datos públicos y ejemplos creados para el proyecto, no con tus chats privados.",privacy)),row("info","Protege tu cuenta","",security))),section("Recursos útiles",card(row("shield","Información de privacidad","",()=>infoPage("Información de privacidad","La cuenta de Firebase y los proveedores procesan identidad, y la copia opcional se guarda en Firestore. Puedes exportar, borrar y gestionar los datos desde Historial y datos. Estas son notas del prototipo, no documentación legal definitiva.",privacy)),row("history","Gestionar o eliminar datos","",history),row("info","Centro de ayuda","",about),row("info","Cómo funciona la mejora del modelo","",()=>infoPage("Entrenamiento","El entrenamiento usa corpus separados y no recopila conversaciones privadas.",privacy)))));show("privacy","Centro de privacidad",body);}
+ function privacy(){const body=make("div","screen-stack"),hero=make("div","privacy-hero"),symbol=make("div","privacy-icon");symbol.append(ico("shield"));hero.append(symbol,make("h3","","Centro de privacidad"),txt("Respuestas claras sobre privacidad. Controla tus datos y las opciones de tu cuenta."));body.append(hero,section("Explora tus opciones",card(row("history","Chats y anuncios personalizados","Nexus no muestra anuncios personalizados",()=>infoPage("Chats y anuncios","No hay publicidad ni personalización publicitaria en esta versión.",privacy)),row("shield","Privacidad del chat","",()=>infoPage("Privacidad del chat","Las respuestas se generan localmente. Los mensajes quedan en el navegador y se copian a Firestore al guardar una copia o activar la sincronización. La nube no usa cifrado de extremo a extremo.",privacy)),row("disk","Uso y acceso a datos","",history))),section("Nuestro enfoque sobre la privacidad",card(row("lock","Procesamiento local","No se transmite la consulta para generar la respuesta"),row("shield","Acceso privado","Las reglas de Firebase restringen copias y presencia al UID correspondiente"))),section("Obtén información y actúa",card(row("info","Cómo aprende Nexus AI","",()=>infoPage("Mejora del modelo","El modelo experimental se entrena con datos públicos y ejemplos creados para el proyecto, no con tus chats privados.",privacy)),row("info","Protege tu cuenta","",security))),section("Recursos útiles",card(row("shield","Información de privacidad","",()=>infoPage("Información de privacidad","La cuenta de Firebase y los proveedores procesan identidad, y la copia opcional se guarda en Firestore. Puedes exportar, borrar y gestionar los datos desde Historial y datos. Estas son notas del prototipo, no documentación legal definitiva.",privacy)),row("history","Gestionar o eliminar datos","",history),row("info","Centro de ayuda","",about),row("info","Cómo funciona la mejora del modelo","",()=>infoPage("Entrenamiento","El entrenamiento usa corpus separados y no recopila conversaciones privadas.",privacy)))));show("privacy","Centro de privacidad",body);}
  function legal(){show("legal","Condiciones de uso",txt("Nexus AI es un modelo experimental gratuito. Sus respuestas pueden ser incorrectas. No introduzcas contraseñas, códigos de verificación ni datos sensibles. Estas son notas de uso del prototipo, no condiciones legales definitivas."),welcome);}
- function about(){show("about","Acerca de Nexus AI",card(row("info","Versión","Web v17 · "+modelDisplayName(prefs.modelId),models),row("info","Procesamiento","Local en el navegador"),row("shield","Privacidad","",privacy)),settings);}
+ function about(){show("about","Acerca de Nexus AI",card(row("info","Versión","Web v19 · "+modelDisplayName(prefs.modelId),models),row("info","Procesamiento","Local en el navegador"),row("shield","Privacidad","",privacy)),settings);}
  const syncUser=async()=>{if(!ctx.hosted)return false;try{await getCloud();return Boolean(user);}catch{return null;}};
  setScope(null);
- return {settings,account,welcome,syncUser,setUser:u=>{user=u;},profile,more,next,plugins,projects,images,space,codePanel,canvas,summary,imageStudio,visionStudio,developer,models,communicationActive:()=>!!communication?.active,receiveVoice:text=>communication?.receive(text)};
+ return {sync,settings,account,welcome,syncUser,setUser:u=>{user=u;},profile,more,next,plugins,projects,images,space,codePanel,canvas,summary,imageStudio,visionStudio,developer,models,communicationActive:()=>!!communication?.active,receiveVoice:text=>communication?.receive(text)};
 }

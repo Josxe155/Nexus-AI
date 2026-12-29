@@ -37,3 +37,24 @@ La lista de sesiones muestra conexiones RTDB activas de la cuenta, no un inventa
 Firebase Auth se inicializa con persistencia local del navegador y alternativa IndexedDB local. La aplicación restaura el estado confirmado por el SDK en cada inicio, sin depender de una marca propia ni guardar contraseñas. Cerrar/reabrir el navegador no cierra la sesión; el cierre explícito se sincroniza entre pestañas. Al borrar datos del sitio o revocarse el acceso por seguridad, se requiere iniciar sesión nuevamente. Las sesiones son por origen y dispositivo.
 
 Se verificó con Firebase Auth Emulator (proyecto demo, usuarios efímeros): inicio, recarga sin marca propia, cierre/reapertura de Chromium, cierre de sesión sincronizado, borrado de datos del sitio y migración de una sesión anterior con la persistencia predeterminada. La prueba `tests/browser-session.cjs` usa el SDK web 13.5.0 desde un directorio npm local indicado en `FIREBASE_SDK_DIR`, Chromium indicado en `CHROMIUM_PATH` y emulador Auth en 127.0.0.1:9199. No crea ni elimina usuarios en producción.
+
+## Web v19 · Sincronización privada
+
+Después de iniciar sesión, pulsa **Sincronizar chats** debajo del cuadro de mensaje o entra en **Configuración → Historial y datos → Activar sincronización**. Cada navegador debe autorizar el envío. Los invitados y las cuentas que no lo activan siguen en local. Desactivar conserva ambas copias. Para eliminar la copia privada, desactiva la sincronización y usa la opción manual. El historial sincronizado incluye los chats archivados. Los borrados del historial se propagan mientras la sincronización está activa.
+
+Firestore guarda un documento por cuenta en `users/{uid}/private/history` con historial validado (hasta 650 000 bytes de JSON, 35 chats y 80 turnos por chat) y fecha del servidor. La sesión escucha cambios y escribe con transacciones comprobando la versión anterior. Si cambian ambas copias por separado, se detiene y el usuario puede exportar antes de guardar o restaurar. No hay fusión automática. Espera a que aparezca **Sincronizado** antes de cerrar. Si queda un borrador abierto, termina de editarlo para aplicar cambios remotos.
+
+RTDB guarda únicamente la presencia por conexión en `presence/{uid}/connections/{connection}`. La inferencia, las preferencias y los archivos de los editores permanecen en el dispositivo. La protección es por UID, sin cifrado de extremo a extremo.
+
+Pruebas con emuladores de demo-nexus-ai y Java 25, sin datos de producción. Usa Authentication en 9199, Firestore en 8081 y RTDB en 9000. Con firebase, @firebase/rules-unit-testing y Playwright disponibles, ejecuta desde la raíz:
+
+```sh
+python scripts/build_firebase.py
+export FIRESTORE_EMULATOR_HOST=127.0.0.1:8081
+export FIREBASE_DATABASE_EMULATOR_HOST=127.0.0.1:9000
+node tests/firebase-rules.mjs
+node tests/history-sync.mjs
+FIREBASE_SDK_DIR=node_modules/firebase CHROMIUM_PATH=/usr/bin/chromium node tests/browser-sync.cjs
+```
+
+Para la última prueba usa la versión web 13.5.0 del SDK oficial con los módulos firebase-app.js, firebase-auth.js, firebase-firestore.js y firebase-database.js.

@@ -1,9 +1,9 @@
-import {setupDot} from "./dot.mjs?v=18";
-import {setupSettings,preferences,selectedModel,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=18";
+import {setupDot} from "./dot.mjs?v=19";
+import {setupSettings,preferences,selectedModel,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=19";
 import {calculate} from "./tools.mjs";
-import {summarizeText} from "./creative.mjs?v=18";
-import {generationOptions} from "./model-catalog.mjs?v=18";
-import {makeIcon,refreshStaticIcons,decorateMoreIcons} from "./icons.mjs?v=18";
+import {summarizeText} from "./creative.mjs?v=19";
+import {generationOptions} from "./model-catalog.mjs?v=19";
+import {makeIcon,refreshStaticIcons,decorateMoreIcons} from "./icons.mjs?v=19";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
 const STORAGE="nexus-ai-chats-v2",MAX_CHATS=35,MAX_TURNS=80,MAX_CONTEXT_TURNS=12;
 const icon=(name)=>{const map={copy:"⧉",edit:"✎",retry:"↻",like:"♡",dislike:"−",share:"⇧",canvas:"▤",speak:"♬"};return map[name]||"·"};
@@ -11,7 +11,7 @@ let storageKey=STORAGE;
 let chats=[],currentId=null,ready=false,busy=false,active=null,requestId=0,worker,editing=null,readVoice=false;
 try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(Array.isArray(saved.chats)){chats=saved.chats.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.turns)).slice(0,MAX_CHATS);currentId=chats.some(c=>c.id===saved.currentId&&!c.archived)?saved.currentId:null;for(const c of chats)for(const t of c.turns)if(t.status==="pending")t.status="empty";}}catch{}
 function current(){return chats.find(c=>c.id===currentId)||null;}
-function persist(){try{localStorage.setItem(storageKey,JSON.stringify({chats:chats.slice(0,MAX_CHATS),currentId}));}catch{}}
+function persist(localOnly=false){try{localStorage.setItem(storageKey,JSON.stringify({chats:chats.slice(0,MAX_CHATS),currentId}));}catch{}if(!localOnly)ui.sync.changed();}
 function updateStatus(text){status.textContent=text;}
 function setBusy(v){busy=v;document.documentElement.dataset.generating=String(v);send.hidden=v||!prompt.value.trim();stop.hidden=!v;$("mic").hidden=v||!!prompt.value.trim();send.disabled=!ready||!prompt.value.trim();document.querySelectorAll("[data-prompt]").forEach(b=>b.disabled=!ready||busy);document.querySelectorAll("[data-id-action]").forEach(b=>b.disabled=busy);}
 function scroll(){chat.scrollTop=chat.scrollHeight;}
@@ -53,7 +53,7 @@ function startTyping(bubble){
 }
 function addMessage(role,text,turn,index,streaming=false){
  const el=document.createElement("article");el.className="message "+role;
- if(role==="assistant"){const img=document.createElement("img");img.src="./nexus-logo.svg?v=18";img.alt="Nexus AI";el.append(img);}
+ if(role==="assistant"){const img=document.createElement("img");img.src="./nexus-logo.svg?v=19";img.alt="Nexus AI";el.append(img);}
  const body=document.createElement("div");body.className="content";
  const bubble=document.createElement("div");bubble.className="bubble";renderMarkup(bubble,text);if(role==="assistant"&&turn.tool){const badge=document.createElement("small");badge.className="tool-label";badge.textContent=turn.tool;body.append(badge);}body.append(bubble);el.append(body);messages.append(el);
  const actions=document.createElement("div");actions.className="actions";body.append(actions);
@@ -91,7 +91,7 @@ function stopActive(){if(busy&&worker){active?.typing?.stopping();worker.postMes
 function clearActive(){active?.typing?.dispose();active=null;}
 function newChat(){if(busy){const c=current(),t=c?.turns[active?.index];if(t&&t.status==="pending")t.status="stopped";worker.terminate();ready=false;clearActive();init();}currentId=null;closeEdit();prompt.value="";resize();persist();setBusy(false);render();openMenu(false);}
 function init(){
- worker=new Worker("./worker.mjs?v=18",{type:"module"});
+ worker=new Worker("./worker.mjs?v=19",{type:"module"});
  worker.onmessage=({data})=>{
   if(data.type==="ready"){ready=true;updateStatus("Listo");setBusy(false);return;}
   if(data.type==="error"){ready=false;updateStatus("No fue posible cargar el modelo");setBusy(false);return;}
@@ -193,7 +193,7 @@ function changeScope(uid){
  try{if(uid)localStorage.setItem("nexus-auth-used","1");else localStorage.removeItem("nexus-auth-used");}catch{}
  if(next===storageKey)return;readVoice=false;window.speechSynthesis?.cancel();
  if(busy){const t=current()?.turns[active?.index];if(t?.status==="pending")t.status="stopped";worker.terminate();ready=false;clearActive();setBusy(false);init();}
- persist();storageKey=next;chats=[];currentId=null;
+ persist(true);storageKey=next;chats=[];currentId=null;
  try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(Array.isArray(saved.chats)){chats=saved.chats.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.turns)).slice(0,MAX_CHATS);currentId=chats.some(c=>c.id===saved.currentId&&!c.archived)?saved.currentId:null;for(const c of chats)for(const t of c.turns)if(t.status==="pending")t.status="empty";}}catch{}
  closeEdit();prompt.value="";resize();setScope(uid);if(preferences().startScreen==="new")currentId=null;render();
 
@@ -201,7 +201,8 @@ function changeScope(uid){
 const hosted=/\.(web\.app|firebaseapp\.com)$/.test(location.hostname);
 const ui=setupSettings({hosted,closeMenu:()=>openMenu(false),getHistory:()=>({chats,currentId}),
  changeScope,visit:()=>{try{localStorage.setItem("nexus-visited","1");}catch{}},
- restoreHistory:v=>{if(busy)return;chats=v.chats;currentId=chats.some(c=>c.id===v.currentId&&!c.archived)?v.currentId:null;persist();render();},
+ canRestore:()=>!busy&&editing===null&&!prompt.value,
+ restoreHistory:(v,remote=false)=>{if(busy)return;chats=v.chats;currentId=chats.some(c=>c.id===v.currentId&&!c.archived)?v.currentId:null;persist(remote);render();},
  archiveAll:()=>{if(busy)return;for(const c of chats)c.archived=true;currentId=null;persist();render();},
  unarchive:id=>{const c=chats.find(x=>x.id===id);if(c){c.archived=false;persist();render();}},
  eraseAccountLocal:uid=>{if(uid)try{localStorage.removeItem(STORAGE+":"+uid);}catch{}},

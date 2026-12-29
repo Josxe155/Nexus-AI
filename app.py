@@ -118,6 +118,10 @@ gradio-app {background:transparent !important;}
 .nx-intro h1 {font-size:clamp(26px,4vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.05em;color:#f1f6ff;margin:8px 0 8px;}
 .nx-intro p {color:#aec0d8;font-size:14px;margin:0 auto;max-width:630px;margin-inline:auto !important;}
 #nexus-conversation {border:1px solid #304963 !important;background:#0d1b2d !important;border-radius:22px !important;box-shadow:0 12px 42px #0003;overflow:hidden;}
+#nexus-conversation .user.message {background:linear-gradient(130deg,#1555a0,#21416d) !important;border:1px solid #538cd4 !important;color:#ffffff !important;border-radius:16px 16px 4px 16px !important;}
+#nexus-conversation .bot.message {background:#142942 !important;border:1px solid #355476 !important;color:#eef5ff !important;border-radius:16px 16px 16px 4px !important;}
+#nexus-conversation .user.message .prose, #nexus-conversation .bot.message .prose {color:#f1f6ff !important;}
+#nexus-conversation .message-row button {color:#a9c3df !important;}
 #nexus-conversation .examples {display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px !important;max-width:520px !important;width:100% !important;margin-inline:auto !important;padding:12px;}
 #nexus-conversation .example {width:100% !important;min-width:0 !important;border-radius:14px !important;min-height:60px;white-space:normal;}
 #nexus-conversation .example:hover {background:#1b3858 !important;border-color:#5b94d9 !important;}

@@ -25,7 +25,14 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
   const dlSummary=page.waitForEvent("download");await page.getByRole("button",{name:"Descargar TXT"}).click();const ds=await dlSummary;assert.equal(ds.suggestedFilename(),"Nexus-resumen.txt");
   assert(fixture.includes(fs.readFileSync(await ds.path(),"utf8")));
   await page.evaluate(()=>window.showImage());await page.locator(".creative-canvas").waitFor();
-  await page.getByLabel("Tamaño").selectOption("portrait");await page.getByLabel("Paleta").selectOption("forest");await page.getByLabel("Título opcional").fill("Nexus AI");
+  const prompt=page.getByLabel("Describe tu imagen");
+  await prompt.fill("Una galaxia violeta con planeta de anillos y estrellas panorámico");
+  await page.getByRole("button",{name:"Crear ilustración"}).click();await page.getByText("Motivo reconocido: Universo y planetas.").waitFor();assert.equal(await page.getByLabel("Plantilla").inputValue(),"cosmos");
+  const cosmic=await page.locator("canvas").evaluate(e=>e.toDataURL());
+  await page.getByRole("button",{name:"Fuego",exact:true}).click();assert.equal(await page.getByLabel("Plantilla").inputValue(),"fireball");assert.notEqual(await page.locator("canvas").evaluate(e=>e.toDataURL()),cosmic);
+  await prompt.fill("Olas en el mar turquesa, minimalista");await page.getByRole("button",{name:"Crear ilustración"}).click();assert.equal(await page.getByLabel("Estilo").inputValue(),"minimal");
+  await prompt.fill("Gato tocando piano");await page.getByRole("button",{name:"Crear ilustración"}).click();await page.getByText("No encontré un motivo compatible.",{exact:false}).waitFor();
+  await page.getByLabel("Tamaño").selectOption("portrait");await page.getByLabel("Paleta").selectOption("forest");await page.getByLabel("Título opcional").fill("Nexus AI");await page.waitForFunction(()=>document.querySelector("canvas").height===1350);
   const original=await page.locator("canvas").evaluate(e=>e.toDataURL());await page.getByRole("button",{name:"Nueva variación"}).click();const next=await page.locator("canvas").evaluate(e=>e.toDataURL());assert.notEqual(original,next);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const dlImage=page.waitForEvent("download");await page.getByRole("button",{name:"Descargar PNG"}).click();const di=await dlImage;assert.equal(di.suggestedFilename(),"Nexus-imagen.png");

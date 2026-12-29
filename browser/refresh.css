@@ -1,0 +1,143 @@
+/* Nexus identity refresh: neutral graphite surfaces and a small ember signature.
+   Deliberately keeps the existing black/white themes; no external font/assets. */
+:root{--ember:#efae83;--ember-deep:#cd755a;--ember-soft:#2c211d;--nexus-ease:cubic-bezier(.22,.7,.2,1);--nexus-ring:color-mix(in srgb,var(--ember) 55%,var(--line))}
+html[data-theme=light]{--ember:#87401d;--ember-deep:#9f4e2e;--ember-soft:#f1e3da}
+html body,html[data-theme=light] body{background:var(--canvas)}
+.nx-icon{width:21px;height:21px;flex:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;fill:none}
+html .side-link.selected .nx-icon,html .bottom-nav button.active .nx-icon{fill:none;stroke-width:1.8}
+html .icon .nx-icon circle{stroke:currentColor;fill:none}
+html #chat-menu .nx-icon circle{fill:currentColor;stroke:none}
+html #stop .nx-icon rect{fill:currentColor;stroke:none}
+html .side-link.selected{box-shadow:inset 2px 0 var(--ember);color:var(--fg)}
+html .side-link.selected svg{color:var(--ember)}
+html .side-head{padding:7px 7px 10px}
+.side-head img,.brand img,.message.assistant>img{border-radius:29%;object-fit:contain;flex-shrink:0}
+html .side-head strong{font-size:18px;font-weight:650;letter-spacing:-.05em}
+html .side-footer .new-side{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:26px;min-height:45px}
+html .side-footer .new-side svg{color:var(--ember)}
+html .side-footer .new-side:hover{background:var(--surface-active);border-color:var(--nexus-ring)}
+html .history-heading{font-size:.82rem;letter-spacing:.035em;color:var(--muted);font-weight:550}
+#search-wrap>.nx-icon{width:18px;height:18px}
+.app .top{gap:9px}
+html .brand{border-radius:12px;gap:7px;padding:5px 7px;max-width:100%;text-align:left;min-width:0}
+html .brand strong{font-weight:600;font-size:clamp(15px,3.4vw,18px);letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html .brand .chevron{width:16px;min-width:16px;display:block}
+html .brand:hover{background:var(--surface)}
+html .icon{border-radius:50%}
+html .icon:hover,html .composer-icon:hover{background:var(--surface-active)}
+html button:focus-visible,html a:focus-visible,html input:focus-visible,html textarea:focus-visible,html select:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+html .welcome-copy h1{font-weight:570;font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;margin:0 0 8px}
+html .welcome-copy p{font-size:clamp(22px,3vw,28px);letter-spacing:-.035em}
+.welcome-copy::before{content:"";display:block;width:56px;height:56px;margin:0 auto 18px;background:url('./nexus-logo.svg?v=17') center/contain no-repeat;opacity:.98}
+html .chat{scrollbar-color:var(--surface-active) transparent}
+html .message.assistant>.content{padding-top:2px}
+html .message .bubble{font-size:15px;line-height:1.7}
+html[data-text-size=small] .message .bubble{font-size:13px}
+html[data-text-size=large] .message .bubble{font-size:18px}
+html .user .bubble{border-radius:22px 22px 7px 22px;padding:10px 15px}
+html .message .actions{margin-top:5px;gap:3px}
+html .message-action{height:34px;width:34px;border-radius:12px;color:var(--muted)}
+html .message-action .nx-icon{width:18px;height:18px;stroke-width:1.75}
+html .message-action.chosen{color:var(--ember);background:var(--ember-soft)}
+html .tool-label{font-size:11px;font-weight:550;letter-spacing:.025em}
+html #composer,html[data-theme=light] #composer{border-radius:32px;border:1px solid var(--line);box-shadow:0 3px 14px #0002;transition:border-color .2s var(--nexus-ease),box-shadow .2s var(--nexus-ease)}
+html #composer:focus-within{border-color:var(--nexus-ring);box-shadow:0 0 0 2px var(--ember-soft)}
+html #send,html #stop{border-radius:50%}
+html #send:hover:not(:disabled){box-shadow:0 0 0 3px var(--ember-soft)}
+html .composer-icon{border-radius:50%}
+html .more-tile{border-radius:25px;box-shadow:none}
+html .more-tile:hover{border-color:var(--nexus-ring)}
+html .more-tile svg{color:var(--muted);stroke:currentColor}
+html .more-tile[data-id=code] svg,html .more-tile[data-id=images] svg,html .more-tile[data-id=canvas] svg,html .more-tile[data-id=developer] svg{color:var(--ember)}
+html .bottom-nav button.active,html .more-bottom-nav button.active{position:relative;color:var(--fg)}
+html .bottom-nav button.active::after,html .more-bottom-nav button.active::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--ember);bottom:4px;left:calc(50% - 2px)}
+html .popover{padding:7px;border-radius:18px;box-shadow:0 14px 38px #0005}
+html .popover button{font-size:14px;min-height:40px}
+html .screen-bar{border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent)}
+html .screen-bar h2{font-weight:600;letter-spacing:-.04em}
+html .screen-row{transition:background .16s var(--nexus-ease)}
+html .screen-row:hover:is(button){background:var(--surface-active)}
+html .screen-circle:hover:not(:disabled){border-color:var(--nexus-ring)}
+html .screen-circle .nx-icon{width:22px;height:22px}
+html .communication-orb{background:radial-gradient(circle at 50% 65%,var(--ember-soft),var(--surface) 75%);border-color:var(--line)}
+html .communication-orb[data-state=listening],html .communication-orb[data-state=speaking]{border-color:var(--ember);box-shadow:0 0 0 6px var(--ember-soft)}
+html .communication-orb[data-state=listening] svg,html .communication-orb[data-state=speaking] svg{stroke:var(--ember)}
+/* Motion uses one short transition and no looping idle animations. The writing
+   effect is reserved for real pending/streaming responses provided by the chat. */
+@keyframes nx-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nx-pop{from{opacity:0;transform:translateY(4px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nx-caret{0%,45%{opacity:1}70%,100%{opacity:.18}}
+@keyframes nx-backdrop{from{opacity:0}to{opacity:1}}
+html button{transition:background .16s var(--nexus-ease),color .16s var(--nexus-ease),border-color .16s var(--nexus-ease),box-shadow .16s var(--nexus-ease),transform .16s var(--nexus-ease)}
+html #sidebar{transition:transform .26s var(--nexus-ease)}
+#welcome:not([hidden]){animation:nx-enter .31s var(--nexus-ease) both}
+dialog[open]{animation:nx-pop .22s var(--nexus-ease) both}
+/* Full-screen surfaces must never shift beyond the viewport during entry. */
+dialog.nexus-screen[open]{animation:nx-backdrop .19s ease-out both}
+dialog[open]::backdrop{animation:nx-backdrop .18s ease-out both}
+#overlay:not([hidden]){animation:nx-backdrop .2s ease-out both}
+.popover:not([hidden]),.info-popover{animation:nx-pop .16s var(--nexus-ease) both}
+.screen-body>.screen-stack,.screen-body>.more-grid,.screen-body>.settings-menu{animation:nx-enter .2s var(--nexus-ease) both}
+html .message.assistant[data-streaming=true] .bubble::after,html .message.assistant.is-streaming .bubble::after,html .message.assistant.streaming .bubble::after,html .bubble[aria-busy=true]::after,html .bubble.is-streaming::after{content:"";display:inline-block;width:5px;height:13px;border-radius:2px;margin-left:4px;background:var(--ember);vertical-align:-1px;animation:nx-caret 1s ease-in-out infinite}
+@media(min-width:881px){
+ html #sidebar{padding:13px 10px}
+ html .side-nav{gap:2px}
+ html .side-link,.chat-row{min-height:35px}
+ html .side-link .nx-icon,.side-footer .nx-icon{width:19px;height:19px}
+ html .side-head{gap:9px}
+ html .app .top{padding:12px 20px}
+ html .welcome-copy::before{width:64px;height:64px;margin-bottom:20px}
+ html .chat{padding-top:28px}
+ html .bottom{padding:10px 0 24px}
+}
+@media(max-width:880px){
+ html .app:has(#welcome:not([hidden])) .top .brand{display:flex}
+ html .app:has(#welcome:not([hidden])) .top #new,html .app:has(#welcome:not([hidden])) .top #chat-menu{display:none}
+ html .app .top{padding:10px 18px 8px;gap:6px}
+ html .top .brand{flex:0 1 auto;min-width:0}
+ html .top #open-menu,html .top #voice{width:44px;height:44px}
+ html .top .icon .nx-icon{width:22px;height:22px}
+ html .top .brand img{width:27px;height:27px}
+ html .top .brand strong{font-size:15px}
+ html .top .brand .chevron{width:15px;min-width:15px}
+ html .side-link{min-height:47px;padding:12px 15px}
+ html .side-link .nx-icon{width:22px;height:22px}
+ .welcome-copy::before{width:53px;height:53px;margin-bottom:15px}
+ html .chat{padding:9px 0}
+ html .message.assistant>img{width:30px;height:30px}
+ html .message-action{width:34px;height:35px}
+}
+@media(max-width:420px){
+ html .app .top{padding-inline:12px;gap:5px}
+ html .top .icon#new,html .top .icon#chat-menu{width:32px;height:40px}
+ html .top .brand{padding-inline:4px;gap:5px}
+ html .top .brand strong{font-size:14px}
+ html .top .brand img{width:24px;height:24px}
+ html .top #open-menu,html .top #voice{width:40px;height:40px}
+ html .message .bubble{font-size:14px}
+ html[data-text-size=small] .message .bubble{font-size:13px}
+ html[data-text-size=large] .message .bubble{font-size:18px}
+}
+@media(max-width:350px){
+ html .top .brand img{display:none}
+ html .top .brand .chevron{width:13px;min-width:13px}
+ html .welcome-copy::before{width:48px;height:48px;margin-bottom:12px}
+}
+@media(max-height:650px){.welcome-copy::before{width:44px;height:44px;margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){
+ html *,html *::before,html *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+html[data-motion=no] *,html[data-motion=no] *::before,html[data-motion=no] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* Long model titles remain reachable rather than pushing composer/header controls off-screen. */
+html #model-info{overflow:hidden}
+html #model-info #model-label{min-width:0;max-width:min(42vw,220px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html .model-catalog-row{gap:14px}
+html .model-catalog-row[aria-pressed=true]{box-shadow:inset 3px 0 var(--ember)}
+html .model-catalog-row[aria-pressed=true] .screen-chevron{color:var(--ember)!important;font-weight:700}
+html .model-catalog-row[aria-disabled=true]{cursor:default}
+html .model-catalog-row[aria-disabled=true] .row-label>span{color:var(--muted)}
+html .model-catalog-row[aria-disabled=true] .row-label>small:first-of-type{color:var(--ember)!important;font-weight:550}
+@media(max-width:420px){
+ html #model-info #model-label{max-width:100%;font-size:14px}
+ html #model-info{min-width:0;flex:0 1 auto}
+}

@@ -29,3 +29,47 @@ html .communication-share-status{font-size:14px;color:var(--fg);line-height:1.4}
 @media(max-width:500px){.communication{gap:16px}.communication-panel{padding:18px;gap:14px}.communication-orb{width:112px;height:112px}.communication-title{font-size:23px}.communication-button{min-height:46px;padding:10px 13px;font-size:14px}.communication-controls{width:100%}.communication-controls .communication-button{flex:1 1 125px}.communication-controls .communication-primary{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.communication-orb{animation:none!important}}
 html[data-motion=no] .communication-orb{animation:none!important}
+
+/* Nexus Live: an independent, restrained ember identity. All states are also
+   given as text, so color and animation are never the only status indicators. */
+.communication{--live-ember:#f1a274;--live-ember-dark:#a53b0b;--live-ember-soft:#3d251e}
+html[data-theme=light] .communication{--live-ember:#a53b0b;--live-ember-dark:#a53b0b;--live-ember-soft:#fbe8db}
+.communication-panel{position:relative;overflow:hidden;background:var(--canvas);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.communication-orb{position:relative;isolation:isolate;width:148px;height:148px;margin:5px 0 2px;background:radial-gradient(circle at 36% 28%,var(--surface-active),var(--surface) 48%,var(--rail) 100%);border:1px solid var(--line);transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
+.communication-orb:before,.communication-orb:after{content:"";position:absolute;border:1px solid var(--line);border-radius:inherit;inset:-9px;z-index:-1;opacity:.28;pointer-events:none}
+.communication-orb:after{inset:-16px;opacity:.14}
+.communication-orb svg{width:69px;height:69px;transition:color .2s,stroke .2s}
+.communication-orb[data-state=listening],.communication-orb[data-state=speaking]{background:radial-gradient(circle at 45% 35%,var(--live-ember-soft),var(--surface) 78%);box-shadow:0 0 0 8px var(--live-ember-soft);border-color:var(--live-ember)}
+.communication-orb[data-state=listening] svg,.communication-orb[data-state=speaking] svg{stroke:var(--live-ember)}
+.communication-orb[data-state=listening]:before,.communication-orb[data-state=speaking]:before{border-color:var(--live-ember);opacity:.42}
+.communication-orb[data-state=muted] svg{opacity:.5}
+html .communication-eyebrow{color:var(--muted);text-align:center;font-size:10px;font-weight:650;letter-spacing:.16em;margin:1px 0 10px}
+.communication-title{font-size:29px;margin:7px 0 0}
+.communication-indicator{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;max-width:100%;align-self:center;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;border-radius:999px;padding:6px 10px;line-height:1.35;text-align:center}
+.communication-indicator-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.communication-indicator[data-active=true]{color:var(--fg)}
+.communication-indicator[data-active=true] .communication-indicator-dot{background:var(--accent)}
+.communication-indicator[data-mic=true]{border-color:var(--live-ember);color:var(--live-ember);background:var(--live-ember-soft)}
+.communication-indicator[data-mic=true] .communication-indicator-dot{background:var(--live-ember)}
+html .communication-status{min-height:2.7em;margin:0}
+.communication-background{display:grid;gap:8px;padding:13px 14px;background:var(--rail);border:1px solid var(--line);border-radius:20px;min-width:0;text-align:left}
+.communication-background-switch{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;color:var(--fg);text-align:left;padding:4px 0;min-height:40px;font-size:14px;font-weight:560}
+.communication-background-switch>svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+.communication-background-text{flex:1;min-width:0}
+.communication-background-track{width:42px;height:25px;border-radius:999px;border:1px solid var(--line);background:var(--surface-active);display:flex;align-items:center;padding:3px;flex:none;transition:background .2s,border-color .2s}
+.communication-background-knob{width:17px;height:17px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.communication-background-switch[aria-checked=true] .communication-background-track{background:var(--live-ember-soft);border-color:var(--live-ember)}
+.communication-background-switch[aria-checked=true] .communication-background-knob{background:var(--live-ember);transform:translateX(17px)}
+html .communication-background-note{font-size:12px;line-height:1.5;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.communication-button{transition:background .18s,opacity .18s,transform .18s,border-color .18s}
+.communication-button:focus-visible,.communication-background-switch:focus-visible{outline:2px solid var(--live-ember);outline-offset:3px}
+.communication-share .communication-button{border-radius:14px}
+@media(max-width:500px){
+  .communication-orb{width:118px;height:118px}
+  .communication-orb svg{width:56px;height:56px}
+  .communication-title{font-size:25px}
+  .communication-panel{padding:18px 15px}
+  .communication-background{padding:10px 11px}
+}
+@media(prefers-reduced-motion:reduce){.communication *{animation:none!important;transition:none!important}}
+html[data-motion=no] .communication *{animation:none!important;transition:none!important}

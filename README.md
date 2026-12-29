@@ -82,8 +82,43 @@ Abre **Más** o el botón **+** del chat para acceder a:
 
 Estas mejoras son herramientas reales; el checkpoint experimental 0.1 no cambió. Los candidatos entrenados desde cero con CPU se conservan separados porque no superaron las evaluaciones generales.
 
-## Inicio web (revisión 16)
+## Nexus AI Web — revisión 17
 
-Desde un chat vacío, **Escribir** abre Canvas, **Resumir** permite adjuntar texto, **Programar** abre Nexus Code y **Diseñar** abre el creador de gráficos. Las preguntas de ejemplo se pueden ocultar en Configuración. Debajo del chat se muestra cuándo está listo el modelo local.
+Identidad original (Nexus N y favicon), iconos vectoriales, tema negro/grafito con
+acento brasa, animaciones respetuosas de la reducción de movimiento y
+visualización progresiva de los tokens que realmente produce el modelo. No
+simula una deliberación ni añade esperas artificiales.
+
+### Modelos propios
+
+- **Nexus Mini**: modelo conversacional actual, 203.968 parámetros. El modo
+  Creativo cambia el método de muestreo del mismo checkpoint, no es otro modelo.
+- **Nexus Codex**: entorno de programación local ya disponible. El experimento
+  lingüístico especializado [Galact/Codex CPU](research/codex-cpu-report.json),
+  entrenado desde cero con 218.496 parámetros y 700 pasos, no superó las pruebas:
+  13/70 exactas y 0/10 operaciones inéditas. No se publica ese checkpoint.
+- **Nexus 6.1** y **Galact 1.2 Pro** son proyectos no seleccionables hasta
+  disponer de pesos que superen la evaluación. No se conectan modelos externos.
+- **Nexus Vision Mini**: red neuronal condicional de 145.472 parámetros, 12.000
+  pasos en CPU, 4.096 ejemplos sintéticos originales y 256 retenidos. En este
+  conjunto sintético su error cuadrático cuantizado fue 0,001688 frente a
+  0,014370 de la media por clase. Cuatro familias de ilustraciones de 32×32,
+  ampliación y colorización posteriores en el dispositivo. No es generación
+  fotográfica ni interpretación general de texto. Los pesos solo se descargan
+  al pedir una ilustración; [evaluación](models/vision-mini/evaluation.json).
+
+### Nexus Live
+
+La conversación por turnos usa reconocimiento y síntesis locales disponibles en
+el navegador. Cada llamada permite habilitar explícitamente la continuación
+mientras la página permanece activa en segundo plano. Cerrar, suspender,
+cambiar de cuenta o revocar permisos detiene la llamada. No se garantiza
+funcionamiento con pantalla bloqueada o navegador suspendido. La captura es
+una vista previa local; no transmite ni analiza la pantalla.
+
+## Inicio web (revisión 17)
+
+
+Desde un chat vacío, **Escribir** abre Canvas, **Resumir** permite adjuntar texto, **Programar** abre Nexus Codex y **Diseñar** abre el creador de gráficos. Las preguntas de ejemplo se pueden ocultar en Configuración. Debajo del chat se muestra cuándo está listo el modelo local.
 
 Para probar la web, ejecuta `python scripts/build_firebase.py` y luego `python -m http.server 8000 --bind 127.0.0.1 --directory dist-firebase`. Abre http://127.0.0.1:8000/. El acceso con cuenta requiere Firebase Hosting. Consulta [FIREBASE.md](FIREBASE.md) para publicar.

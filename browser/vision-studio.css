@@ -1,0 +1,18 @@
+.vision-studio{display:grid;gap:18px;min-width:0;max-width:1000px;margin-inline:auto}
+.vision-head{display:grid;gap:7px}
+.vision-badge{font-size:11px;letter-spacing:.035em;color:var(--ember,var(--muted));font-weight:600}
+.vision-head h3{font-size:clamp(23px,4vw,33px);letter-spacing:-.045em;line-height:1.15;margin:0}
+.vision-head p,.vision-foot,.vision-status{font-size:14px;line-height:1.45;color:var(--muted);margin:0}
+.vision-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vision-field{display:grid;gap:6px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+.vision-field input,.vision-field select{width:100%;min-width:0;padding:12px;border-radius:13px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font:inherit;font-size:14px}
+.vision-preview{display:grid;place-items:center;width:100%;min-height:210px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface)}
+.vision-preview canvas{display:block;width:min(100%,440px);height:auto;aspect-ratio:1}
+.vision-placeholder{text-align:center;padding:25px;font-size:15px;color:var(--muted)}
+.vision-actions{display:flex;gap:8px;flex-wrap:wrap}
+.vision-actions button{border-radius:100px;padding:12px 16px;font-size:14px;font-weight:600;min-height:44px}
+.vision-primary{background:var(--fg);color:var(--canvas)}
+.vision-secondary{background:var(--surface);border:1px solid var(--line);color:var(--fg)}
+.vision-status{min-height:1.45em;font-size:12px}
+@media(min-width:881px){.vision-studio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px 26px}.vision-head{grid-column:1/-1}.vision-controls{grid-column:1;grid-row:2}.vision-preview{grid-column:2;grid-row:2/5;min-height:280px}.vision-actions{grid-column:1;grid-row:3}.vision-status{grid-column:1;grid-row:4}.vision-foot{grid-column:1/-1}}
+@media(max-width:350px){.vision-controls{gap:8px}.vision-field input,.vision-field select{padding:10px 8px}.vision-actions button{font-size:13px;padding:11px 12px}}

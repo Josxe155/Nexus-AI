@@ -19,3 +19,19 @@
 .creative-canvas{display:block;max-width:100%;width:auto;height:auto;max-height:48vh;object-fit:contain;border-radius:8px}
 .creative-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}.creative-controls>.creative-field:nth-last-child(-n+2){grid-column:1/-1}
 @media(max-width:540px){.creative-controls{grid-template-columns:1fr}.creative-heading{font-size:21px}.creative-actions>.creative-button,.creative-actions>.creative-primary{flex:1}.creative-preview{padding:8px}}
+/* Procedural scene studio — local, accessible, responsive. */
+.creative-image-studio{max-width:960px;gap:16px}
+.creative-prompt-card{background:var(--surface,#242424);border:1px solid var(--line,#444);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.creative-prompt-card .creative-input{background:var(--canvas,#111);border-radius:16px;min-height:98px;resize:vertical;max-height:240px}
+.creative-examples{display:flex;flex-wrap:wrap;gap:6px}
+.creative-chip.creative-button{padding:6px 12px;min-height:34px;font-size:13px;transition:background .18s ease,transform .18s ease}
+.creative-chip:active{transform:scale(.97)}
+.creative-prompt-card .creative-primary{width:100%;border-radius:14px}
+.creative-interpretation:empty{display:none}
+.creative-image-panel{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+.creative-image-panel .creative-preview{position:sticky;top:12px;min-height:230px;padding:10px;background:var(--surface,#202020)}
+.creative-image-panel .creative-canvas{max-height:min(58vh,540px);width:auto;max-width:100%;box-shadow:0 9px 30px #0004}
+.creative-image-panel .creative-controls{background:var(--surface,#242424);border:1px solid var(--line,#444);border-radius:20px;padding:14px}
+.creative-image-panel .creative-input{padding:10px}
+@media(max-width:720px){.creative-image-panel{display:flex;flex-direction:column}.creative-image-panel .creative-preview,.creative-image-panel .creative-controls{width:100%;position:static}.creative-image-panel .creative-preview{min-height:160px}.creative-image-panel .creative-canvas{max-height:46vh}.creative-prompt-card{padding:12px}}
+@media(prefers-reduced-motion:reduce){.creative-chip.creative-button{transition:none}.creative-chip:active{transform:none}}

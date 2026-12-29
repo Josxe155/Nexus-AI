@@ -39,7 +39,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),fs=r
   await tools("Programación");await s.getByLabel("Editor de código").fill('console.log(7*6)');await choose("Ejecutar");await s.locator(".studio-console").getByText("42",{exact:true}).waitFor();await fit("Código");await choose("Volver");await choose("Volver");
   await tools("Complementos");await fit("Integraciones");assert.equal(gh,0);await s.getByLabel("Repositorio público de GitHub").fill("example/project");await choose("Consultar");await s.getByText("Public test repository").waitFor();assert.equal(gh,1);await choose("Volver");
   await choose("API y desarrolladores");await s.getByText("API local · CPU",{exact:true}).waitFor();await fit("API");await choose("Volver");await choose("Volver");
-  await tools("Compartir pantalla / llamada");await fit("Next");await choose("Iniciar llamada");await s.getByText("Next: 12 + 8 = 20.",{exact:true}).waitFor();assert.equal(await p.evaluate(()=>window.__spoken),"12 + 8 = 20.");await choose("Finalizar llamada");
+  await tools("Compartir pantalla / llamada");await fit("Next");await choose("Iniciar llamada");await s.getByText("Nexus Live: 12 + 8 = 20.",{exact:true}).waitFor();assert.equal(await p.evaluate(()=>window.__spoken),"12 + 8 = 20.");await choose("Finalizar llamada");
   await choose("Compartir pantalla");await s.getByText("Compartiendo solo en esta vista previa local.").waitFor();await choose("Volver");await p.waitForFunction(()=>window.__track?.readyState==="ended");
   assert.equal(errors.length,0,errors.join(";"));
   console.log(width+"x"+height+" resumen-chat, Canvas, PNG, JS, integración, API y voz/pantalla (simuladas) aprobados");await c.close();

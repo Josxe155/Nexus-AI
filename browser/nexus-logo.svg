@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nexus AI"><rect x="2" y="2" width="60" height="60" rx="17" fill="#252525" stroke="#5a5a5a" stroke-width="2"/><path d="M18 45V19l28 26V19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nexus AI">
+ <defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient>
+  <linearGradient id="ember" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#ffe0ac"/><stop offset=".51" stop-color="#eea36c"/><stop offset="1" stop-color="#c65b3f"/></linearGradient>
+ </defs>
+ <rect x="2" y="2" width="60" height="60" rx="18" fill="#181818" stroke="#45413d" stroke-width="1.6"/>
+ <path fill="url(#metal)" d="M14 48V17h10l25 31H39L23 28v20z"/>
+ <path fill="url(#ember)" d="M40 16h10v23L40 27z"/>
+ <path d="M40 16h10l-10 11z" fill="#fff3de" opacity=".30"/>
+</svg>

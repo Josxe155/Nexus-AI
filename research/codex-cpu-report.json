@@ -1,0 +1,135 @@
+{
+  "random_init": true,
+  "cpu_only": true,
+  "metadata": {
+    "format": 2,
+    "architecture": {
+      "vocab": 985,
+      "context": 96,
+      "width": 64,
+      "heads": 4,
+      "layers": 3,
+      "dropout": 0.0
+    },
+    "training": {
+      "version": "codex-cpu-research",
+      "experimental": true,
+      "random_initialization": true,
+      "parameters": 218496,
+      "steps": 700,
+      "train_records": 940,
+      "validation_records": 50,
+      "test_records": 70,
+      "initial_validation_loss": 6.9127879885687165,
+      "validation_loss": 0.22436000551252563,
+      "trained_tokens": 107286,
+      "corpus": "original Spanish code examples",
+      "release_gate": false
+    },
+    "tokenizer_sha256": "6a10594c11cc7dc7df6ae07f08f448ed294ed3d8e839f49399ad967144934e57"
+  },
+  "candidate": {
+    "todos": {
+      "exact": 13,
+      "total": 70
+    },
+    "conceptos": {
+      "exact": 0,
+      "total": 30
+    },
+    "código paráfrasis": {
+      "exact": 13,
+      "total": 20
+    },
+    "código nombre nuevo": {
+      "exact": 0,
+      "total": 20
+    }
+  },
+  "mini": {
+    "todos": {
+      "exact": 0,
+      "total": 70
+    },
+    "conceptos": {
+      "exact": 0,
+      "total": 30
+    },
+    "código paráfrasis": {
+      "exact": 0,
+      "total": 20
+    },
+    "código nombre nuevo": {
+      "exact": 0,
+      "total": 20
+    }
+  },
+  "narrow_threshold_pass": false,
+  "release_gate": false,
+  "note": "AST estructural/exactitud textual, no ejecución de código. Incluso un resultado alto sería solo un candidato especializado, no un modelo general ni aprobación para publicar.",
+  "unseen_operations": {
+    "candidate_exact": 0,
+    "mini_exact": 0,
+    "total": 10
+  },
+  "code_syntax": {
+    "candidate": 30,
+    "mini": 16,
+    "total": 40
+  },
+  "examples": [
+    {
+      "user": "En informática, ¿qué quiere decir Python?",
+      "assistant": "Python es un lenguaje de programación de propósito general.",
+      "kind": "concepto",
+      "group": "paráfrasis",
+      "response": "def operacion(n):\n    return sorted(valores)",
+      "exact": false,
+      "valid_python_syntax": null,
+      "error": null
+    },
+    {
+      "user": "Escribe una función Python llamada accion para obtener el cuadrado de un número.",
+      "assistant": "def accion(n):\n    return n * n",
+      "kind": "código",
+      "group": "nombre nuevo",
+      "response": "def resolver(n):\n    return n * n",
+      "exact": false,
+      "valid_python_syntax": true,
+      "error": null
+    },
+    {
+      "user": "Necesito una función de Python con nombre f cuya tarea sea ordenar una lista de números.",
+      "assistant": "def f(valores):\n    return sorted(valores)",
+      "kind": "código",
+      "group": "paráfrasis",
+      "response": "def f(valores):\n    return sorted(valores)",
+      "exact": true,
+      "valid_python_syntax": true,
+      "error": null
+    },
+    {
+      "user": "Escribe una función Python llamada f para calcular el resto de dividir dos números.",
+      "assistant": "def f(a, b):\n    return a % b",
+      "kind": "código",
+      "group": "tarea nueva",
+      "response": "def f(a, b):\n    return sorted(a + b)",
+      "exact": false,
+      "valid_python_syntax": true,
+      "error": null
+    }
+  ],
+  "conclusion": "El candidato aprende algunos patrones de funciones conocidas, pero no generaliza conceptos, nombres de funciones nuevos ni operaciones no vistas. No apto para activación pública, incluso como selector de código. Se conserva Nexus Mini y el editor de programación.",
+  "reproducibility": {
+    "seed": 73,
+    "commands": [
+      "python research/train_codex_cpu.py --steps 700 --threads 4 --output runs/codex-cpu",
+      "python research/evaluate_codex_unseen.py"
+    ],
+    "dependencies": {
+      "torch": "2.16.0+cpu",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    }
+  }
+}

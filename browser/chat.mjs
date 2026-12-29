@@ -1,12 +1,13 @@
+import {calculate} from "./tools.mjs";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
 const STORAGE="nexus-ai-chats-v2",MAX_CHATS=35,MAX_TURNS=80,MAX_CONTEXT_TURNS=12;
 const icon=(name)=>{const map={copy:"⧉",edit:"✎",retry:"↻",like:"♡",dislike:"−",share:"⇧"};return map[name]||"·"};
-let chats=[],currentId=null,ready=false,busy=false,active=null,requestId=0,worker,editing=null;
+let chats=[],currentId=null,ready=false,busy=false,active=null,requestId=0,worker,editing=null,readVoice=false;
 try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");if(Array.isArray(saved.chats)){chats=saved.chats.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.turns)).slice(0,MAX_CHATS);currentId=chats.some(c=>c.id===saved.currentId)?saved.currentId:null;for(const c of chats)for(const t of c.turns)if(t.status==="pending")t.status="empty";}}catch{}
 function current(){return chats.find(c=>c.id===currentId)||null;}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify({chats:chats.slice(0,MAX_CHATS),currentId}));}catch{}}
 function updateStatus(text){status.textContent=text;}
-function setBusy(v){busy=v;send.hidden=v;stop.hidden=!v;send.disabled=!ready||!prompt.value.trim();document.querySelectorAll("[data-prompt]").forEach(b=>b.disabled=!ready||busy);document.querySelectorAll("[data-id-action]").forEach(b=>b.disabled=busy);}
+function setBusy(v){busy=v;send.hidden=v||!prompt.value.trim();stop.hidden=!v;$("mic").hidden=v||!!prompt.value.trim();send.disabled=!ready||!prompt.value.trim();document.querySelectorAll("[data-prompt]").forEach(b=>b.disabled=!ready||busy);document.querySelectorAll("[data-id-action]").forEach(b=>b.disabled=busy);}
 function scroll(){chat.scrollTop=chat.scrollHeight;}
 function resize(){prompt.style.height="auto";prompt.style.height=Math.min(prompt.scrollHeight,140)+"px";setBusy(busy);}
 function openMenu(v){$("sidebar").classList.toggle("open",v);$("overlay").hidden=!v;}
@@ -21,7 +22,7 @@ function addMessage(role,text,turn,index,streaming=false){
  const el=document.createElement("article");el.className="message "+role;
  if(role==="assistant"){const img=document.createElement("img");img.src="./nexus-logo.svg";img.alt="Nexus AI";el.append(img);}
  const body=document.createElement("div");body.className="content";
- const bubble=document.createElement("div");bubble.className="bubble";renderMarkup(bubble,text);body.append(bubble);el.append(body);messages.append(el);
+ const bubble=document.createElement("div");bubble.className="bubble";renderMarkup(bubble,text);if(role==="assistant"&&turn.tool){const badge=document.createElement("small");badge.className="tool-label";badge.textContent=turn.tool;body.append(badge);}body.append(bubble);el.append(body);messages.append(el);
  const actions=document.createElement("div");actions.className="actions";body.append(actions);
  if(!streaming)actionsFor(actions,role,text,turn,index);
  return {body,bubble,actions};
@@ -63,7 +64,7 @@ function init(){
   if(data.type==="token"){renderMarkup(active.bubble,data.value);scroll();}
   if(data.type==="done"){
    const c=chats.find(x=>x.id===active.chatId),t=c?.turns[active.index];
-   if(t){t.assistant=data.answer||"";t.status=data.answer?"done":data.stopped?"stopped":"empty";if(data.error)t.status="empty";persist();}
+   if(t){t.assistant=data.answer||"";t.status=data.answer?"done":data.stopped?"stopped":"empty";if(data.error)t.status="empty";persist();if(t.assistant)speak(t.assistant);}
    active=null;setBusy(false);render();
   }
  };
@@ -71,6 +72,7 @@ function init(){
 }
 function generate(index,sample=false){
  const c=current(),t=c?.turns[index];if(!c||!t||!ready||busy)return;
+ const local=calculate(t.user);if(local){t.assistant=local.answer;t.tool=local.tool;t.status="done";persist();render();speak(local.answer);return;}delete t.tool;
  const prior=c.turns.slice(Math.max(0,index-MAX_CONTEXT_TURNS),index).filter(t=>t.assistant).flatMap(t=>[{role:"user",content:t.user},{role:"assistant",content:t.assistant}]);
  t.assistant="";t.status="pending";persist();render();const {bubble}=addMessage("assistant","…",t,index,true);active={bubble,id:++requestId,chatId:c.id,index};setBusy(true);scroll();worker.postMessage({type:"ask",id:active.id,message:t.user,history:prior,sample});
 }
@@ -100,4 +102,19 @@ $("search-chats").oninput=renderList;
 $("new").onclick=newChat;$("new-side").onclick=newChat;
 form.addEventListener("submit",e=>{e.preventDefault();ask(prompt.value);});prompt.addEventListener("input",resize);prompt.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(prompt.value);}});
 document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>ask(b.dataset.prompt));stop.onclick=stopActive;
+
+function sayNotice(title,text){const p=document.createElement("p");p.textContent=text;dialog(title,p,"Cerrar",()=>true);}
+function localVoice(){return window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith("es"))||null;}
+function speak(text){if(!readVoice||!localVoice()||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(text);u.voice=localVoice();u.lang=u.voice.lang;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}
+$("voice").onclick=()=>{if(readVoice){readVoice=false;window.speechSynthesis?.cancel();$("voice").setAttribute("aria-pressed","false");return;}if(!localVoice()){sayNotice("Lectura en voz alta","Este dispositivo no tiene una voz local en español disponible.");return;}readVoice=true;$("voice").setAttribute("aria-pressed","true");const last=current()?.turns.at(-1)?.assistant;if(last)speak(last);};
+$("mic").onclick=async()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||typeof R.available!=="function"){sayNotice("Dictado","El reconocimiento de voz local no está disponible en este navegador.");return;}try{if(await R.available({langs:["es-ES"],processLocally:true})!=="available"){sayNotice("Dictado","La voz local en español aún no está disponible en este dispositivo.");return;}const r=new R();r.lang="es-ES";r.processLocally=true;r.onresult=e=>{prompt.value=(prompt.value+" "+e.results[0][0].transcript).trim();resize();};r.onerror=()=>sayNotice("Dictado","No fue posible escuchar el mensaje.");r.start();}catch{sayNotice("Dictado","No fue posible iniciar el reconocimiento local.");}};
+function showTools(){
+ const box=document.createElement("div");box.className="tool-list";const calc=document.createElement("button");calc.textContent="Calculadora";calc.onclick=()=>{$("dialog").close();const input=document.createElement("input");input.placeholder="Ej.: (12 + 8) / 2";input.setAttribute("aria-label","Operación matemática");dialog("Calculadora",input,"Calcular",()=>{if(!calculate(input.value))return false;ask(input.value);return true;});};const attach=document.createElement("button");attach.textContent="Adjuntar texto";attach.onclick=()=>{$("dialog").close();$("text-file").click();};box.append(calc,attach);dialog("Herramientas",box,"Cerrar",()=>true);openMenu(false);
+}
+$("text-file").onchange=async()=>{const file=$("text-file").files[0];$("text-file").value="";if(!file)return;if(file.size>400){sayNotice("Adjuntar texto","Por ahora el modelo admite archivos de texto muy pequeños, de hasta 400 bytes.");return;}try{const text=await file.text();prompt.value=(prompt.value+" "+text).trim();resize();prompt.focus();}catch{sayNotice("Adjuntar texto","No se pudo leer el archivo.");}};
+$("plus").onclick=showTools;$("nav-tools").onclick=showTools;$("side-tools").onclick=showTools;
+$("nav-home").onclick=newChat;$("side-home").onclick=newChat;
+$("nav-chats").onclick=()=>openMenu(true);$("side-chats").onclick=()=>{$("search-wrap").hidden=false;$("search-chats").focus();};
+$("search-toggle").onclick=()=>{$("search-wrap").hidden=!$("search-wrap").hidden;if(!$("search-wrap").hidden)$("search-chats").focus();else{$("search-chats").value="";renderList();}};
+$("nav-more").onclick=()=>$("about").click();$("side-more").onclick=()=>$("about").click();
 render();setBusy(false);init();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});

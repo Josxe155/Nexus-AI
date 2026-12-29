@@ -1,0 +1,34 @@
+{
+  "release": "0.2.0-mobile-experimental",
+  "weights_parameters": 563904,
+  "weights_bytes": 2681920,
+  "generated_output_parity": {
+    "passed": 253,
+    "total": 253
+  },
+  "raw_model_factual_screen": {
+    "mini": 3,
+    "mobile_plus": 4,
+    "total": 20,
+    "note": "Preliminary keyword heuristic, not general intelligence."
+  },
+  "non_arithmetic_unseen_instruction_exact": {
+    "mini": 9,
+    "mobile_plus": 47,
+    "total": 60
+  },
+  "combined_with_explicit_local_calculator": {
+    "mini": 127,
+    "mobile_plus": 165,
+    "total": 178,
+    "note": "Arithmetic handled by independent calculator, not model."
+  },
+  "old_heldout_combined": {
+    "mini": 40,
+    "mobile_plus": 41,
+    "total": 46
+  },
+  "limitations": "Small experimental Spanish model, not general assistant; no external prompt submission. Keep prior mini weights.",
+  "status": "experimental-not-deployed",
+  "reason": "General factual screening 4/20; do not replace current public model."
+}

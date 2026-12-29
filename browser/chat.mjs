@@ -1,4 +1,4 @@
-import {setupSettings,preferences,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=12";
+import {setupSettings,preferences,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=13";
 import {calculate} from "./tools.mjs";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
 const STORAGE="nexus-ai-chats-v2",MAX_CHATS=35,MAX_TURNS=80,MAX_CONTEXT_TURNS=12;
@@ -112,6 +112,16 @@ function localVoice(){const voices=window.speechSynthesis?.getVoices().filter(v=
 function speak(text){if(!readVoice||!localVoice()||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(text);u.voice=localVoice();u.lang=u.voice.lang;u.rate=preferences().voiceRate;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}
 $("voice").onclick=()=>{if(readVoice){readVoice=false;window.speechSynthesis?.cancel();$("voice").setAttribute("aria-pressed","false");return;}if(!localVoice()){sayNotice("Lectura en voz alta","Este dispositivo no tiene una voz local en español disponible.");return;}readVoice=true;$("voice").setAttribute("aria-pressed","true");const last=current()?.turns.at(-1)?.assistant;if(last)speak(last);};
 $("mic").onclick=async()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||typeof R.available!=="function"){sayNotice("Dictado","El reconocimiento de voz local no está disponible en este navegador.");return;}try{if(await R.available({langs:[preferences().voiceLang||"es-ES"],processLocally:true})!=="available"){sayNotice("Dictado","La voz local en español aún no está disponible en este dispositivo.");return;}const r=new R();r.lang=preferences().voiceLang||"es-ES";r.processLocally=true;r.onresult=e=>{const text=applyDictionary(e.results[0][0].transcript);recordDictation(text);prompt.value=(prompt.value+" "+text).trim();resize();};r.onerror=()=>sayNotice("Dictado","No fue posible escuchar el mensaje.");r.start();}catch{sayNotice("Dictado","No fue posible iniciar el reconocimiento local.");}};
+async function voiceTurn(){
+ if(!ready||busy){sayNotice("Next","Espera a que el chat esté disponible.");return;}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R||typeof R.available!=="function"||!localVoice()){sayNotice("Next","Este navegador no tiene reconocimiento de voz y voz local compatibles. Puedes escribir a Nexus AI.");return;}
+ try{const lang=preferences().voiceLang||"es-ES";if(await R.available({langs:[lang],processLocally:true})!=="available"){sayNotice("Next","No está instalado el reconocimiento local para este idioma.");return;}
+ const r=new R();r.lang=lang;r.processLocally=true;r.continuous=false;
+ r.onresult=e=>{const t=applyDictionary(e.results[0][0].transcript).trim();if(!t)return;recordDictation(t);readVoice=true;$("voice").setAttribute("aria-pressed","true");ask(t);};
+ r.onerror=()=>sayNotice("Next","No fue posible escuchar el mensaje. Verifica el permiso de micrófono.");r.start();
+ }catch{sayNotice("Next","No fue posible iniciar la voz local.");}
+}
 function showTools(){
  const box=document.createElement("div");box.className="tool-list";const calc=document.createElement("button");calc.textContent="Calculadora";calc.onclick=()=>{$("dialog").close();const input=document.createElement("input");input.placeholder="Ej.: (12 + 8) / 2";input.setAttribute("aria-label","Operación matemática");dialog("Calculadora",input,"Calcular",()=>{if(!calculate(input.value))return false;ask(input.value);return true;});};const attach=document.createElement("button");attach.textContent="Adjuntar texto";attach.onclick=()=>{$("dialog").close();$("text-file").click();};box.append(calc,attach);dialog("Herramientas",box,"Cerrar",()=>true);openMenu(false);
 }
@@ -141,9 +151,11 @@ const ui=setupSettings({hosted,closeMenu:()=>openMenu(false),getHistory:()=>({ch
  eraseAccountLocal:uid=>{if(uid)try{localStorage.removeItem(STORAGE+":"+uid);}catch{}},
  clearHistory:()=>{if(busy)return;chats=[];currentId=null;persist();render();},
  isBusy:()=>busy,voiceAvailable:()=>!!localVoice(),toggleVoice:()=>$("voice").click(),
- openTools:showTools,notice:t=>sayNotice("Nexus AI",t)});
+ openTools:showTools,notice:t=>sayNotice("Nexus AI",t),voiceTurn,newChat,openChat:id=>{if(busy)return;const c=chats.find(x=>x.id===id&&!x.archived);if(c){currentId=c.id;persist();render();}},prepare:text=>{prompt.value=text;resize();prompt.focus();},reminder:t=>{const box=document.createElement("div");box.className="reminder-toast";box.setAttribute("role","status");box.textContent="Recordatorio: "+t;const parent=document.querySelector("dialog[open]")||document.body;parent.append(box);setTimeout(()=>box.remove(),9000);}});
 $("about").onclick=()=>ui.settings();$("model-info").onclick=()=>ui.settings();
-$("nav-more").onclick=()=>ui.settings();$("side-more").onclick=()=>ui.settings();
+$("nav-more").onclick=()=>ui.more();$("side-more").onclick=()=>ui.more();
+$("nav-chats").onclick=()=>ui.next();$("side-chats").onclick=()=>ui.next();$("nav-tools").onclick=()=>ui.codePanel();$("side-tools").onclick=()=>ui.codePanel();
+for(const [id,fn] of [["side-images",ui.images],["side-space",ui.space],["side-plugins",ui.plugins],["side-projects",ui.projects]]){$(id).onclick=()=>fn();}
 $("account").hidden=false;$("account").onclick=()=>{if(!busy)ui.account();};
 if(preferences().startScreen==="new")currentId=null;render();setBusy(false);init();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
 try{

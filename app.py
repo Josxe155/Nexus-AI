@@ -101,8 +101,8 @@ NEXUS_CSS = """
   --border-color-primary: #29425e !important;
   --link-text-color: #84bfff !important;
 }
-body, .gradio-container { background: radial-gradient(ellipse at 12% 0%, #143f75 0%, transparent 48%), radial-gradient(ellipse at 92% 3%, #6d1930 0%, transparent 44%), #081322 !important; }
-.gradio-container {max-width: 1120px !important; padding: 24px 24px 12px !important; margin: auto !important; }
+body { background: radial-gradient(ellipse at 12% 0%, #143f75 0%, transparent 48%), radial-gradient(ellipse at 92% 3%, #6d1930 0%, transparent 44%), #081322 !important; }
+.gradio-container {background:transparent !important;max-width: 1120px !important; padding: 24px 24px 12px !important; margin: auto !important; }
 #nexus-header { border: 0; padding: 0; background: transparent; }
 .nx-header {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 18px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#318aff,#243c5e 48%,#ed3d56) 1;}
 .nx-brand {display:flex;align-items:center;gap:12px;}
@@ -113,11 +113,15 @@ body, .gradio-container { background: radial-gradient(ellipse at 12% 0%, #143f75
 .nx-badge i {width:7px;height:7px;background:#6ac9fd;border-radius:50%;box-shadow:0 0 10px #30a8ff80;}
 #nexus-intro {background:transparent;border:0;text-align:center;padding:12px 0 2px;}
 .nx-intro h1 {font-size:clamp(26px,4vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.05em;color:#f1f6ff;margin:8px 0 8px;}
-.nx-intro p {color:#aec0d8;font-size:14px;margin:0 auto;max-width:630px;}
+.nx-intro p {color:#aec0d8;font-size:14px;margin:0 auto;max-width:630px;margin-inline:auto !important;}
 #nexus-conversation {border:1px solid #304963 !important;background:#0d1b2d !important;border-radius:22px !important;box-shadow:0 12px 42px #0003;overflow:hidden;}
+#nexus-conversation .examples {display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px !important;max-width:520px !important;width:100% !important;margin-inline:auto !important;padding:12px;}
+#nexus-conversation .example {width:100% !important;min-width:0 !important;border-radius:14px !important;min-height:60px;white-space:normal;}
+#nexus-conversation .example:hover {background:#1b3858 !important;border-color:#5b94d9 !important;}
+#nexus-composer .input-container {border-radius:24px !important;min-height:54px;padding:7px 9px !important;border:1px solid #3b5472 !important;align-items:center;}
 #nexus-composer textarea {font-size:16px !important;line-height:1.5 !important;color:#eef5ff !important;}
 #nexus-composer textarea::placeholder {color:#91aac7 !important;}
-#nexus-composer button {background:linear-gradient(110deg,#135ac3,#b51e38) !important;color:white !important;border:1px solid #726384 !important;}
+#nexus-composer button {background:linear-gradient(110deg,#135ac3,#b51e38) !important;color:white !important;border:1px solid #726384 !important;min-height:36px;border-radius:18px !important;padding-inline:14px !important;}
 button {transition:background-color .16s ease,border-color .16s ease,transform .16s ease;}
 button:active {transform:scale(.98);}
 #nexus-experimental {text-align:center;font-size:12px;color:#9eb4cd;padding:4px 0 0;}
@@ -133,7 +137,11 @@ footer {opacity:.85;color:#a6b9d2 !important;}
  .nx-badge{padding:6px 8px;font-size:11px;}
  #nexus-intro{padding:4px 0;}
  .nx-intro p{font-size:13px;}
- #nexus-conversation{border-radius:16px !important;}
+ #nexus-conversation{border-radius:16px !important;max-height:clamp(210px,42dvh,340px) !important;}
+ #nexus-conversation .examples{gap:8px !important;padding:8px !important;}
+ #nexus-conversation .example{min-height:56px;font-size:13px !important;}
+ #nexus-composer .input-container{min-height:50px;}
+ #nexus-experimental{font-size:11px;}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none;} button:active{transform:none;}}
 """

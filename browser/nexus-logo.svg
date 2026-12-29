@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nexus AI">
+  <defs>
+    <linearGradient id="nexus-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#197aff"/>
+      <stop offset=".48" stop-color="#12345c"/>
+      <stop offset="1" stop-color="#d42240"/>
+    </linearGradient>
+    <linearGradient id="nexus-n" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e8f7ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="18" fill="url(#nexus-bg)" stroke="#87a6dc" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M18 45V19l28 26V19" stroke="#08192d" stroke-opacity=".5" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1)"/>
+  <path d="M18 45V19l28 26V19" stroke="url(#nexus-n)" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="18" cy="19" r="3.1" fill="#8ae4ff"/><circle cx="46" cy="45" r="3.1" fill="#ff8a9a"/>
+</svg>

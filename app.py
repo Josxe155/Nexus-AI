@@ -190,7 +190,32 @@ with gr.Blocks(title="Nexus AI",analytics_enabled=False) as demo:
         analytics_enabled=False,
     )
     gr.Markdown(status()+" · No compartas información sensible. [Código del proyecto](https://github.com/Josxe155/Nexus-AI)",elem_id="nexus-experimental")
+
 if __name__=="__main__":
-    demo.queue(default_concurrency_limit=1,max_size=16).launch(
-        server_name="0.0.0.0",server_port=int(os.getenv("PORT","7860")),
-        theme=NEXUS_THEME,css=NEXUS_CSS,favicon_path=ROOT/"nexus-logo.svg",footer_links=[])
+    # Serve the CPU browser experience at the original URL. Gradio remains
+    # available at /servidor for testing and compatibility with the Space.
+    from fastapi import FastAPI, HTTPException
+    from fastapi.responses import FileResponse
+    from fastapi.staticfiles import StaticFiles
+    import uvicorn
+    web=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
+
+    @web.get("/model/{name}")
+    def browser_weights(name: str):
+        types={"config.json":"application/json","tokenizer.json":"application/json",
+               "model.safetensors":"application/octet-stream"}
+        if name not in types:
+            raise HTTPException(status_code=404)
+        return FileResponse(ROOT/"models/nexus-mini"/name,media_type=types[name],
+                            headers={"Cache-Control":"public, max-age=3600"})
+
+    @web.get("/favicon.ico")
+    def browser_favicon():
+        return FileResponse(ROOT/"nexus-logo.svg",media_type="image/svg+xml")
+
+    demo.queue(default_concurrency_limit=1,max_size=16)
+    web=gr.mount_gradio_app(web,demo,path="/servidor",
+        theme=NEXUS_THEME,css=NEXUS_CSS,favicon_path=str(ROOT/"nexus-logo.svg"),
+        footer_links=[],show_error=False,ssr_mode=False)
+    web.mount("/",StaticFiles(directory=ROOT/"browser",html=True),name="nexus-cpu")
+    uvicorn.run(web,host="0.0.0.0",port=int(os.getenv("PORT","7860")))

@@ -15,3 +15,8 @@ restored/
 /dist-firebase/
 
 /.firebase/
+
+/local-models/weights/
+/local-models/bin/
+/local-models/cache/
+/local-models/.runtime/

@@ -138,3 +138,7 @@ node tests/dot.mjs
 python scripts/build_firebase.py
 CHROMIUM_PATH=/usr/bin/chromium node tests/dot-browser.cjs
 ```
+
+## Modelos preentrenados avanzados (web v20)
+
+La web conserva Nexus Mini y añade perfiles opcionales Nexus 6.1 (Qwen3 4B), Galact 1.2 Pro (Qwen2.5-Coder 7B), Nexus Meta (Llama 3.1 8B aportado legítimamente por el usuario), Nexus Vision Pro (Stable Diffusion) y Nexus Live · Whisper Medium. Utilizan motores CPU locales; sus pesos se instalan por separado. [Guía de instalación, fuentes y licencias](local-models/README.md).

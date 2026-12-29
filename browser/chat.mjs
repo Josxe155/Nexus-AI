@@ -1,8 +1,9 @@
+import {generateLocalText} from "./local-model-client.mjs?v=20";
 import {setupDot} from "./dot.mjs?v=19";
-import {setupSettings,preferences,selectedModel,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=19";
+import {setupSettings,preferences,selectedModel,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=20";
 import {calculate} from "./tools.mjs";
 import {summarizeText} from "./creative.mjs?v=19";
-import {generationOptions} from "./model-catalog.mjs?v=19";
+import {generationOptions} from "./model-catalog.mjs?v=20";
 import {makeIcon,refreshStaticIcons,decorateMoreIcons} from "./icons.mjs?v=19";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
 const STORAGE="nexus-ai-chats-v2",MAX_CHATS=35,MAX_TURNS=80,MAX_CONTEXT_TURNS=12;
@@ -87,8 +88,8 @@ function ensureChat(question){
  let c=current();if(!c||c.archived){c={id:crypto.randomUUID?.()||String(Date.now()),title:question.trim().slice(0,42),turns:[],created:Date.now()};chats.unshift(c);chats=chats.slice(0,MAX_CHATS);currentId=c.id;}
  return c;
 }
-function stopActive(){if(busy&&worker){active?.typing?.stopping();worker.postMessage({type:"stop"});}}
-function clearActive(){active?.typing?.dispose();active=null;}
+function stopActive(){if(!busy)return;active?.typing?.stopping();if(active?.external)active.external.abort();else if(worker)worker.postMessage({type:"stop"});}
+function clearActive(){active?.external?.abort();active?.typing?.dispose();active=null;}
 function newChat(){if(busy){const c=current(),t=c?.turns[active?.index];if(t&&t.status==="pending")t.status="stopped";worker.terminate();ready=false;clearActive();init();}currentId=null;closeEdit();prompt.value="";resize();persist();setBusy(false);render();openMenu(false);}
 function init(){
  worker=new Worker("./worker.mjs?v=19",{type:"module"});
@@ -128,7 +129,23 @@ function generate(index,sample=false){
  if(preferences().safeMode&&reduceSensitive(t.user)){t.assistant="Este modo reduce temas sensibles. Puedes reformular tu consulta de forma general.";t.status="done";persist();render();ui.receiveVoice(t.assistant);return;}
  const local=routeLocalTool(t.user,c,index);if(local){t.assistant=local.answer;t.tool=local.tool;t.status="done";persist();render();ui.receiveVoice(local.answer);speak(local.answer);void notifyComplete();return;}delete t.tool;
  const prior=preferences().context?c.turns.slice(Math.max(0,index-MAX_CONTEXT_TURNS),index).filter(t=>t.assistant).flatMap(t=>[{role:"user",content:t.user},{role:"assistant",content:t.assistant}]):[];
- t.assistant="";t.status="pending";persist();render();const {bubble}=addMessage("assistant","…",t,index,true);active={bubble,typing:startTyping(bubble),id:++requestId,chatId:c.id,index};setBusy(true);scroll();const options=generationOptions(selectedModel().id,{regenerate:sample});worker.postMessage({type:"ask",id:active.id,message:t.user,history:prior,...options});
+ t.assistant="";t.status="pending";persist();render();const {bubble}=addMessage("assistant","…",t,index,true);active={bubble,typing:startTyping(bubble),id:++requestId,chatId:c.id,index};setBusy(true);scroll();const selected=selectedModel(),options=generationOptions(selected.id,{regenerate:sample});
+ if(selected.kind==="external"){
+  const job=active;job.external=new AbortController();t.tool=selected.name;
+  const history=prior.slice(-10).map(m=>({role:m.role,content:String(m.content).slice(0,2000)})).filter(m=>m.content.trim());
+  // Prior turns are complete pairs; retain order and bound the amount sent to the engine.
+  const context=[];let budget=9000-t.user.length;for(let i=history.length-2;i>=0;i-=2){if(history[i].role!=="user"||history[i+1].role!=="assistant")continue;const pairSize=history[i].content.length+history[i+1].content.length;if(pairSize>budget)break;context.unshift(history[i],history[i+1]);budget-=pairSize;}
+  const conversation=[...context,{role:"user",content:t.user.slice(0,4000)}];
+  void generateLocalText({model:selected.id,messages:conversation,signal:job.external.signal,onToken:value=>{
+   if(active===job)job.typing.update(preferences().safeMode&&reduceSensitive(value)?"Contenido reducido por tu configuración.":value);
+  },onStatus:text=>{if(active===job)updateStatus(text);}}).then(answer=>{
+   if(active!==job)return;t.assistant=preferences().safeMode&&reduceSensitive(answer)?"Contenido reducido por tu configuración.":answer||"";t.status=t.assistant?"done":"empty";
+  }).catch(error=>{
+   if(active!==job)return;const stopped=job.external.signal.aborted;t.status=stopped?"stopped":"empty";t.assistant=stopped?"Respuesta detenida.":String(error.message||"El motor local no respondió.");
+  }).finally(()=>{
+   if(active!==job)return;persist();ui.receiveVoice(t.assistant||"");if(t.status==="done"){speak(t.assistant);void notifyComplete();}clearActive();setBusy(false);updateStatus("Listo");render();
+  });
+ }else worker.postMessage({type:"ask",id:active.id,message:t.user,history:prior,...options});
 }
 function ask(value){
  const text=value.trim();if(!text||!ready||busy)return false;if(preferences().haptic)try{navigator.vibrate?.(12);}catch{}

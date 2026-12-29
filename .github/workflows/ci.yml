@@ -22,6 +22,7 @@ jobs:
       - run: node browser/verify-settings.mjs
       - run: node --test tests/api.test.mjs tests/communication.mjs tests/model-catalog.mjs tests/vision-mini.mjs
       - run: node tests/creative.mjs
+      - run: node --test local-models/server.test.mjs local-models/llm-test.mjs local-models/image.test.mjs local-models/voice.test.mjs
       - run: python scripts/build_firebase.py
       - run: python train.py --steps 2 --save-every 2 --output /tmp/nexus-smoke --device cpu
       - run: NEXUS_MODEL_DIR=/tmp/nexus-smoke python -c 'from app import demo, reply; assert isinstance(reply("Hola", []), str)'

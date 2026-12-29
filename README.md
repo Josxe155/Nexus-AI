@@ -122,3 +122,19 @@ una vista previa local; no transmite ni analiza la pantalla.
 Desde un chat vacío, **Escribir** abre Canvas, **Resumir** permite adjuntar texto, **Programar** abre Nexus Codex y **Diseñar** abre el creador de gráficos. Las preguntas de ejemplo se pueden ocultar en Configuración. Debajo del chat se muestra cuándo está listo el modelo local.
 
 Para probar la web, ejecuta `python scripts/build_firebase.py` y luego `python -m http.server 8000 --bind 127.0.0.1 --directory dist-firebase`. Abre http://127.0.0.1:8000/. El acceso con cuenta requiere Firebase Hosting. Consulta [FIREBASE.md](FIREBASE.md) para publicar.
+
+## Nexus AI Web v18
+
+El botón **Dot** (Ctrl + K o ⌘ + K) abre el asistente de herramientas. Dot toma los primeros 250 caracteres del borrador y sugiere una de nueve herramientas. Puedes cambiar la consulta, abrir la sugerencia con Enter o cerrar con Escape. Todo se calcula localmente. Las sugerencias pueden equivocarse. El texto de la consulta no se copia al editor elegido.
+
+Dot usa un clasificador por centroides TF-IDF de trigramas de caracteres entrenado con 64 ejemplos en español. Para regenerar los pesos, ejecuta `python scripts/train_dot.py`. El chat sigue usando Nexus Mini experimental. Dot no genera respuestas de propósito general.
+
+En **Nexus Codex**, «Abrir archivo» importa hasta 30 000 caracteres como borrador local. La importación no ejecuta el contenido. Ctrl + Enter o ⌘ + Enter acciona el botón de ejecución del editor según el lenguaje seleccionado.
+
+Pruebas desde la raíz con Playwright y Chromium disponibles:
+
+```sh
+node tests/dot.mjs
+python scripts/build_firebase.py
+CHROMIUM_PATH=/usr/bin/chromium node tests/dot-browser.cjs
+```

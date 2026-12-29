@@ -28,7 +28,7 @@ html .icon:hover,html .composer-icon:hover{background:var(--surface-active)}
 html button:focus-visible,html a:focus-visible,html input:focus-visible,html textarea:focus-visible,html select:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 html .welcome-copy h1{font-weight:570;font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;margin:0 0 8px}
 html .welcome-copy p{font-size:clamp(22px,3vw,28px);letter-spacing:-.035em}
-.welcome-copy::before{content:"";display:block;width:56px;height:56px;margin:0 auto 18px;background:url('./nexus-logo.svg?v=17') center/contain no-repeat;opacity:.98}
+.welcome-copy::before{content:"";display:block;width:56px;height:56px;margin:0 auto 18px;background:url('./nexus-logo.svg?v=18') center/contain no-repeat;opacity:.98}
 html .chat{scrollbar-color:var(--surface-active) transparent}
 html .message.assistant>.content{padding-top:2px}
 html .message .bubble{font-size:15px;line-height:1.7}
@@ -140,4 +140,79 @@ html .model-catalog-row[aria-disabled=true] .row-label>small:first-of-type{color
 @media(max-width:420px){
  html #model-info #model-label{max-width:100%;font-size:14px}
  html #model-info{min-width:0;flex:0 1 auto}
+}
+
+/* Inicio, conversación y asistente local */
+:root{--ember:#80eaca;--ember-soft:#14302b;--ember-deep:#50c8a6}
+html[data-theme=light]{--ember:#096753;--ember-soft:#d9f4ec;--ember-deep:#16836d}
+html .app:has(#welcome:not([hidden])){
+  background:radial-gradient(ellipse 65% 50% at 50% 34%,color-mix(in srgb,var(--ember) 7%,transparent),transparent);
+}
+html .welcome-copy:before,.orbit:before,.orbit:after{display:none}
+html .orbit{width:78px;aspect-ratio:1;background-size:100%;filter:drop-shadow(0 8px 24px #40cfac28)}
+html .auth-brand .orbit{width:110px}
+html #welcome h1{font-weight:550;letter-spacing:-.045em;margin:18px 0 6px;font-size:clamp(25px,3.2vw,40px)}
+html #welcome p{letter-spacing:0;font-size:15px}
+html .bottom,html[data-theme=light] .bottom{background:transparent}
+main:has(#welcome[hidden]) :is(.launchers,.examples){display:none}
+main:has(#welcome:not([hidden])){overflow:auto;scrollbar-width:thin}
+html main .chat:has(#welcome:not([hidden])){flex:none;overflow:visible;padding:0;margin:auto 0 0}
+main:has(#welcome:not([hidden])) .bottom{margin-bottom:auto}
+html main #composer,html[data-theme=light] main #composer{
+ display:grid;grid-template-columns:auto 1fr auto;gap:3px;padding:10px 12px;
+ border-radius:26px;background:color-mix(in srgb,var(--surface) 75%,var(--canvas));
+ box-shadow:0 8px 36px #0001
+}
+html main #prompt{grid-column:1/-1;grid-row:1;width:100%;text-align:left;padding:8px 10px;min-height:44px;font-size:16px}
+#plus{grid-column:1}
+#send,#stop,#mic{grid-column:3}
+html main #composer:focus-within{border-color:var(--ember-deep)}
+html .launchers{margin-top:18px;gap:8px}
+html .launchers button{border-radius:26px;background:var(--canvas);padding:10px 16px;font-size:14px}
+html .launchers button:hover{background:var(--surface);border-color:var(--nexus-ring)}
+html .examples{margin:6px 0}
+html .model-state{font-size:11px;margin-top:10px}
+#dot,.dot-head{display:flex;align-items:center;gap:8px}
+#dot{background:var(--surface);border-radius:30px;color:var(--fg);padding:6px 12px 6px 6px;font-size:14px;border:1px solid var(--line)}
+#dot:hover{border-color:var(--ember)}
+.dot-face{
+ width:28px;height:28px;display:inline-block;border-radius:55% 55% 45% 45%;
+ background:radial-gradient(circle at 31% 49%,#062921 9%,transparent 11%),
+ radial-gradient(circle at 69% 49%,#062921 9%,transparent 11%),
+ radial-gradient(circle at 30% 12%,#f0fff7,#76edc9 60%,#2cae96);
+ box-shadow:0 2px 10px #55daba26
+}
+#dot-panel{width:min(440px,94vw);padding:20px;background:var(--canvas);color:var(--fg);border-radius:24px;max-height:88dvh;border:1px solid var(--line)}
+#dot-panel::backdrop{background:#0009;backdrop-filter:blur(5px)}
+#dot-panel[open]{display:flex;flex-direction:column}
+.dot-head strong{font-size:21px}
+#dot-panel button{background:none;color:inherit;border:0}
+#dot-panel .dismiss{margin-left:auto;font-size:26px;width:40px;height:40px}
+#dot-panel input{flex:none;margin-top:15px;padding:14px;border-radius:15px;border:1px solid var(--line);background:var(--surface);font-size:16px;width:100%;color:inherit}
+#dot-panel p{margin:14px 4px;color:var(--muted);font-size:14px}
+.dot-actions{overflow:auto;scrollbar-width:thin}
+#dot-panel .dot-actions button{display:block;text-align:left;font-size:16px;width:100%;padding:11px 12px;border-radius:14px}
+.dot-actions small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+#dot-panel .dot-actions button:hover{background:var(--surface)}
+#dot-panel .dot-actions .recommended{background:var(--ember-soft);color:var(--ember)}
+@media(max-width:880px){
+ #dot span{display:none}
+ #dot{padding:5px}
+ html .launchers{display:flex;flex-wrap:wrap}
+ html .launchers button{padding:9px 12px}
+ html .orbit{width:60px}
+ html .app .top{gap:3px;padding-inline:9px}
+ html .brand img{display:none}
+}
+@media(max-width:560px){
+ html .launchers{display:grid;grid-template-columns:repeat(2,minmax(0,154px));margin-top:12px}
+ html .launchers button{padding:8px}
+ html #welcome p{font-size:14px}
+ html .examples button{font-size:12px;padding:7px}
+ html .chat:has(#welcome:not([hidden])) #welcome{padding:6px 0}
+}
+@media(max-height:680px){
+ html .orbit{width:44px}
+ html #welcome h1{margin:9px 0 3px;font-size:23px}
+ html .model-state{margin-top:5px}
 }

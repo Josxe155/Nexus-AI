@@ -1,8 +1,9 @@
-import {setupSettings,preferences,selectedModel,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=17";
+import {setupDot} from "./dot.mjs?v=18";
+import {setupSettings,preferences,selectedModel,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=18";
 import {calculate} from "./tools.mjs";
-import {summarizeText} from "./creative.mjs?v=17";
-import {generationOptions} from "./model-catalog.mjs?v=17";
-import {makeIcon,refreshStaticIcons,decorateMoreIcons} from "./icons.mjs?v=17";
+import {summarizeText} from "./creative.mjs?v=18";
+import {generationOptions} from "./model-catalog.mjs?v=18";
+import {makeIcon,refreshStaticIcons,decorateMoreIcons} from "./icons.mjs?v=18";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
 const STORAGE="nexus-ai-chats-v2",MAX_CHATS=35,MAX_TURNS=80,MAX_CONTEXT_TURNS=12;
 const icon=(name)=>{const map={copy:"⧉",edit:"✎",retry:"↻",like:"♡",dislike:"−",share:"⇧",canvas:"▤",speak:"♬"};return map[name]||"·"};
@@ -52,7 +53,7 @@ function startTyping(bubble){
 }
 function addMessage(role,text,turn,index,streaming=false){
  const el=document.createElement("article");el.className="message "+role;
- if(role==="assistant"){const img=document.createElement("img");img.src="./nexus-logo.svg?v=17";img.alt="Nexus AI";el.append(img);}
+ if(role==="assistant"){const img=document.createElement("img");img.src="./nexus-logo.svg?v=18";img.alt="Nexus AI";el.append(img);}
  const body=document.createElement("div");body.className="content";
  const bubble=document.createElement("div");bubble.className="bubble";renderMarkup(bubble,text);if(role==="assistant"&&turn.tool){const badge=document.createElement("small");badge.className="tool-label";badge.textContent=turn.tool;body.append(badge);}body.append(bubble);el.append(body);messages.append(el);
  const actions=document.createElement("div");actions.className="actions";body.append(actions);
@@ -90,7 +91,7 @@ function stopActive(){if(busy&&worker){active?.typing?.stopping();worker.postMes
 function clearActive(){active?.typing?.dispose();active=null;}
 function newChat(){if(busy){const c=current(),t=c?.turns[active?.index];if(t&&t.status==="pending")t.status="stopped";worker.terminate();ready=false;clearActive();init();}currentId=null;closeEdit();prompt.value="";resize();persist();setBusy(false);render();openMenu(false);}
 function init(){
- worker=new Worker("./worker.mjs?v=17",{type:"module"});
+ worker=new Worker("./worker.mjs?v=18",{type:"module"});
  worker.onmessage=({data})=>{
   if(data.type==="ready"){ready=true;updateStatus("Listo");setBusy(false);return;}
   if(data.type==="error"){ready=false;updateStatus("No fue posible cargar el modelo");setBusy(false);return;}
@@ -207,7 +208,8 @@ const ui=setupSettings({hosted,closeMenu:()=>openMenu(false),getHistory:()=>({ch
  clearHistory:()=>{if(busy)return;chats=[];currentId=null;persist();render();},
  isBusy:()=>busy,voiceAvailable:()=>!!localVoice(),toggleVoice:toggleReadVoice,
  askVoice:t=>{if(!ready||busy||!t.trim())return false;queueMicrotask(()=>{if(!ask(t))ui.receiveVoice("");});return true;},stopGeneration:stopActive,conversationText:()=>current()?.turns.map(t=>"Tú: "+t.user+"\nNexus AI: "+(t.assistant||"")).join("\n\n")||"",openTools:showTools,notice:t=>sayNotice("Nexus AI",t),voiceTurn,newChat,openChat:id=>{if(busy)return;const c=chats.find(x=>x.id===id&&!x.archived);if(c){currentId=c.id;persist();render();}},prepare:text=>{prompt.value=text;resize();prompt.focus();},reminder:t=>{const box=document.createElement("div");box.className="reminder-toast";box.setAttribute("role","status");box.textContent="Recordatorio: "+t;const parent=document.querySelector("dialog[open]")||document.body;parent.append(box);setTimeout(()=>box.remove(),9000);}});
-for(const button of welcome.querySelectorAll("[data-open]")){const launch={canvas:ui.canvas,summary:ui.summary,codePanel:ui.codePanel,imageStudio:ui.imageStudio}[button.dataset.open];if(launch)button.onclick=()=>launch();}
+setupDot(ui,prompt);
+for(const button of document.querySelectorAll("[data-open]")){const launch={canvas:ui.canvas,summary:ui.summary,codePanel:ui.codePanel,imageStudio:ui.imageStudio}[button.dataset.open];if(launch)button.onclick=()=>launch();}
 $("about").onclick=()=>ui.settings();$("model-info").onclick=()=>{if(!busy)ui.models();};
 $("nav-more").onclick=()=>ui.more();$("side-more").onclick=()=>ui.more();
 $("voice").onclick=()=>ui.next();$("nav-chats").onclick=()=>ui.next();$("side-chats").onclick=()=>ui.next();$("nav-tools").onclick=()=>ui.codePanel();$("side-tools").onclick=()=>ui.codePanel();

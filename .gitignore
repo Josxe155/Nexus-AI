@@ -13,3 +13,5 @@ data/corpus-expanded/
 runs/
 restored/
 /dist-firebase/
+
+/.firebase/

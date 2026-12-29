@@ -1,5 +1,5 @@
 // Separate learned visual model. Loads own weights only after a deliberate request.
-import {loadVisionMini,VISION_CATEGORIES,VISION_PALETTES} from "./vision-mini.mjs?v=17";
+import {loadVisionMini,VISION_CATEGORIES,VISION_PALETTES} from "./vision-mini.mjs?v=18";
 const labelPalette={ember:"Fuego",ocean:"Océano",twilight:"Atardecer",forest:"Bosque",mono:"Monocromo"};
 export function createVisionStudio(){
  const make=(t,cls,text)=>{let e=document.createElement(t);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};

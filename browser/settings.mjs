@@ -1,9 +1,9 @@
-import {createVisionStudio} from "./vision-studio.mjs?v=17";
-import {createModelSelector,DEFAULT_MODEL_ID,resolveModel,modelDisplayName} from "./model-catalog.mjs?v=17";
-import {createCanvas,createCodeStudio,safeHtmlPreview} from "./studio.mjs?v=17";
-import {createCommunication} from "./communication.mjs?v=17";
-import {createSummary,createImageStudio} from "./creative.mjs?v=17";
-import {createIntegrationTools,createDeveloperPanel} from "./integration-tools.mjs?v=17";
+import {createVisionStudio} from "./vision-studio.mjs?v=18";
+import {createModelSelector,DEFAULT_MODEL_ID,resolveModel,modelDisplayName} from "./model-catalog.mjs?v=18";
+import {createCanvas,createCodeStudio,safeHtmlPreview} from "./studio.mjs?v=18";
+import {createCommunication} from "./communication.mjs?v=18";
+import {createSummary,createImageStudio} from "./creative.mjs?v=18";
+import {createIntegrationTools,createDeveloperPanel} from "./integration-tools.mjs?v=18";
 // Nexus AI account and preferences: device-local settings, real OAuth through
 // Firebase, no enumeration of the device's accounts and no extra scopes.
 const key="nexus-ai-prefs-v1";
@@ -16,7 +16,7 @@ function apply(){document.documentElement.dataset.theme=prefs.theme==="system"?(
 function save(k,v){prefs[k]=v;try{localStorage.setItem(key+":"+scope,JSON.stringify(prefs));}catch{}apply();}
 export async function notifyComplete(){
  if(!prefs.notifications||!prefs.notifyResponses||!document.hidden||typeof Notification==="undefined"||Notification.permission!=="granted")return;
- try{const r=await navigator.serviceWorker?.ready;if(r)await r.showNotification("Nexus AI",{body:"Tu respuesta está lista.",icon:"./nexus-logo.svg?v=17",tag:"nexus-response"});else new Notification("Nexus AI",{body:"Tu respuesta está lista."});}catch{}
+ try{const r=await navigator.serviceWorker?.ready;if(r)await r.showNotification("Nexus AI",{body:"Tu respuesta está lista.",icon:"./nexus-logo.svg?v=18",tag:"nexus-response"});else new Notification("Nexus AI",{body:"Tu respuesta está lista."});}catch{}
 }
 export function applyDictionary(text){let out=String(text||"");for(const pair of prefs.dictionary||[]){if(pair.from&&pair.to)out=out.split(pair.from).join(pair.to);}return out;}
 export function recordDictation(text){if(prefs.dictationHistory&&text)save("dictationLog",[{text:String(text).slice(0,400),at:Date.now()},...(prefs.dictationLog||[])].slice(0,30));}
@@ -56,7 +56,7 @@ export function setupSettings(ctx){
  }
  async function getCloud(){
   if(!ctx.hosted)throw Error("Las cuentas están disponibles en la página de Firebase.");
-  if(!cloud)cloud=await import("./cloud.mjs?v=17");
+  if(!cloud)cloud=await import("./cloud.mjs?v=18");
   session=await cloud.connect();
   applyIdentity(session.a.currentUser);
   if(!authObserver)authObserver=session.auth.onAuthStateChanged(session.a,u=>applyIdentity(u))||true;
@@ -152,7 +152,7 @@ export function setupSettings(ctx){
   if(!seen)profile(true);else account();
  }
  function loginMethods(){
-  const body=make("div","screen-stack auth-methods");const img=make("img","auth-logo");img.src="./nexus-logo.svg?v=17";img.alt="";
+  const body=make("div","screen-stack auth-methods");const img=make("img","auth-logo");img.src="./nexus-logo.svg?v=18";img.alt="";
   body.append(img,make("h3","auth-heading","Inicia sesión o regístrate"),txt("Accede a tu cuenta para guardar una copia privada de tus conversaciones."));
   const p=txt("");const email=field("Correo electrónico","email");email.required=true;email.autocomplete="email";
   body.append(email,btn("Continuar",()=>{if(email.reportValidity())emailPassword(email.value.trim(),false);},"screen-primary"));

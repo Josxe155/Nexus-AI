@@ -74,6 +74,37 @@ export function createCodeStudio({initial='',initialText,onChange=()=>{},onUse,o
  function preview(){reset();iframe.srcdoc=safeHtmlPreview(input.value);iframe.hidden=false;out.hidden=true;status.textContent='Vista estática. Scripts y recursos externos bloqueados.';}
  const run=action('Ejecutar',()=>{if(cancel)return;if(select.value==='json'){validate();return;}if(select.value==='html'){preview();return;}if(select.value!=='javascript'){onNotice('Para ejecutar, elige JavaScript, JSON o HTML.');return;}reset();status.textContent='Ejecutando en el dispositivo…';run.disabled=true;stop.disabled=false;const end=message=>{finish(message);};cancel=runLocalJavaScript(input.value,{onOutput:output,onDone:end});if(run.disabled===false)cancel=null;},'studio-button studio-primary');const stop=action('Detener',()=>cancel?.());stop.disabled=true;
  bar.append(run,stop,action('Formatear JSON',validate),action('Vista previa HTML',preview),action('Descargar código',()=>{const suffix={javascript:'js',json:'json',html:'html',text:'txt'}[select.value];download(input.value,'nexus-codigo.'+suffix,select.value==='html'?'text/html':'text/plain;charset=utf-8');}),action('Consultar a Nexus AI',()=>{if(!input.value.trim()){onNotice('Escribe código primero.');return;}onAsk('Ayúdame con este código:\n'+input.value.slice(0,4000));}));
+ const file=el('input');
+ file.type='file';
+ file.hidden=true;
+ file.accept='.js,.mjs,.json,.html,.htm,.txt,.css,.md';
+ file.onchange=async()=>{
+   const source=file.files[0];
+   file.value='';
+   if(!source||cancel)return;
+   if(source.size>4*MAX_DOC){status.textContent='Archivo demasiado grande.';return;}
+   try{
+     const text=await source.text();
+     if(!root.isConnected||cancel)return;
+     if(text.length>MAX_DOC||text.includes('\0')){
+       status.textContent='Usa un archivo de texto de hasta 30 000 caracteres.';
+       return;
+     }
+     if(input.value&&!confirm('¿Reemplazar el borrador actual por el archivo?'))return;
+     select.value=({js:'javascript',mjs:'javascript',json:'json',html:'html',htm:'html'})[source.name.split('.').pop().toLowerCase()]||'text';
+     input.value=text;
+     save();
+     reset();
+     status.textContent=source.name+' · Cargado sin ejecutar';
+   }catch{status.textContent='No se pudo leer el archivo.';}
+ };
+ bar.append(file,action('Abrir archivo',()=>file.click()));
+ input.addEventListener('keydown',event=>{
+   if((event.ctrlKey||event.metaKey)&&event.key==='Enter'&&!event.isComposing){
+     event.preventDefault();
+     run.click();
+   }
+ });
  const panels=el('div','studio-panels code-panels'),editorPanel=el('div','studio-panel'),resultPanel=el('div','studio-panel');editorPanel.append(el('h3','studio-panel-title','Código'),input);resultPanel.append(el('h3','studio-panel-title','Resultado'),out,iframe);panels.append(editorPanel,resultPanel);root.append(header,bar,panels,status);
  // Shut down execution as soon as the studio is removed (e.g. leave panel/account).
  let dialog=null;const onClose=()=>cancel?.();const cleanup=()=>{cancel?.();dialog?.removeEventListener('close',onClose);observer.disconnect();};const observer=new MutationObserver(()=>{if(!root.isConnected)cleanup();else if(dialog&&!dialog.open)onClose();});queueMicrotask(()=>{if(root.isConnected){dialog=root.closest('dialog');dialog?.addEventListener('close',onClose);observer.observe(document.body,{childList:true,subtree:true});if(dialog)observer.observe(dialog,{attributes:true,attributeFilter:['open']});}});return root;

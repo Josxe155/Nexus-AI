@@ -20,6 +20,7 @@ jobs:
       - run: node browser/verify.mjs
       - run: node browser/verify-cloud.mjs
       - run: node browser/verify-settings.mjs
+      - run: node tests/unified-policy.mjs
       - run: node --test tests/api.test.mjs tests/communication.mjs tests/model-catalog.mjs tests/vision-mini.mjs
       - run: node tests/creative.mjs
       - run: node --test local-models/server.test.mjs local-models/llm-test.mjs local-models/image.test.mjs local-models/voice.test.mjs

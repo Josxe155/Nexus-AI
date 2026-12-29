@@ -406,3 +406,7 @@ html[data-theme=light] .launchers svg {filter:brightness(.62)}
 .welcome-copy:has(.orbit)::before{display:none!important}
 .launchers button:focus-visible{outline-color:var(--ember)}
 .model-state{font-size:11px;color:var(--muted)}
+
+/* The install status sits above the composer footer and disappears when ready. */
+.model-install{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;width:100%;max-width:680px;margin:6px auto;padding:8px 12px;font-size:13px;text-align:center;color:var(--muted,#b8b8b8);background:var(--panel,#292929);border-radius:12px}
+.model-install[hidden],.model-install [hidden]{display:none!important}.model-install progress{width:min(100%,170px);height:8px;accent-color:#6d9aff}.model-install-actions{display:flex;gap:6px}.model-install button{font:inherit;border:1px solid #777;border-radius:16px;padding:5px 10px;background:transparent;color:inherit;cursor:pointer}

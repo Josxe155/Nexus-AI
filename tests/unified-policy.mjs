@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {automaticDownload,UNIFIED,modelURL} from "../browser/unified-config.mjs";
+assert.equal(UNIFIED.files.reduce((n,f)=>n+f.size,0),UNIFIED.bytes);
+assert(UNIFIED.parameters>4_000_000_000);
+assert(automaticDownload({cached:true,saveData:true,freeBytes:0}).start);
+assert(!automaticDownload({saveData:true,consent:true}).start);
+assert(!automaticDownload({mobile:true,connection:"cellular"}).start);
+assert(!automaticDownload({freeBytes:1000,consent:true}).start);
+assert(automaticDownload({mobile:true,connection:"wifi",memory:6}).start);
+assert(automaticDownload({mobile:true,consent:true}).start);
+assert(automaticDownload({mobile:false,memory:8}).start);
+assert(!automaticDownload({mobile:true,memory:8}).start);
+assert(modelURL(UNIFIED.files[0].name).includes(UNIFIED.revision));
+console.log("11 comprobaciones de modelo único, seguridad de descarga y revisión fijada.");

@@ -1,15 +1,14 @@
-import {generateLocalText} from "./local-model-client.mjs?v=21";
+import {UNIFIED,automaticDownload,cachedModel} from "./unified-config.mjs";
 import {setupDot} from "./dot.mjs?v=19";
-import {setupSettings,preferences,selectedModel,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=21";
+import {setupSettings,preferences,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=22";
 import {calculate} from "./tools.mjs";
 import {summarizeText} from "./creative.mjs?v=19";
-import {generationOptions} from "./model-catalog.mjs?v=21";
 import {makeIcon,refreshStaticIcons,decorateMoreIcons} from "./icons.mjs?v=19";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
 const STORAGE="nexus-ai-chats-v2",MAX_CHATS=35,MAX_TURNS=80,MAX_CONTEXT_TURNS=12;
 const icon=(name)=>{const map={copy:"⧉",edit:"✎",retry:"↻",like:"♡",dislike:"−",share:"⇧",canvas:"▤",speak:"♬"};return map[name]||"·"};
 let storageKey=STORAGE;
-let chats=[],currentId=null,ready=false,busy=false,active=null,requestId=0,worker,editing=null,readVoice=false;
+let chats=[],currentId=null,ready=false,busy=false,active=null,requestId=0,worker,editing=null,readVoice=false,loading=false,installEpoch=0;
 try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(Array.isArray(saved.chats)){chats=saved.chats.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.turns)).slice(0,MAX_CHATS);currentId=chats.some(c=>c.id===saved.currentId&&!c.archived)?saved.currentId:null;for(const c of chats)for(const t of c.turns)if(t.status==="pending")t.status="empty";}}catch{}
 function current(){return chats.find(c=>c.id===currentId)||null;}
 function persist(localOnly=false){try{localStorage.setItem(storageKey,JSON.stringify({chats:chats.slice(0,MAX_CHATS),currentId}));}catch{}if(!localOnly)ui.sync.changed();}
@@ -90,21 +89,55 @@ function ensureChat(question){
 }
 function stopActive(){if(!busy)return;active?.typing?.stopping();if(active?.external)active.external.abort();else if(worker)worker.postMessage({type:"stop"});}
 function clearActive(){active?.external?.abort();active?.typing?.dispose();active=null;}
-function newChat(){if(busy){const c=current(),t=c?.turns[active?.index];if(t&&t.status==="pending")t.status="stopped";worker.terminate();ready=false;clearActive();init();}currentId=null;closeEdit();prompt.value="";resize();persist();setBusy(false);render();openMenu(false);}
-function init(){
- worker=new Worker("./worker.mjs?v=19",{type:"module"});
- worker.onmessage=({data})=>{
-  if(data.type==="ready"){ready=true;updateStatus("Listo");setBusy(false);return;}
-  if(data.type==="error"){ready=false;updateStatus("No fue posible cargar el modelo");setBusy(false);return;}
+function newChat(){if(busy){const c=current(),t=c?.turns[active?.index];if(t&&t.status==="pending")t.status="stopped";worker?.terminate();worker=null;ready=false;loading=false;clearActive();init();}currentId=null;closeEdit();prompt.value="";resize();persist();setBusy(false);render();openMenu(false);}
+const consentKey="nexus-unified-install-v1",failedKey="nexus-unified-load-failed-v1";
+function paintInstall(mode,caption,percent){
+ const box=$("model-install"),bar=$("model-progress");box.hidden=mode==="ready";$("model-install-text").textContent=caption;bar.hidden=mode!=="loading";bar.value=Number.isFinite(percent)?percent:0;
+ $("model-install-start").hidden=mode==="loading"||mode==="ready";$("model-install-cancel").hidden=mode!=="loading";updateStatus(mode==="ready"?"Listo":caption);
+}
+async function autoInit(){
+ const epoch=++installEpoch;let consent=false,failed=false;try{consent=localStorage.getItem(consentKey)==="yes";failed=localStorage.getItem(failedKey)==="yes";}catch{}
+ const cached=await cachedModel();let freeBytes=0;try{const x=await navigator.storage.estimate();if(Number.isFinite(x.quota))freeBytes=x.quota-(x.usage||0);}catch{}
+ if(epoch!==installEpoch||loading||ready)return;
+ const c=navigator.connection||{},mobile=matchMedia("(pointer: coarse)").matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
+ const result=automaticDownload({cached,consent,saveData:!!c.saveData,connection:c.type||"",mobile,memory:navigator.deviceMemory||0,freeBytes});
+ if(result.start&&!failed)startModel();else paintInstall("waiting",failed?"La preparación anterior no terminó. Pulsa Preparar Nexus para reintentar.":result.reason==="space"?"Nexus necesita aproximadamente 3,7 GB de espacio libre. Puedes reintentar tras liberar espacio.":result.reason==="data-saver"?"Ahorro de datos activo. La descarga inicial ocupa 3,41 GB.":"Nexus AI se instala en este navegador. Primera descarga: 3,41 GB. Utiliza Wi-Fi.");
+}
+function startModel(){
+ if(ready||loading)return;
+ ++installEpoch;loading=true;paintInstall("loading","Descargando Nexus AI · 3,41 GB",0);
+ try{localStorage.setItem(consentKey,"yes");localStorage.removeItem(failedKey);}catch{}
+ worker?.terminate();
+ const w=worker=new Worker("./unified-worker.mjs?v=22",{type:"module"});
+ w.onmessage=({data})=>{
+  if(worker!==w)return;
+  if(data.type==="progress"){const p=Math.max(0,Math.min(100,Math.floor(100*data.loaded/UNIFIED.bytes)));paintInstall("loading",p===100?"Cargando Nexus AI en la memoria…":"Preparando Nexus AI · "+p+" %",p);return;}
+  if(data.type==="phase"){paintInstall("loading",data.message,0);return;}
+  if(data.type==="ready"){loading=false;ready=true;paintInstall("ready","Listo");setBusy(false);return;}
+  if(data.type==="error"){try{localStorage.setItem(failedKey,"yes");}catch{}loading=false;ready=false;paintInstall("error",data.error||"No fue posible cargar Nexus.");setBusy(false);return;}
   if(!active||data.id!==active.id)return;
   if(data.type==="token")active.typing.update(preferences().safeMode&&reduceSensitive(data.value)?"Contenido reducido por tu configuración.":data.value);
   if(data.type==="done"){
    const c=chats.find(x=>x.id===active.chatId),t=c?.turns[active.index];
-   if(t){t.assistant=preferences().safeMode&&reduceSensitive(data.answer)?"Contenido reducido por tu configuración.":data.answer||"";t.status=data.answer?"done":data.stopped?"stopped":"empty";if(data.error){t.status="empty";if(/contexto/i.test(data.error))t.assistant="Esta pregunta supera la capacidad de contexto del modelo actual. Prueba una pregunta más corta.";}persist();ui.receiveVoice(t.assistant||"");if(t.assistant){speak(t.assistant);void notifyComplete();}}
+   if(t){t.assistant=preferences().safeMode&&reduceSensitive(data.answer)?"Contenido reducido por tu configuración.":data.answer||"";t.status=data.answer?"done":data.stopped?"stopped":"empty";if(data.error)t.assistant=/contexto|pregunta supera/i.test(data.error)?"Esta pregunta supera el contexto local. Divídela en mensajes más cortos.":"Nexus no pudo completar la consulta en este dispositivo. Intenta con una pregunta más corta.";persist();ui.receiveVoice(t.assistant||"");if(t.assistant){speak(t.assistant);void notifyComplete();}}
    clearActive();setBusy(false);render();
   }
  };
- worker.onerror=()=>{ready=false;clearActive();ui.receiveVoice("");updateStatus("No fue posible cargar el modelo");setBusy(false);render();};
+ w.onerror=()=>{if(worker!==w)return;try{localStorage.setItem(failedKey,"yes");}catch{}loading=false;ready=false;clearActive();ui.receiveVoice("");paintInstall("error","No fue posible preparar Nexus. Reintenta si tu navegador tiene memoria suficiente.");setBusy(false);render();};
+ w.postMessage({type:"load"});
+}
+function init(){void autoInit();}
+$("model-install-start").onclick=()=>{startModel();};
+$("model-install-cancel").onclick=()=>{if(!loading)return;++installEpoch;worker?.terminate();worker=null;loading=false;ready=false;try{localStorage.removeItem(consentKey);}catch{}paintInstall("waiting","Preparación detenida. Reanuda cuando quieras.");};
+async function analyzeImage(file,question){
+ if(!ready||busy){sayNotice("Nexus AI","Espera a que Nexus esté listo.");return false;}
+ if(file.size>12*1024*1024||!["image/png","image/jpeg","image/webp"].includes(file.type)){sayNotice("Imagen","Elige PNG, JPEG o WebP de hasta 12 MB.");return false;}
+ try{
+  const bmp=await createImageBitmap(file);let blob;
+  try{const scale=Math.min(1,512/Math.max(bmp.width,bmp.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));const ctx=canvas.getContext("2d",{alpha:false});ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bmp,0,0,canvas.width,canvas.height);blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));}finally{bmp.close();}
+  if(!blob||busy||!ready)return false;
+  const text="[Imagen local] "+question,c=ensureChat(text);if(c.turns.length>=MAX_TURNS)c.turns.shift();c.turns.push({user:text,assistant:"",status:"pending",imageNote:true});generate(c.turns.length-1,false,blob,question);return true;
+ }catch{sayNotice("Imagen","No se pudo leer la imagen.");return false;}
 }
 function routeLocalTool(question,c,index){
  const arithmetic=calculate(question);if(arithmetic)return arithmetic;
@@ -124,28 +157,13 @@ function formatSummary(text){
  if(Array.isArray(result))return result.join("\n");
  return result?.summary || result?.text || "No se encontraron frases suficientes para resumir.";
 }
-function generate(index,sample=false){
+function generate(index,sample=false,image=null,imageQuestion=""){
  const c=current(),t=c?.turns[index];if(!c||!t||!ready||busy)return;
  if(preferences().safeMode&&reduceSensitive(t.user)){t.assistant="Este modo reduce temas sensibles. Puedes reformular tu consulta de forma general.";t.status="done";persist();render();ui.receiveVoice(t.assistant);return;}
- const local=routeLocalTool(t.user,c,index);if(local){t.assistant=local.answer;t.tool=local.tool;t.status="done";persist();render();ui.receiveVoice(local.answer);speak(local.answer);void notifyComplete();return;}delete t.tool;
+ const local=image?null:routeLocalTool(t.user,c,index);if(local){t.assistant=local.answer;t.tool=local.tool;t.status="done";persist();render();ui.receiveVoice(local.answer);speak(local.answer);void notifyComplete();return;}delete t.tool;
  const prior=preferences().context?c.turns.slice(Math.max(0,index-MAX_CONTEXT_TURNS),index).filter(t=>t.assistant).flatMap(t=>[{role:"user",content:t.user},{role:"assistant",content:t.assistant}]):[];
- t.assistant="";t.status="pending";persist();render();const {bubble}=addMessage("assistant","…",t,index,true);active={bubble,typing:startTyping(bubble),id:++requestId,chatId:c.id,index};setBusy(true);scroll();const selected=selectedModel(),options=generationOptions(selected.id,{regenerate:sample});
- if(selected.kind==="external"){
-  const job=active;job.external=new AbortController();t.tool=selected.name;
-  const history=prior.slice(-10).map(m=>({role:m.role,content:String(m.content).slice(0,2000)})).filter(m=>m.content.trim());
-  // Prior turns are complete pairs; retain order and bound the amount sent to the engine.
-  const context=[];let budget=9000-t.user.length;for(let i=history.length-2;i>=0;i-=2){if(history[i].role!=="user"||history[i+1].role!=="assistant")continue;const pairSize=history[i].content.length+history[i+1].content.length;if(pairSize>budget)break;context.unshift(history[i],history[i+1]);budget-=pairSize;}
-  const conversation=[...context,{role:"user",content:t.user.slice(0,4000)}];
-  void generateLocalText({model:selected.id,messages:conversation,signal:job.external.signal,onToken:value=>{
-   if(active===job)job.typing.update(preferences().safeMode&&reduceSensitive(value)?"Contenido reducido por tu configuración.":value);
-  },onStatus:text=>{if(active===job)updateStatus(text);}}).then(answer=>{
-   if(active!==job)return;t.assistant=preferences().safeMode&&reduceSensitive(answer)?"Contenido reducido por tu configuración.":answer||"";t.status=t.assistant?"done":"empty";
-  }).catch(error=>{
-   if(active!==job)return;const stopped=job.external.signal.aborted;t.status=stopped?"stopped":"empty";t.assistant=stopped?"Respuesta detenida.":String(error.message||"El motor local no respondió.");
-  }).finally(()=>{
-   if(active!==job)return;persist();ui.receiveVoice(t.assistant||"");if(t.status==="done"){speak(t.assistant);void notifyComplete();}clearActive();setBusy(false);updateStatus("Listo");render();
-  });
- }else worker.postMessage({type:"ask",id:active.id,message:t.user,history:prior,...options});
+ t.assistant="";t.status="pending";persist();render();const {bubble}=addMessage("assistant","…",t,index,true);active={bubble,typing:startTyping(bubble),id:++requestId,chatId:c.id,index};setBusy(true);scroll();if((t.imageNote||t.user.startsWith("[Imagen local] "))&&!image){t.assistant="Adjunta de nuevo la imagen para analizarla. Por privacidad, no se guarda en el historial.";t.status="empty";persist();clearActive();setBusy(false);render();return;}
+ worker.postMessage({type:"ask",id:active.id,message:image?imageQuestion:t.user,history:prior,sample,...(image?{image}:{})});
 }
 function ask(value){
  const text=value.trim();if(!text||!ready||busy)return false;if(preferences().haptic)try{navigator.vibrate?.(12);}catch{}
@@ -192,7 +210,7 @@ async function voiceTurn(){
 }
 function showTools(){
  const box=document.createElement("div");box.className="tool-list";const calc=document.createElement("button");calc.textContent="Calculadora";calc.onclick=()=>{$("dialog").close();const input=document.createElement("input");input.placeholder="Ej.: (12 + 8) / 2";input.setAttribute("aria-label","Operación matemática");dialog("Calculadora",input,"Calcular",()=>{if(!calculate(input.value))return false;ask(input.value);return true;});};const attach=document.createElement("button");attach.textContent="Adjuntar texto";attach.onclick=()=>{$("dialog").close();$("text-file").click();};box.append(calc,attach);
- for(const [label,fn] of [["Resumir texto o chat",()=>ui.summary()],["Abrir Canvas",()=>ui.canvas()],["Crear imágenes",()=>ui.imageStudio()],["Nexus Vision Mini",()=>ui.visionStudio()],["Programación",()=>ui.codePanel()],["Compartir pantalla / llamada",()=>ui.next()],["Complementos",()=>ui.plugins()]]){
+ for(const [label,fn] of [["Resumir texto o chat",()=>ui.summary()],["Abrir Canvas",()=>ui.canvas()],["Crear imágenes",()=>ui.imageStudio()],["Analizar imagen con Nexus",()=>ui.models()],["Programación",()=>ui.codePanel()],["Compartir pantalla / llamada",()=>ui.next()],["Complementos",()=>ui.plugins()]]){
  const b=document.createElement("button");b.textContent=label;b.onclick=()=>{$("dialog").close();fn();};box.append(b);}
  dialog("Herramientas",box,"Cerrar",()=>true);openMenu(false);
 }
@@ -209,7 +227,7 @@ function changeScope(uid){
  const next=uid?STORAGE+":"+uid:STORAGE;
  try{if(uid)localStorage.setItem("nexus-auth-used","1");else localStorage.removeItem("nexus-auth-used");}catch{}
  if(next===storageKey)return;readVoice=false;window.speechSynthesis?.cancel();
- if(busy){const t=current()?.turns[active?.index];if(t?.status==="pending")t.status="stopped";worker.terminate();ready=false;clearActive();setBusy(false);init();}
+ if(busy){const t=current()?.turns[active?.index];if(t?.status==="pending")t.status="stopped";worker?.terminate();worker=null;ready=false;loading=false;clearActive();init();setBusy(false);}
  persist(true);storageKey=next;chats=[];currentId=null;
  try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(Array.isArray(saved.chats)){chats=saved.chats.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.turns)).slice(0,MAX_CHATS);currentId=chats.some(c=>c.id===saved.currentId&&!c.archived)?saved.currentId:null;for(const c of chats)for(const t of c.turns)if(t.status==="pending")t.status="empty";}}catch{}
  closeEdit();prompt.value="";resize();setScope(uid);if(preferences().startScreen==="new")currentId=null;render();
@@ -224,7 +242,7 @@ const ui=setupSettings({hosted,closeMenu:()=>openMenu(false),getHistory:()=>({ch
  unarchive:id=>{const c=chats.find(x=>x.id===id);if(c){c.archived=false;persist();render();}},
  eraseAccountLocal:uid=>{if(uid)try{localStorage.removeItem(STORAGE+":"+uid);}catch{}},
  clearHistory:()=>{if(busy)return;chats=[];currentId=null;persist();render();},
- isBusy:()=>busy,voiceAvailable:()=>!!localVoice(),toggleVoice:toggleReadVoice,
+ installModel:startModel,modelReadiness:()=>status.textContent,analyzeImage,isBusy:()=>busy,voiceAvailable:()=>!!localVoice(),toggleVoice:toggleReadVoice,
  askVoice:t=>{if(!ready||busy||!t.trim())return false;queueMicrotask(()=>{if(!ask(t))ui.receiveVoice("");});return true;},stopGeneration:stopActive,conversationText:()=>current()?.turns.map(t=>"Tú: "+t.user+"\nNexus AI: "+(t.assistant||"")).join("\n\n")||"",openTools:showTools,notice:t=>sayNotice("Nexus AI",t),voiceTurn,newChat,openChat:id=>{if(busy)return;const c=chats.find(x=>x.id===id&&!x.archived);if(c){currentId=c.id;persist();render();}},prepare:text=>{prompt.value=text;resize();prompt.focus();},reminder:t=>{const box=document.createElement("div");box.className="reminder-toast";box.setAttribute("role","status");box.textContent="Recordatorio: "+t;const parent=document.querySelector("dialog[open]")||document.body;parent.append(box);setTimeout(()=>box.remove(),9000);}});
 setupDot(ui,prompt);
 for(const button of document.querySelectorAll("[data-open]")){const launch={canvas:ui.canvas,summary:ui.summary,codePanel:ui.codePanel,imageStudio:ui.imageStudio}[button.dataset.open];if(launch)button.onclick=()=>launch();}

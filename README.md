@@ -66,3 +66,18 @@ python app.py
 La primera edición tiene pesos propios y un tokenizador BPE entrenado sobre ejemplos originales. El criterio de publicar como experimento no equivale a aprobar la puerta de calidad de v2. Los checkpoints definitivos siguen sujetos a la evaluación general.
 
 El entrenamiento de la edición 0.1 se hizo exclusivamente en CPU. El Space existente está configurado en la modalidad gratuita ZeroGPU; su servidor utiliza la GPU temporal únicamente para inferencia dentro de la cuota gratuita. La aplicación local conserva la ruta CPU. No se contrata hardware de pago.
+
+## Nexus AI Web — herramientas (revisión 15)
+
+La versión de Firebase Hosting conserva el inicio de sesión persistente y el procesamiento local.
+Abre **Más** o el botón **+** del chat para acceder a:
+
+- **Canvas**: editor de documentos Markdown, vista previa, formato, búsqueda, deshacer y exportación.
+- **Nexus Code**: JavaScript aislado con límite de tiempo, formateo JSON, vista estática HTML y exportación. Sin shell, acceso a repositorios ni red desde el ejecutor.
+- **Resúmenes**: selección extractiva de frases, en español, desde conversaciones y documentos de texto. No utiliza un modelo generativo para resumir.
+- **Imágenes**: creación local de gráficos personalizables y exportación PNG. No es un modelo de imagen por texto.
+- **Next**: conversación de voz por turnos si el navegador ofrece reconocimiento y síntesis locales; captura de pantalla iniciada por el usuario para vista previa local. No transmite, graba ni interpreta visualmente la pantalla.
+- **Complementos**: accesos y consultas públicas por acción explícita. No se solicitan contraseñas; las conexiones privadas necesitan autorización y configuración específica.
+- **API y desarrolladores**: [API local autenticada](api/README.md), ejecutable con Node.js y el checkpoint propio. Genera una clave privada efímera y escucha solo en loopback. Firebase Hosting es estático y no proporciona el endpoint de inferencia.
+
+Estas mejoras son herramientas reales; el checkpoint experimental 0.1 no cambió. Los candidatos entrenados desde cero con CPU se conservan separados porque no superaron las evaluaciones generales.

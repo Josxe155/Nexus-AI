@@ -1,0 +1,31 @@
+.communication{display:grid;gap:22px;max-width:680px;width:100%;margin:0 auto;min-width:0;padding-bottom:12px;color:var(--fg)}
+.communication-panel{background:var(--canvas);border:1px solid var(--line);border-radius:25px;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.communication-orb{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;align-self:center;background:var(--surface);border:1px solid var(--line);margin:12px 0 2px}
+.communication-orb svg{width:66px;height:66px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round}
+.communication-orb[data-state=listening]{box-shadow:0 0 0 7px var(--surface);border-color:var(--fg);animation:nexus-listen 1.8s ease-in-out infinite}
+.communication-orb[data-state=speaking]{border-color:var(--fg);animation:nexus-listen 1s ease-in-out infinite}
+.communication-orb[data-state=thinking],.communication-orb[data-state=checking]{animation:nexus-think 1.5s ease-in-out infinite}
+.communication-title{text-align:center;font-size:26px;font-weight:650;letter-spacing:-.035em;margin:4px 0 0}
+html .communication-status{min-height:2.7em;text-align:center;line-height:1.4;font-size:16px;color:var(--fg)}
+.communication-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.communication-button{background:var(--surface);border:1px solid var(--line);border-radius:23px;display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 17px;min-height:48px;font-weight:550;color:var(--fg);max-width:100%;line-height:1.3}
+.communication-button:hover:not(:disabled){background:var(--surface-active)}
+.communication-button svg,.communication-share-header svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.communication-primary{background:var(--fg);color:var(--canvas);border-color:var(--fg)}
+.communication-primary:hover:not(:disabled){background:var(--fg);opacity:.88}
+.communication-end{color:var(--danger)}
+.communication-transcript{background:var(--surface);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;max-height:170px;overflow:auto;overflow-wrap:anywhere}
+html .communication-transcript p{font-size:14px;color:var(--fg);line-height:1.5}
+.communication-transcript p:empty{display:none}
+html .communication-detail{font-size:13px;line-height:1.55;color:var(--muted)}
+.communication-panel:first-child .communication-detail{text-align:center}
+.communication-share-header{display:flex;align-items:center;gap:12px}
+.communication-share-header h3{font-size:19px;margin:0;font-weight:600}
+html .communication-share-status{font-size:14px;color:var(--fg);line-height:1.4}
+.communication-share .communication-button{width:100%}
+.communication-video{background:#181818;width:100%;max-height:min(42vh,340px);aspect-ratio:16/9;object-fit:contain;border-radius:14px;border:1px solid var(--line)}
+@keyframes nexus-listen{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes nexus-think{0%,100%{opacity:1}50%{opacity:.57}}
+@media(max-width:500px){.communication{gap:16px}.communication-panel{padding:18px;gap:14px}.communication-orb{width:112px;height:112px}.communication-title{font-size:23px}.communication-button{min-height:46px;padding:10px 13px;font-size:14px}.communication-controls{width:100%}.communication-controls .communication-button{flex:1 1 125px}.communication-controls .communication-primary{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.communication-orb{animation:none!important}}
+html[data-motion=no] .communication-orb{animation:none!important}

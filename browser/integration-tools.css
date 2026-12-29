@@ -1,0 +1,26 @@
+/* Nexus tools: device-local features and explicit provider navigation. */
+.nexus-integration-panel{display:grid;gap:16px;min-width:0;width:100%;color:inherit;overflow-wrap:anywhere}
+.nexus-integration-panel .nexus-integration-card{display:grid;gap:12px;min-width:0;padding:16px 18px;border-radius:24px;background:#2f2f2f;border:1px solid #4d4d4d}
+:root[data-theme="light"] .nexus-integration-panel .nexus-integration-card{background:#f0f0f0;border-color:#d6d6d6}
+.nexus-integration-card h3{font-size:17px;font-weight:650;line-height:1.35;margin:0}
+.nexus-integration-panel p{font-size:14px;line-height:1.5;margin:0}
+.nexus-integration-muted{font-size:13px;color:#b2b2b2;line-height:1.5}
+:root[data-theme="light"] .nexus-integration-muted{color:#5d5d5d}
+.nexus-integration-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.nexus-integration-form input.nexus-integration-input{flex:1 1 150px;min-width:0;max-width:100%;padding:10px 12px;min-height:44px;border-radius:14px;background:#161616;color:#fafafa;border:1px solid #646464}
+:root[data-theme="light"] .nexus-integration-form input.nexus-integration-input{background:#fff;color:#111;border-color:#b0b0b0}
+.nexus-integration-panel .nexus-integration-button{min-height:44px;border-radius:22px;padding:10px 16px;background:#f4f4f4;color:#171717;font-size:14px;font-weight:650}
+:root[data-theme="light"] .nexus-integration-panel .nexus-integration-button{background:#252525;color:#fff}
+.nexus-integration-panel .nexus-integration-link{color:#a9d9ff;font-size:14px;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:38px}
+:root[data-theme="light"] .nexus-integration-panel .nexus-integration-link{color:#145589}
+.nexus-integration-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:5px 14px}
+.nexus-integration-result{display:grid;gap:7px;min-width:0}
+.nexus-integration-result:empty{display:none}
+.nexus-integration-badge{justify-self:start;border:1px solid #656565;border-radius:20px;padding:8px 12px;font-size:13px;font-weight:600}
+.nexus-dev-example{display:grid;gap:5px;min-width:0;background:#161616;border-radius:15px;border:1px solid #505050;padding:9px}
+:root[data-theme="light"] .nexus-dev-example{background:#fff;border-color:#d0d0d0}
+.nexus-dev-example .nexus-integration-button{justify-self:end;min-height:36px;padding:6px 13px;font-size:13px}
+.nexus-dev-example pre{margin:0;min-width:0;overflow:auto;white-space:pre;max-width:100%;padding:7px;color:#f3f3f3;scrollbar-width:thin}
+:root[data-theme="light"] .nexus-dev-example pre{color:#111}
+.nexus-dev-example code{font-family:ui-monospace,monospace;font-size:12px}
+@media(max-width:360px){.nexus-integration-panel .nexus-integration-card{padding:14px}.nexus-integration-form .nexus-integration-button{width:100%}}

@@ -86,7 +86,7 @@ function startEdit(index){if(busy)return;const c=current();if(!c?.turns[index])r
 function closeEdit(){editing=null;$("editor").hidden=true;$("composer").hidden=false;}
 $("edit-cancel").onclick=closeEdit;
 $("edit-save").onclick=()=>{const value=$("edit-input").value.trim(),i=editing;if(!value||i===null||!current()||busy||!ready)return;const c=branchAt(i);c.turns[i].user=value;c.turns[i].feedback=null;closeEdit();generate(i);};
-function dialog(title,content,confirmText,fn){$("dialog-title").textContent=title;const area=$("dialog-content");area.replaceChildren(content);$("dialog-confirm").textContent=confirmText;$("dialog-confirm").onclick=()=>{if(fn()!==false)$("dialog").close();};$("dialog").showModal();}
+function dialog(title,content,confirmText,fn){$("dialog-cancel").hidden=false;$("dialog-title").textContent=title;const area=$("dialog-content");area.replaceChildren(content);$("dialog-confirm").textContent=confirmText;$("dialog-confirm").onclick=()=>{if(fn()!==false)$("dialog").close();};$("dialog").showModal();}
 $("dialog-cancel").onclick=()=>$("dialog").close();
 function rename(){const c=current();if(!c)return;const input=document.createElement("input");input.value=c.title;input.maxLength=72;input.setAttribute("aria-label","Nombre de la conversación");dialog("Cambiar nombre",input,"Guardar",()=>{const v=input.value.trim();if(!v)return false;c.title=v;persist();renderList();});}
 function remove(){const c=current();if(!c)return;const text=document.createElement("p");text.textContent="¿Eliminar esta conversación del dispositivo?";dialog("Eliminar conversación",text,"Eliminar",()=>{chats=chats.filter(x=>x.id!==c.id);currentId=null;persist();render();});}
@@ -123,10 +123,10 @@ if(/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){
  $("account").onclick=async()=>{
   openMenu(false);if(busy){sayNotice("Cuenta","Espera a que termine la respuesta antes de administrar el historial.");return;}
   const box=document.createElement("div"),info=document.createElement("p");
-  box.className="tool-list";info.textContent="Conectando con tu cuenta…";box.append(info);
-  dialog("Cuenta Nexus",box,"Cerrar",()=>true);
+  box.className="tool-list account-form";info.textContent="Conectando con tu cuenta…";box.append(info);
+  dialog("Cuenta Nexus",box,"Cerrar",()=>true);$("dialog-cancel").hidden=true;
   try{
-   const api=await import("./cloud.mjs?v=8"),c=await api.connect();
+   const api=await import("./cloud.mjs?v=9"),c=await api.connect();
    const user=c.a.currentUser;
    info.textContent=user?("Sesión: "+(user.displayName||user.email||"Google")):"Inicia sesión con Google. Tus chats no se subirán automáticamente.";
    const action=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){info.textContent=e.code==="auth/account-exists-with-different-credential"?"Ya existe una cuenta con ese correo. Inicia sesión con el proveedor original y vincula el nuevo desde tu cuenta.":e.message;}finally{b.disabled=false;}};box.append(b);};

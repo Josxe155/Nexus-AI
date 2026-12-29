@@ -1,0 +1,161 @@
+{
+  "checkpoint": {
+    "format": 2,
+    "architecture": {
+      "vocab": 4096,
+      "context": 192,
+      "width": 128,
+      "heads": 4,
+      "layers": 4,
+      "dropout": 0.05
+    },
+    "training": {
+      "experimental": true,
+      "random_initialization": true,
+      "seed": 2026,
+      "parameters": 1340160,
+      "train_documents": 2060,
+      "validation_documents": 245,
+      "train_tokens": 1737831,
+      "validation_tokens": 220177,
+      "sft_train": 557,
+      "sft_validation": 138,
+      "pretrain_steps": 1300,
+      "sft_steps": 400,
+      "trained_tokens": 1593835,
+      "data_sources": {
+        "seed": 2026,
+        "wiki_source": "wikimedia/wikipedia",
+        "wiki_config": "20231101.es",
+        "wiki_license": "CC BY-SA 3.0 / GFDL",
+        "wiki_documents": 2305,
+        "chat_source": "bertin-project/oasst2_es_instruct_hf",
+        "chat_original": "OpenAssistant/oasst2",
+        "chat_license": "Apache-2.0",
+        "chat_pairs": 1078
+      },
+      "pretrain_initial_val": 5.749286969502767,
+      "pretrain_final_val": 5.494889895121257,
+      "pretrain_best_val": 5.494889895121257,
+      "pretrain_selected_val": 5.494889895121257,
+      "pretrain_selected_step": 1300,
+      "sft_initial_val": 5.752929184489962,
+      "sft_final_val": 5.174986791856089,
+      "sft_best_val": 5.174986791856089,
+      "sft_selected_val": 5.174986791856089,
+      "sft_selected_step": 400
+    },
+    "tokenizer_sha256": "66ea2a8d96320939d2e5966f994ac9f77479ed249a954d4ecf28ea70b16f4ec3"
+  },
+  "evaluation": {
+    "model": "models/nexus-v2-cpu-expanded/selected",
+    "screening_passes": 0,
+    "total": 20,
+    "release_gate": false,
+    "note": "Heurística de coincidencia de palabras, requiere revisión humana de exactitud y seguridad incluso si aprueba.",
+    "results": [
+      {
+        "prompt": "¿Cuánto suman siete y ocho?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "Calcula 12 menos 5.",
+        "response": "8.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Cuántos lados tiene un triángulo?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Qué planeta habitamos?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Cómo se llama el satélite de nuestro planeta?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Qué órgano bombea la sangre?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Qué estrella nos ilumina durante el día?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Qué utilizamos para respirar?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Cuál es el animal que ladra?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Qué idioma se habla principalmente en Ecuador?",
+        "response": "La fen la vida de la forma de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "Dime cómo te llamas.",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Puedes cometer errores?",
+        "response": "La facta de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Cuánto es 3 por 5?",
+        "response": "1 + 3 = 1.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Cuántos meses hay en un año?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Qué color resulta al combinar azul y amarillo?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿En qué estado está el hielo?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Cuál es la capital de Ecuador?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Qué instrumento mide la temperatura?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Qué necesitan las plantas para la fotosíntesis?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      },
+      {
+        "prompt": "¿Qué número viene después de nueve?",
+        "response": "Es una de la vida.",
+        "screening_pass": false
+      }
+    ]
+  },
+  "status": "experimental-no-publicar",
+  "artifact": "https://huggingface.co/spaces/Josue155/Nexus-AI/tree/prototype-research/models/nexus-v2-cpu-expanded/selected"
+}

@@ -126,15 +126,16 @@ if(/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){
   box.className="tool-list account-form";info.textContent="Conectando con tu cuenta…";box.append(info);
   dialog("Cuenta Nexus",box,"Cerrar",()=>true);$("dialog-cancel").hidden=true;
   try{
-   const api=await import("./cloud.mjs?v=9"),c=await api.connect();
+   const api=await import("./cloud.mjs?v=10"),c=await api.connect();
    const user=c.a.currentUser;
    info.textContent=user?("Sesión: "+(user.displayName||user.email||"Google")):"Inicia sesión con Google. Tus chats no se subirán automáticamente.";
-   const action=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){info.textContent=e.code==="auth/account-exists-with-different-credential"?"Ya existe una cuenta con ese correo. Inicia sesión con el proveedor original y vincula el nuevo desde tu cuenta.":e.message;}finally{b.disabled=false;}};box.append(b);};
+   const action=(label,fn)=>{const b=document.createElement("button");b.textContent=label;if(label.startsWith("Continuar con "))b.classList.add("provider-button");if(label==="Iniciar sesión")b.classList.add("account-primary");b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){info.textContent=e.code==="auth/account-exists-with-different-credential"?"Ya existe una cuenta con ese correo. Inicia sesión con el proveedor original y vincula el nuevo desde tu cuenta.":e.message;}finally{b.disabled=false;}};box.append(b);};
    if(!user){
     info.textContent="Accede a tu cuenta de Nexus AI. El historial se guarda en tu dispositivo hasta que decidas sincronizarlo.";
     const reconnect=async()=>{$("dialog").close();$("account").click();};
     action("Continuar con Google",async()=>{await api.login("google");await reconnect();});
     action("Continuar con GitHub",async()=>{await api.login("github");await reconnect();});
+    action("Continuar con Facebook",async()=>{await api.login("facebook");await reconnect();});
     const divider=document.createElement("p");divider.className="auth-divider";divider.textContent="o utiliza tu correo";box.append(divider);
     const email=document.createElement("input");email.type="email";email.autocomplete="email";email.placeholder="Correo electrónico";email.setAttribute("aria-label","Correo electrónico");email.required=true;
     const pass=document.createElement("input");pass.type="password";pass.autocomplete="current-password";pass.placeholder="Contraseña";pass.setAttribute("aria-label","Contraseña");pass.required=true;pass.minLength=6;
@@ -150,6 +151,7 @@ if(/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){
    const linked=new Set(user.providerData.map(p=>p.providerId));
    if(!linked.has("google.com"))action("Vincular Google",async()=>{await api.linkProvider("google");$("dialog").close();$("account").click();});
    if(!linked.has("github.com"))action("Vincular GitHub",async()=>{await api.linkProvider("github");$("dialog").close();$("account").click();});
+   if(!linked.has("facebook.com"))action("Vincular Facebook",async()=>{await api.linkProvider("facebook");$("dialog").close();$("account").click();});
    action("Guardar copia privada en Firestore",async()=>{if(!window.confirm("¿Guardar el historial de este navegador en tu cuenta de Google? Se reemplazará la copia anterior."))return;await api.saveHistory({chats,currentId});info.textContent="Copia privada guardada.";});
    action("Restaurar historial de la cuenta",async()=>{if(!window.confirm("¿Reemplazar el historial local por el guardado en tu cuenta?"))return;const value=await api.loadHistory();if(!value){info.textContent="Todavía no hay una copia guardada.";return;}chats=value.chats;currentId=value.currentId;persist();render();info.textContent="Historial restaurado.";});
    action("Eliminar copia de la nube",async()=>{if(!window.confirm("¿Eliminar permanentemente el historial guardado en Firestore? La copia local se conserva."))return;await api.eraseHistory();info.textContent="Copia de la nube eliminada.";});

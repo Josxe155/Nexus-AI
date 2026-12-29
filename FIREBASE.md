@@ -10,6 +10,8 @@ La aplicación no transmite conversaciones por iniciar sesión; cada usuario dec
 Fuentes: https://firebase.google.com/docs/auth/web/google-signin ; https://firebase.google.com/docs/auth/web/redirect-best-practices ; https://firebase.google.com/docs/firestore/security/rules-conditions ; https://firebase.google.com/docs/database/web/offline-capabilities
 
 ## Proveedores
-Google, GitHub y correo/contraseña están habilitados en el proyecto nexus-ia-web. La interfaz ofrece acceso, registro, verificación y recuperación por correo; las cuentas pueden vincular Google o GitHub para conservar el mismo UID. No se solicitan permisos de repositorios.
+Google, GitHub, Facebook y correo/contraseña están habilitados en el proyecto nexus-ia-web. La interfaz ofrece acceso, registro, verificación y recuperación por correo; las cuentas pueden vincular Google, GitHub o Facebook para conservar el mismo UID. No se solicitan permisos de repositorios.
 Firebase Phone Authentication está habilitado como proveedor, pero el envío real de SMS requiere Blaze: la interfaz lo mantiene indisponible mientras el proyecto continúe sin facturación. No usar números ficticios para cuentas de producción ni desactivar reCAPTCHA.
-Facebook y otros proveedores requieren su propio OAuth registrado y secretos configurados en Firebase, nunca en el código. Documentación: https://firebase.google.com/docs/auth/web/github-auth ; https://firebase.google.com/docs/auth/web/password-auth ; https://firebase.google.com/docs/auth/limits
+Otros proveedores requieren su propio OAuth registrado y secretos configurados en Firebase, nunca en el código. Documentación: https://firebase.google.com/docs/auth/web/github-auth ; https://firebase.google.com/docs/auth/web/password-auth ; https://firebase.google.com/docs/auth/limits
+
+El acceso Facebook utiliza el proveedor oficial de Firebase, sin permisos adicionales. En Meta debe autorizarse exactamente https://nexus-ia-web.firebaseapp.com/__/auth/handler y habilitarse el acceso público cuando corresponda. https://firebase.google.com/docs/auth/web/facebook-login

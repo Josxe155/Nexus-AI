@@ -35,8 +35,8 @@ export async function connect(){
 }
 export async function login(method="google"){
  const c=await connect();
- if(!["google","github"].includes(method))throw Error("Proveedor no disponible.");
- const provider=method==="google"?new c.auth.GoogleAuthProvider():new c.auth.GithubAuthProvider();
+ if(!["google","github","facebook"].includes(method))throw Error("Proveedor no disponible.");
+ const provider=method==="google"?new c.auth.GoogleAuthProvider():method==="github"?new c.auth.GithubAuthProvider():new c.auth.FacebookAuthProvider();
  if(method==="google")provider.setCustomParameters({prompt:"select_account"});
  try{await c.auth.signInWithPopup(c.a,provider);}
  catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e.code)){if(location.host===c.a.config.authDomain)await c.auth.signInWithRedirect(c.a,provider);else throw Error("Permite las ventanas emergentes de este sitio o abre Nexus AI en su dominio firebaseapp.com para acceder con Google.");}else throw e;}
@@ -63,8 +63,8 @@ export async function resendVerification(){
 export async function linkProvider(method){
  const c=await connect(),user=c.a.currentUser;
  if(!user)throw Error("Inicia sesión primero.");
- if(!["google","github"].includes(method))throw Error("Proveedor no disponible.");
- const provider=method==="google"?new c.auth.GoogleAuthProvider():new c.auth.GithubAuthProvider();
+ if(!["google","github","facebook"].includes(method))throw Error("Proveedor no disponible.");
+ const provider=method==="google"?new c.auth.GoogleAuthProvider():method==="github"?new c.auth.GithubAuthProvider():new c.auth.FacebookAuthProvider();
  return (await c.auth.linkWithPopup(user,provider)).user;
 }
 export async function logout(){

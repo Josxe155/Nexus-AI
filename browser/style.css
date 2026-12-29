@@ -81,8 +81,8 @@ main{padding:0 19px}
 #dialog-content .account-form{gap:8px;max-height:calc(100dvh - 145px);padding:2px 3px}
 .account-form>p:first-child{line-height:1.4;font-size:14px}
 .account-form button{min-height:44px;padding:10px 14px;text-align:center;font-weight:600}
-.account-form button:nth-of-type(1),.account-form button:nth-of-type(2){background:#1c3047;border-color:#547494}
-.account-form button:nth-of-type(3){background:linear-gradient(135deg,#1167d0,#be2847);color:#fff;border-color:#739ac860}
+.account-form .provider-button{background:#1c3047;border-color:#547494}
+.account-form .account-primary{background:linear-gradient(135deg,#1167d0,#be2847);color:#fff;border-color:#739ac860}
 dialog:has(.account-form){max-height:calc(100dvh - 24px);width:min(430px,calc(100% - 24px));padding:19px;border-radius:23px}
 dialog:has(.account-form) h2{margin-bottom:12px}
 @media(max-height:600px){dialog:has(.account-form){padding:14px}#dialog-content .account-form{max-height:calc(100dvh - 120px)}}

@@ -11,8 +11,9 @@ export async function connect(){
   const config=await r.json();
   if(!config.projectId||!config.apiKey||!config.appId||!config.databaseURL)throw Error("Falta configurar Authentication y Realtime Database en Firebase.");
   const [app,auth,fs,db]=await Promise.all(["app","auth","firestore","database"].map(n=>import(SDK+"firebase-"+n+".js")));
-  // Hosting's own auth helper avoids third-party storage restrictions.
-  const instance=app.initializeApp({...config,authDomain:location.host});
+  // Use the Firebase-registered OAuth callback. A web.app callback requires
+  // separate registration on Google's OAuth client; do not assume it exists.
+  const instance=app.initializeApp(config);
   const a=auth.getAuth(instance), f=fs.getFirestore(instance), d=db.getDatabase(instance);
   await a.authStateReady();
   try{await auth.getRedirectResult(a);}catch(e){throw Error("No se completó el acceso con Google: "+e.code);}
@@ -32,12 +33,39 @@ export async function connect(){
  })().catch(e=>{loading=null;throw e;});
  return loading;
 }
-export async function login(){
- const c=await connect(), provider=new c.auth.GoogleAuthProvider();
- provider.setCustomParameters({prompt:"select_account"});
+export async function login(method="google"){
+ const c=await connect();
+ if(!["google","github"].includes(method))throw Error("Proveedor no disponible.");
+ const provider=method==="google"?new c.auth.GoogleAuthProvider():new c.auth.GithubAuthProvider();
+ if(method==="google")provider.setCustomParameters({prompt:"select_account"});
  try{await c.auth.signInWithPopup(c.a,provider);}
- catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e.code))await c.auth.signInWithRedirect(c.a,provider);else throw e;}
+ catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e.code)){if(location.host===c.a.config.authDomain)await c.auth.signInWithRedirect(c.a,provider);else throw Error("Permite las ventanas emergentes de este sitio o abre Nexus AI en su dominio firebaseapp.com para acceder con Google.");}else throw e;}
  return c.a.currentUser;
+}
+
+export async function emailLogin(email,password,register=false){
+ const c=await connect();
+ if(register){
+  const result=await c.auth.createUserWithEmailAndPassword(c.a,email,password);
+  try{await c.auth.sendEmailVerification(result.user);}catch{/* The account exists; allow resending from its settings. */}
+  return result.user;
+ }
+ return (await c.auth.signInWithEmailAndPassword(c.a,email,password)).user;
+}
+export async function resetPassword(email){
+ const c=await connect();
+ await c.auth.sendPasswordResetEmail(c.a,email);
+}
+export async function resendVerification(){
+ const c=await connect();if(!c.a.currentUser)throw Error("Inicia sesión.");
+ await c.auth.sendEmailVerification(c.a.currentUser);
+}
+export async function linkProvider(method){
+ const c=await connect(),user=c.a.currentUser;
+ if(!user)throw Error("Inicia sesión primero.");
+ if(!["google","github"].includes(method))throw Error("Proveedor no disponible.");
+ const provider=method==="google"?new c.auth.GoogleAuthProvider():new c.auth.GithubAuthProvider();
+ return (await c.auth.linkWithPopup(user,provider)).user;
 }
 export async function logout(){
  const c=await connect();if(presenceStop){await presenceStop();presenceStop=null;}await c.auth.signOut(c.a);

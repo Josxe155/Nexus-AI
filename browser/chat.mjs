@@ -1,4 +1,4 @@
-import {setupSettings,preferences,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=15";
+import {setupSettings,preferences,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=16";
 import {calculate} from "./tools.mjs";
 import {summarizeText} from "./creative.mjs";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
@@ -177,6 +177,9 @@ const ui=setupSettings({hosted,closeMenu:()=>openMenu(false),getHistory:()=>({ch
  clearHistory:()=>{if(busy)return;chats=[];currentId=null;persist();render();},
  isBusy:()=>busy,voiceAvailable:()=>!!localVoice(),toggleVoice:toggleReadVoice,
  askVoice:t=>{if(!ready||busy||!t.trim())return false;queueMicrotask(()=>{if(!ask(t))ui.receiveVoice("");});return true;},stopGeneration:stopActive,conversationText:()=>current()?.turns.map(t=>"Tú: "+t.user+"\nNexus AI: "+(t.assistant||"")).join("\n\n")||"",openTools:showTools,notice:t=>sayNotice("Nexus AI",t),voiceTurn,newChat,openChat:id=>{if(busy)return;const c=chats.find(x=>x.id===id&&!x.archived);if(c){currentId=c.id;persist();render();}},prepare:text=>{prompt.value=text;resize();prompt.focus();},reminder:t=>{const box=document.createElement("div");box.className="reminder-toast";box.setAttribute("role","status");box.textContent="Recordatorio: "+t;const parent=document.querySelector("dialog[open]")||document.body;parent.append(box);setTimeout(()=>box.remove(),9000);}});
+for (const button of welcome.querySelectorAll("[data-open]")) {
+  button.onclick = () => ui[button.dataset.open]();
+}
 $("about").onclick=()=>ui.settings();$("model-info").onclick=()=>ui.settings();
 $("nav-more").onclick=()=>ui.more();$("side-more").onclick=()=>ui.more();
 $("voice").onclick=()=>ui.next();$("nav-chats").onclick=()=>ui.next();$("side-chats").onclick=()=>ui.next();$("nav-tools").onclick=()=>ui.codePanel();$("side-tools").onclick=()=>ui.codePanel();

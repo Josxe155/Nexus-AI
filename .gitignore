@@ -12,3 +12,4 @@ models/*/optimizer.pt
 data/corpus-expanded/
 runs/
 restored/
+/dist-firebase/

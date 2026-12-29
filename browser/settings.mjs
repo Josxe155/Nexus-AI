@@ -5,11 +5,11 @@ import {createIntegrationTools,createDeveloperPanel} from "./integration-tools.m
 // Nexus AI account and preferences: device-local settings, real OAuth through
 // Firebase, no enumeration of the device's accounts and no extra scopes.
 const key="nexus-ai-prefs-v1";
-const defaults={name:"",age:"",context:true,suggestions:false,motion:true,textSize:"normal",voiceRate:1,notifications:false,notifyResponses:true,theme:"dark",startScreen:"last",haptic:false,safeMode:false,voiceLang:"es-ES",voiceURI:"",dictationHistory:false,dictationLog:[],dictionary:[],referenceImages:[],trustedName:"",trustedPhone:"",notes:[],projects:[],scheduled:[],codeDraft:"",canvasDraft:{title:"Sin título",text:""},siteDraft:"",pinnedTiles:[]};
+const defaults={name:"",age:"",context:true,suggestions:true,motion:true,textSize:"normal",voiceRate:1,notifications:false,notifyResponses:true,theme:"dark",startScreen:"last",haptic:false,safeMode:false,voiceLang:"es-ES",voiceURI:"",dictationHistory:false,dictationLog:[],dictionary:[],referenceImages:[],trustedName:"",trustedPhone:"",notes:[],projects:[],scheduled:[],codeDraft:"",canvasDraft:{title:"Sin título",text:""},siteDraft:"",pinnedTiles:[]};
 let scope="guest",prefs={...defaults},user=null;
 export function preferences(){return prefs;}
 export function setScope(uid){scope=uid||"guest";try{prefs={...defaults,...JSON.parse(localStorage.getItem(key+":"+scope)||"{}")};}catch{prefs={...defaults};}apply();}
-function apply(){document.documentElement.dataset.theme=prefs.theme==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):prefs.theme;document.documentElement.dataset.textSize=prefs.textSize;document.documentElement.dataset.motion=prefs.motion?"yes":"no";const h=document.querySelector("#welcome h1"),s=document.querySelector(".suggestions");if(h)h.textContent=prefs.name?"¡Hola, "+prefs.name.split(/\s+/)[0]+"! ✌️":"¡Hola! ✌️";if(s)s.hidden=!prefs.suggestions;}
+function apply(){document.documentElement.dataset.theme=prefs.theme==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):prefs.theme;document.documentElement.dataset.textSize=prefs.textSize;document.documentElement.dataset.motion=prefs.motion?"yes":"no";const h=document.querySelector("#welcome h1"),s=document.querySelector(".examples");if(h)h.textContent=prefs.name?"¡Hola, "+prefs.name.split(/\s+/)[0]+"!":"¿Qué quieres hacer hoy?";if(s)s.hidden=!prefs.suggestions;}
 function save(k,v){prefs[k]=v;try{localStorage.setItem(key+":"+scope,JSON.stringify(prefs));}catch{}apply();}
 export async function notifyComplete(){
  if(!prefs.notifications||!prefs.notifyResponses||!document.hidden||typeof Notification==="undefined"||Notification.permission!=="granted")return;
@@ -53,7 +53,7 @@ export function setupSettings(ctx){
  }
  async function getCloud(){
   if(!ctx.hosted)throw Error("Las cuentas están disponibles en la página de Firebase.");
-  if(!cloud)cloud=await import("./cloud.mjs?v=15");
+  if(!cloud)cloud=await import("./cloud.mjs?v=16");
   session=await cloud.connect();
   applyIdentity(session.a.currentUser);
   if(!authObserver)authObserver=session.auth.onAuthStateChanged(session.a,u=>applyIdentity(u))||true;
@@ -134,8 +134,8 @@ export function setupSettings(ctx){
   body.append(p);show("account","Cuenta",body);
  }
  function welcome(){
-  ctx.closeMenu();const body=make("div","auth-welcome"),brand=make("div","auth-brand"),img=make("img");img.src="./nexus-logo.svg";img.alt="Nexus AI";brand.append(img,make("h1","","Nexus AI"));body.append(brand);
-  const actions=make("div","auth-welcome-actions"),p=txt("Tu asistente local, a tu ritmo.");actions.append(p);
+  ctx.closeMenu();const body=make("div","auth-welcome"),brand=make("div","auth-brand");const orbit=make("div","orbit");orbit.setAttribute("aria-hidden","true");brand.append(orbit,make("h1","","Nexus AI"));body.append(brand);
+  const actions=make("div","auth-welcome-actions"),p=txt("Chatea, escribe y crea en tu dispositivo.");actions.append(p);
   const google=btn("Continuar con Google",()=>{},"screen-primary");google.onclick=doAction(google,p,async()=>{const api=await getCloud();const u=await api.login("google");if(u)await afterLogin(u);});
   const other=btn("Inicia sesión de otra forma",()=>loginMethods(),"screen-outline");
   if(ctx.hosted)actions.append(google,other);actions.append(btn("Continuar como invitado",()=>{ctx.visit();close();},"screen-outline"));

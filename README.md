@@ -81,3 +81,9 @@ Abre **Más** o el botón **+** del chat para acceder a:
 - **API y desarrolladores**: [API local autenticada](api/README.md), ejecutable con Node.js y el checkpoint propio. Genera una clave privada efímera y escucha solo en loopback. Firebase Hosting es estático y no proporciona el endpoint de inferencia.
 
 Estas mejoras son herramientas reales; el checkpoint experimental 0.1 no cambió. Los candidatos entrenados desde cero con CPU se conservan separados porque no superaron las evaluaciones generales.
+
+## Inicio web (revisión 16)
+
+Desde un chat vacío, **Escribir** abre Canvas, **Resumir** permite adjuntar texto, **Programar** abre Nexus Code y **Diseñar** abre el creador de gráficos. Las preguntas de ejemplo se pueden ocultar en Configuración. Debajo del chat se muestra cuándo está listo el modelo local.
+
+Para probar la web, ejecuta `python scripts/build_firebase.py` y luego `python -m http.server 8000 --bind 127.0.0.1 --directory dist-firebase`. Abre http://127.0.0.1:8000/. El acceso con cuenta requiere Firebase Hosting. Consulta [FIREBASE.md](FIREBASE.md) para publicar.

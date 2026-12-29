@@ -129,15 +129,16 @@ export class NexusCPU {
     while(1+chunks.reduce((n,ch)=>n+ch.length,0)+final.length>c)chunks.shift();
     return [BOS,...chunks.flat(),...final];
   }
-  async generate(message,history=[],onText=()=>{},signal={aborted:false}){
+  async generate(message,history=[],onText=()=>{},signal={aborted:false},options={}){
     const seq=this.prompt(message,history),out=[],c=this.cfg.context;
     let logits;this.reset();for(const id of seq)logits=this.step(id);
     for(let n=0;n<80&&!signal.aborted;n++){
       if(n&&seq.length>c){this.reset();for(const id of seq.slice(-c))logits=this.step(id);}
       const seen=new Set(out.slice(-64)),banned=new Set([0,1,3,4]);
       if(out.length>=2){const a=out.at(-2),b=out.at(-1);for(let i=0;i+2<out.length;i++)if(out[i]===a&&out[i+1]===b)banned.add(out[i+2]);}
-      let best=-Infinity,next=SPECIAL.EOS;
-      for(let i=0;i<logits.length;i++){if(banned.has(i))continue;let score=logits[i];if(seen.has(i))score=score>0?score/1.12:score*1.12;if(score>best){best=score;next=i;}}
+      let best=-Infinity,next=SPECIAL.EOS,candidates=[];
+      for(let i=0;i<logits.length;i++){if(banned.has(i))continue;let score=logits[i];if(seen.has(i))score=score>0?score/1.12:score*1.12;if(score>best){best=score;next=i;}if(options.sample)candidates.push([i,score]);}
+      if(options.sample&&candidates.length){candidates.sort((a,b)=>b[1]-a[1]);const top=candidates.slice(0,12),weights=top.map(v=>Math.exp((v[1]-top[0][1])/.65)),total=weights.reduce((a,b)=>a+b,0);let pick=Math.random()*total;for(let j=0;j<weights.length;j++){pick-=weights[j];if(pick<=0){next=top[j][0];break;}}}
       if(next===SPECIAL.EOS)break;
       out.push(next);seq.push(next);onText(this.tok.decode(out));
       if(seq.length<=c)logits=this.step(next);

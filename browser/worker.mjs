@@ -10,7 +10,7 @@ onmessage=async({data})=>{
  if(data.type==="stop"){if(current) current.aborted=true;return;}
  if(data.type!=="ask"||current||!model)return;
  current={aborted:false};const id=data.id;
- try{const answer=await model.generate(data.message,data.history,value=>postMessage({type:"token",value,id}),current);postMessage({type:"done",id,answer,stopped:current.aborted});}
+ try{let answer=await model.generate(data.message,data.history,value=>postMessage({type:"token",value,id}),current,{sample:!!data.sample});if(!answer&&!current.aborted)answer=await model.generate(data.message,data.history,value=>postMessage({type:"token",value,id}),current,{sample:true});postMessage({type:"done",id,answer,stopped:current.aborted});}
  catch(e){postMessage({type:"done",id,answer:"",error:e.message});}
  finally{current=null;}
 };

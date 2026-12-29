@@ -206,7 +206,7 @@ if __name__=="__main__":
                "model.safetensors":"application/octet-stream"}
         if name not in types:
             raise HTTPException(status_code=404)
-        return FileResponse(ROOT/"models/nexus-mini"/name,media_type=types[name],
+        return FileResponse(ROOT/"models/nexus-mobile-plus"/name,media_type=types[name],
                             headers={"Cache-Control":"public, max-age=3600"})
 
     @web.get("/favicon.ico")

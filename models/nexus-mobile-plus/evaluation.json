@@ -1,0 +1,1316 @@
+{
+  "metadata": {
+    "format": 2,
+    "architecture": {
+      "vocab": 1100,
+      "context": 128,
+      "width": 96,
+      "heads": 4,
+      "layers": 4,
+      "dropout": 0.0
+    },
+    "training": {
+      "version": "mobile-plus-experimental",
+      "experimental": true,
+      "random_initialization": true,
+      "parameters": 563904,
+      "steps": 1200,
+      "trained_tokens": 147452,
+      "train_records": 1858,
+      "validation_records": 178,
+      "validation_loss": 0.9845813947419325,
+      "initial_validation_loss": 7.02953732808431,
+      "corpus": "original Spanish instruction examples; balanced arithmetic and general knowledge; frozen prompts excluded"
+    },
+    "tokenizer_sha256": "c8f52de5a4022eda1fec86a8e7a567a7ba57660efd18b7650a1855f8f91f9a1f"
+  },
+  "factual_screen": {
+    "pass": 4,
+    "total": 20,
+    "results": [
+      {
+        "prompt": "¿Cuánto suman siete y ocho?",
+        "response": "Es el acceso a proes preguntas sencillas.",
+        "pattern": "\\b15\\b"
+      },
+      {
+        "prompt": "Calcula 12 menos 5.",
+        "response": "12 usado en el conjunto de seres vivostre.",
+        "pattern": "\\b7\\b"
+      },
+      {
+        "prompt": "¿Cuántos lados tiene un triángulo?",
+        "response": "Es un polígono de tres lados.",
+        "pattern": "\\b(?:tres|3)\\b"
+      },
+      {
+        "prompt": "¿Qué planeta habitamos?",
+        "response": "Es un elemento químico iguales.",
+        "pattern": "\\bTierra\\b"
+      },
+      {
+        "prompt": "¿Cómo se llama el satélite de nuestro planeta?",
+        "response": "No tos conmilas.",
+        "pattern": "\\bLuna\\b"
+      },
+      {
+        "prompt": "¿Qué órgano bombea la sangre?",
+        "response": "Me al de él.",
+        "pattern": "coraz[oó]n"
+      },
+      {
+        "prompt": "¿Qué estrella nos ilumina durante el día?",
+        "response": "Es la Tierra.",
+        "pattern": "\\bSol\\b"
+      },
+      {
+        "prompt": "¿Qué utilizamos para respirar?",
+        "response": "Es unafine la presentación visual de dided.",
+        "pattern": "ox[ií]geno|aire"
+      },
+      {
+        "prompt": "¿Cuál es el animal que ladra?",
+        "response": "Es el procesa en elra a las plantas usan la luz para producir azúcares y liberar oxígeno.",
+        "pattern": "perro"
+      },
+      {
+        "prompt": "¿Qué idioma se habla principalmente en Ecuador?",
+        "response": "Es la lugarrt en un modelo experimental.",
+        "pattern": "español|castellano"
+      },
+      {
+        "prompt": "Dime cómo te llamas.",
+        "response": "Es jur españdul.",
+        "pattern": "Nexus\\s*AI"
+      },
+      {
+        "prompt": "¿Puedes cometer errores?",
+        "response": "Puedo respr preguntas sencillas. Todavía estoy aprendiendo.",
+        "pattern": "\\b(?:sí|puedo|errores)\\b"
+      },
+      {
+        "prompt": "¿Cuánto es 3 por 5?",
+        "response": "3 × 5 = 30.",
+        "pattern": "\\b15\\b"
+      },
+      {
+        "prompt": "¿Cuántos meses hay en un año?",
+        "response": "La capital de.",
+        "pattern": "\\b(?:12|doce)\\b"
+      },
+      {
+        "prompt": "¿Qué color resulta al combinar azul y amarillo?",
+        "response": "Me ales pnto.",
+        "pattern": "verde"
+      },
+      {
+        "prompt": "¿En qué estado está el hielo?",
+        "response": "Estoy listo para conversar y oxígeno.",
+        "pattern": "s[oó]lido"
+      },
+      {
+        "prompt": "¿Cuál es la capital de Ecuador?",
+        "response": "La capital de Ecuador es Quito.",
+        "pattern": "Quito"
+      },
+      {
+        "prompt": "¿Qué instrumento mide la temperatura?",
+        "response": "Es la usado en las deficie que reual de redes informáticas conectadas.",
+        "pattern": "term[oó]metro"
+      },
+      {
+        "prompt": "¿Qué necesitan las plantas para la fotosíntesis?",
+        "response": "Es el que las plantas usan la luz de informaciónzúcares y liberar oxígeno.",
+        "pattern": "luz|agua|d[ií]oxido"
+      },
+      {
+        "prompt": "¿Qué número viene después de nueve?",
+        "response": "Es un modelo experimental entrenado desde cero con exos practicar reuticisunos preguntas sencilla us.",
+        "pattern": "\\b(?:10|diez)\\b"
+      }
+    ]
+  },
+  "anchors": {
+    "correct": 7,
+    "total": 9,
+    "results": [
+      {
+        "prompt": "Gracias",
+        "expected": "¡De nada!",
+        "response": "¡De nada!"
+      },
+      {
+        "prompt": "Hola",
+        "expected": "¡Hola! ¿Cómo puedo ayudarte?",
+        "response": "¡Hola! ¿Cómo puedo ayudarte?"
+      },
+      {
+        "prompt": "¿Cuál es la capital de Ecuador?",
+        "expected": "La capital de Ecuador es Quito.",
+        "response": "La capital de Ecuador es Quito."
+      },
+      {
+        "prompt": "¿Cuánto es 2 + 3?",
+        "expected": "2 + 3 = 5.",
+        "response": "2 + 3 = 9."
+      },
+      {
+        "prompt": "¿Cómo estás?",
+        "expected": "Estoy listo para conversar y practicar.",
+        "response": "Estoy listo para conversar y practicar."
+      },
+      {
+        "prompt": "¿Cómo te llamas?",
+        "expected": "Me llamo Nexus AI.",
+        "response": "Me llamo Nexus AI."
+      },
+      {
+        "prompt": "¿Quién eres?",
+        "expected": "Soy Nexus AI, un modelo experimental entrenado desde cero.",
+        "response": "Soy Nexus AI, un modelo experimental entrenado desde cero."
+      },
+      {
+        "prompt": "¿Qué es Python?",
+        "expected": "Python es un lenguaje de programación.",
+        "response": "Es un lenguaje de programación."
+      },
+      {
+        "prompt": "¿Qué es la Luna?",
+        "expected": "Es el satélite natural de la Tierra.",
+        "response": "Es el satélite natural de la Tierra."
+      }
+    ]
+  },
+  "previous_heldout": {
+    "correct": 7,
+    "total": 46,
+    "results": [
+      {
+        "prompt": "¿Qué es la Tierra?",
+        "expected": "Es el planeta donde vivimos.",
+        "response": "Es el planeta donde vivimos."
+      },
+      {
+        "prompt": "¿Qué es el reciclaje?",
+        "expected": "Es transformar residuos en nuevos materiales.",
+        "response": "Es transformar residuos en materiales que pueden reutilizarse."
+      },
+      {
+        "prompt": "¿Qué es un libro?",
+        "expected": "Es una obra escrita que puede contener información o historias.",
+        "response": "Es el que contiene una o más incógnitas."
+      },
+      {
+        "prompt": "¿Qué es un reloj?",
+        "expected": "Es un instrumento para medir el tiempo.",
+        "response": "Es el conjunto de técnicas."
+      },
+      {
+        "prompt": "¿Cuánto es 2 + 2?",
+        "expected": "2 + 2 = 4.",
+        "response": "2 + 2 = 9."
+      },
+      {
+        "prompt": "¿Cuánto es 2 + 6?",
+        "expected": "2 + 6 = 8.",
+        "response": "2 + 6 = 12."
+      },
+      {
+        "prompt": "¿Cuánto es 4 + 0?",
+        "expected": "4 + 0 = 4.",
+        "response": "4 + 0 = 4."
+      },
+      {
+        "prompt": "¿Cuánto es 4 + 2?",
+        "expected": "4 + 2 = 6.",
+        "response": "4 + 2 = 9."
+      },
+      {
+        "prompt": "¿Cuánto es 4 + 7?",
+        "expected": "4 + 7 = 11.",
+        "response": "4 + 7 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 5 + 0?",
+        "expected": "5 + 0 = 5.",
+        "response": "5 + 0 = 7."
+      },
+      {
+        "prompt": "¿Cuánto es 5 + 1?",
+        "expected": "5 + 1 = 6.",
+        "response": "5 + 1 = 7."
+      },
+      {
+        "prompt": "¿Cuánto es 6 + 0?",
+        "expected": "6 + 0 = 6.",
+        "response": "6 + 0 = 6."
+      },
+      {
+        "prompt": "¿Cuánto es 6 + 2?",
+        "expected": "6 + 2 = 8.",
+        "response": "6 + 2 = 12."
+      },
+      {
+        "prompt": "¿Cuánto es 6 + 9?",
+        "expected": "6 + 9 = 15.",
+        "response": "6 + 9 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 7 + 1?",
+        "expected": "7 + 1 = 8.",
+        "response": "7 + 1 = 9."
+      },
+      {
+        "prompt": "¿Cuánto es 7 + 3?",
+        "expected": "7 + 3 = 10.",
+        "response": "7 + 3 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 7 + 7?",
+        "expected": "7 + 7 = 14.",
+        "response": "7 + 7 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 8 + 3?",
+        "expected": "8 + 3 = 11.",
+        "response": "8 + 3 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 5 - 1?",
+        "expected": "5 - 1 = 4.",
+        "response": "5 - 1 = 3."
+      },
+      {
+        "prompt": "¿Cuánto es 5 - 5?",
+        "expected": "5 - 5 = 0.",
+        "response": "5 - 5 = 1."
+      },
+      {
+        "prompt": "Como te llamas",
+        "expected": "Me llamo Nexus AI.",
+        "response": "Estoy listo para conversar y practicar."
+      },
+      {
+        "prompt": "¿Siempre dices la verdad?",
+        "expected": "Puedo equivocarme. Soy un modelo experimental.",
+        "response": "Es el que las plantas usanía particiequeñol."
+      },
+      {
+        "prompt": "Define la Luna",
+        "expected": "Es el satélite natural de la Tierra.",
+        "response": "Es el satélite natural de la Tierra."
+      },
+      {
+        "prompt": "Dime qué es la Luna",
+        "expected": "Es el satélite natural de la Tierra.",
+        "response": "Es el satélite natural de la Tierra."
+      },
+      {
+        "prompt": "Capital de Ecuador",
+        "expected": "La capital de Ecuador es Quito.",
+        "response": "La capital de Ecuador es Quito."
+      },
+      {
+        "prompt": "¿Cuánto es 0 más 1?",
+        "expected": "El resultado es 1.",
+        "response": "0 + 1 = 0."
+      },
+      {
+        "prompt": "0 + 2",
+        "expected": "2",
+        "response": ""
+      },
+      {
+        "prompt": "0 + 9",
+        "expected": "9",
+        "response": "10"
+      },
+      {
+        "prompt": "1 + 4",
+        "expected": "5",
+        "response": "4"
+      },
+      {
+        "prompt": "¿Cuánto es 1 más 6?",
+        "expected": "El resultado es 7.",
+        "response": "1 + 6 = 12."
+      },
+      {
+        "prompt": "¿Cuánto es 1 más 7?",
+        "expected": "El resultado es 8.",
+        "response": "1 + 7 = 8."
+      },
+      {
+        "prompt": "2 + 2",
+        "expected": "4",
+        "response": "6"
+      },
+      {
+        "prompt": "2 + 9",
+        "expected": "11",
+        "response": "13"
+      },
+      {
+        "prompt": "4 + 1",
+        "expected": "5",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 4 más 1?",
+        "expected": "El resultado es 5.",
+        "response": "4 × 1 = 4."
+      },
+      {
+        "prompt": "4 + 2",
+        "expected": "6",
+        "response": "12"
+      },
+      {
+        "prompt": "4 + 8",
+        "expected": "12",
+        "response": "13"
+      },
+      {
+        "prompt": "5 + 1",
+        "expected": "6",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 5 más 7?",
+        "expected": "El resultado es 12.",
+        "response": "5 × 7 = 40."
+      },
+      {
+        "prompt": "5 + 9",
+        "expected": "14",
+        "response": "13"
+      },
+      {
+        "prompt": "6 + 1",
+        "expected": "7",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 6 más 5?",
+        "expected": "El resultado es 11.",
+        "response": "6 × 5 = 30."
+      },
+      {
+        "prompt": "7 + 1",
+        "expected": "8",
+        "response": "12"
+      },
+      {
+        "prompt": "7 + 2",
+        "expected": "9",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 9 más 6?",
+        "expected": "El resultado es 15.",
+        "response": "9 × 6 = 36."
+      },
+      {
+        "prompt": "9 + 8",
+        "expected": "17",
+        "response": "21"
+      }
+    ]
+  },
+  "new_heldout": {
+    "correct": 65,
+    "total": 178,
+    "results": [
+      {
+        "prompt": "¿Qué es una estrella?",
+        "expected": "Es una esfera de gas que emite luz y energía.",
+        "response": "Es un elemento químico esencial para la respiración de muchos seres vivos."
+      },
+      {
+        "prompt": "¿Qué es un árbol?",
+        "expected": "Es una planta con tronco y ramas.",
+        "response": "Es la medida de la superficie que ocupa una figura."
+      },
+      {
+        "prompt": "¿Qué es un río?",
+        "expected": "Es una corriente natural de agua.",
+        "response": "Es una máquina que procesa información mediante instrucciones."
+      },
+      {
+        "prompt": "¿Qué es un cuadrado?",
+        "expected": "Es un cuadrilátero con cuatro lados iguales y cuatro ángulos rectos.",
+        "response": "Es un cuadrilátero con cuatro lados iguales y cuatro ángulos rectos."
+      },
+      {
+        "prompt": "¿Qué es una palabra?",
+        "expected": "Es una unidad del lenguaje que expresa un significado.",
+        "response": "Es un conjunto de átomos unidos químicamente."
+      },
+      {
+        "prompt": "¿Qué es la nieve?",
+        "expected": "Es precipitación de cristales de hielo.",
+        "response": "Es el conjunto de técnicas que permite a las máquinas realizar tareas que requieren cierta capacidad de aprendizaje o razonidos y liberaéltivar programasimos."
+      },
+      {
+        "prompt": "¿Cuánto es 1 + 1?",
+        "expected": "1 + 1 = 2.",
+        "response": "1 + 1 = 9."
+      },
+      {
+        "prompt": "¿Cuánto es 2 + 4?",
+        "expected": "2 + 4 = 6.",
+        "response": "2 + 4 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 6 + 7?",
+        "expected": "6 + 7 = 13.",
+        "response": "6 + 7 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 7 + 6?",
+        "expected": "7 + 6 = 13.",
+        "response": "7 + 6 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 8 + 6?",
+        "expected": "8 + 6 = 14.",
+        "response": "8 + 6 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 9 + 3?",
+        "expected": "9 + 3 = 12.",
+        "response": "9 + 3 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 9 + 4?",
+        "expected": "9 + 4 = 13.",
+        "response": "9 + 4 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 9 + 7?",
+        "expected": "9 + 7 = 16.",
+        "response": "9 + 7 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 8 - 1?",
+        "expected": "8 - 1 = 7.",
+        "response": "8 - 1 = 8."
+      },
+      {
+        "prompt": "¿Cuánto es 8 - 3?",
+        "expected": "8 - 3 = 5.",
+        "response": "8 - 3 = 4."
+      },
+      {
+        "prompt": "¿Cuánto es 9 - 4?",
+        "expected": "9 - 4 = 5.",
+        "response": "9 - 4 = 2."
+      },
+      {
+        "prompt": "hola",
+        "expected": "¡Hola! Soy Nexus AI. ¿En qué puedo ayudarte?",
+        "response": "¡Hola! Soy Nexus AI. ¿En qué puedo ayudarte?"
+      },
+      {
+        "prompt": "¿Cuántos lados tiene un cuadrado?",
+        "expected": "Un cuadrado tiene cuatro lados iguales.",
+        "response": "La capital de cuatro ángulos rectos."
+      },
+      {
+        "prompt": "Define algoritmo",
+        "expected": "Es una secuencia de pasos para resolver un problema.",
+        "response": "Es una secuencia de instrucciones para resolver un problema."
+      },
+      {
+        "prompt": "Define la fotosíntesis.",
+        "expected": "Es el proceso por el que las plantas usan la luz para producir azúcares y liberar oxígeno.",
+        "response": "Es el proceso por el que las plantas usan la luz para producir azúcares y liberar oxígeno."
+      },
+      {
+        "prompt": "Definición de la evaporación",
+        "expected": "Es el paso de un líquido al estado gaseoso.",
+        "response": "Es el paso de un líquido al estado gaseoso."
+      },
+      {
+        "prompt": "¿Qué es la condensación?",
+        "expected": "Es el cambio de gas a líquido al enfriarse.",
+        "response": "Es el cambio de gas a líquido al enfriarse."
+      },
+      {
+        "prompt": "Dime qué es una célula.",
+        "expected": "Es la unidad básica de los seres vivos.",
+        "response": "Es la unidad básica de los seres vivos."
+      },
+      {
+        "prompt": "Define la materia.",
+        "expected": "Es todo lo que tiene masa y ocupa espacio.",
+        "response": "Es todo lo que tiene masa y ocupa espacio."
+      },
+      {
+        "prompt": "Explícame el agua de forma sencilla.",
+        "expected": "Es una sustancia formada por dos átomos de hidrógeno y uno de oxígeno.",
+        "response": "Es una sustancia formada por dos átomos de hidrógeno y uno de oxígeno."
+      },
+      {
+        "prompt": "Explícame la Luna de forma sencilla.",
+        "expected": "Es el satélite natural de la Tierra.",
+        "response": "Es el satélite natural de la Tierra."
+      },
+      {
+        "prompt": "¿Qué significa la Luna?",
+        "expected": "Es el satélite natural de la Tierra.",
+        "response": "Es el satélite natural de la Tierra."
+      },
+      {
+        "prompt": "Definición de la Tierra",
+        "expected": "Es el planeta donde vivimos.",
+        "response": "Es el planeta donde vivimos."
+      },
+      {
+        "prompt": "Define el sistema solar.",
+        "expected": "Es el Sol y los cuerpos que orbitan alrededor de él.",
+        "response": "Es el Sol y los cuerpos que orbitan alrededor de él."
+      },
+      {
+        "prompt": "Explícame el sistema solar de forma sencilla.",
+        "expected": "Es el Sol y los cuerpos que orbitan alrededor de él.",
+        "response": "Es el Sol y los cuerpos que orbitan alrededor de él."
+      },
+      {
+        "prompt": "¿Qué significa un eclipse?",
+        "expected": "Ocurre cuando un cuerpo celeste bloquea total o parcialmente la luz de otro.",
+        "response": "Ocurre cuando un cuerpo celeste bloquea total o parcialmente la luz de otro."
+      },
+      {
+        "prompt": "Explícame el reciclaje de forma sencilla.",
+        "expected": "Es transformar residuos en materiales que pueden reutilizarse.",
+        "response": "Es transformar residuos en materiales que pueden reutilizarse."
+      },
+      {
+        "prompt": "Dime qué es el reciclaje.",
+        "expected": "Es transformar residuos en materiales que pueden reutilizarse.",
+        "response": "Es transformar residuos en materiales que pueden reutilizarse."
+      },
+      {
+        "prompt": "¿Qué es un terremoto?",
+        "expected": "Es una vibración del suelo causada por la liberación de energía en la corteza terrestre.",
+        "response": "Es una vibración del suelo causada por la liberar oxígeno."
+      },
+      {
+        "prompt": "Explícame un porcentaje de forma sencilla.",
+        "expected": "Representa una cantidad de cada cien.",
+        "response": "Representa una cantidad de cada cien."
+      },
+      {
+        "prompt": "Define un número primo.",
+        "expected": "Es un número natural mayor que uno con exactamente dos divisores positivos.",
+        "response": "Es un número natural mayor que uno con exactamente dos divisores positivos."
+      },
+      {
+        "prompt": "Explícame un número primo de forma sencilla.",
+        "expected": "Es un número natural mayor que uno con exactamente dos divisores positivos.",
+        "response": "Es un número natural mayor que uno con exactamente dos divisores positivos."
+      },
+      {
+        "prompt": "Define un rectángulo.",
+        "expected": "Es un cuadrilátero con cuatro ángulos rectos.",
+        "response": "Es un cuadrilátero con cuatro ángulos rectos."
+      },
+      {
+        "prompt": "Dime qué es el área.",
+        "expected": "Es la medida de la superficie que ocupa una figura.",
+        "response": "Es la medida de la superficie que ocupa una figura."
+      },
+      {
+        "prompt": "Definición de el área",
+        "expected": "Es la medida de la superficie que ocupa una figura.",
+        "response": "Es la medida de la superficie que ocupa una figura."
+      },
+      {
+        "prompt": "Explícame un polinomio de forma sencilla.",
+        "expected": "Es una expresión algebraica formada por la suma de términos con exponentes enteros no negativos.",
+        "response": "Es una expresión algebraica formada por la suma de términos con exponentes enteros no negativos."
+      },
+      {
+        "prompt": "¿Qué significa un polinomio?",
+        "expected": "Es una expresión algebraica formada por la suma de términos con exponentes enteros no negativos.",
+        "response": "Es una expresión algebraica formada por la suma de términos con exponentes enteros no negativos."
+      },
+      {
+        "prompt": "Define un sinónimo.",
+        "expected": "Es una palabra cuyo significado es igual o similar al de otra.",
+        "response": "Es una palabra cuyo significado es igual o similar al de otra."
+      },
+      {
+        "prompt": "¿Qué significa la democracia?",
+        "expected": "Es un sistema en el que la ciudadanía participa en las decisiones políticas.",
+        "response": "Es un sistema en el que la ciudadanía participa en las decisiones políticas."
+      },
+      {
+        "prompt": "Dime qué es la democracia.",
+        "expected": "Es un sistema en el que la ciudadanía participa en las decisiones políticas.",
+        "response": "Es un sistema en el que la ciudadanía participa en las decisiones políticas."
+      },
+      {
+        "prompt": "¿Qué es la Constitución?",
+        "expected": "Es la norma jurídica fundamental de un país.",
+        "response": "Es la norma jurídica fundamental de un país."
+      },
+      {
+        "prompt": "Dime qué es la Constitución.",
+        "expected": "Es la norma jurídica fundamental de un país.",
+        "response": "Es la norma jurídica fundamental de un país."
+      },
+      {
+        "prompt": "Definición de la independencia",
+        "expected": "Es la condición de no depender políticamente de otro poder.",
+        "response": "Es la condición de no depender políticamente de otro poder."
+      },
+      {
+        "prompt": "¿Qué es la agricultura?",
+        "expected": "Es la actividad de cultivar la tierra para obtener alimentos y otros productos.",
+        "response": "Es la actividad de cultivar la tierra para obtener alimentos y otros productos."
+      },
+      {
+        "prompt": "Define una computadora.",
+        "expected": "Es una máquina que procesa información mediante instrucciones.",
+        "response": "Es una máquina que procesa información mediante instrucciones."
+      },
+      {
+        "prompt": "¿Qué es JavaScript?",
+        "expected": "Es un lenguaje de programación muy usado en navegadores web.",
+        "response": "Es un lenguaje de programación muy usado en navegadores web."
+      },
+      {
+        "prompt": "Define CSS.",
+        "expected": "Es un lenguaje que define la presentación visual de documentos web.",
+        "response": "Es un lenguaje que define la presentación visual de documentos web."
+      },
+      {
+        "prompt": "¿Qué significa CSS?",
+        "expected": "Es un lenguaje que define la presentación visual de documentos web.",
+        "response": "Es un lenguaje que define la presentación visual de documentos web."
+      },
+      {
+        "prompt": "Dime qué es la memoria RAM.",
+        "expected": "Es la memoria temporal que usa una computadora para ejecutar programas.",
+        "response": "Es la memoria temporal que usa una computadora para ejecutar programas."
+      },
+      {
+        "prompt": "¿Qué significa la CPU?",
+        "expected": "Es el procesador que ejecuta instrucciones y realiza cálculos.",
+        "response": "Es el procesador que ejecuta instrucciones y realiza cálculos."
+      },
+      {
+        "prompt": "Definición de la CPU",
+        "expected": "Es el procesador que ejecuta instrucciones y realiza cálculos.",
+        "response": "Es el procesador que ejecuta instrucciones y realiza cálculos."
+      },
+      {
+        "prompt": "Explícame una GPU de forma sencilla.",
+        "expected": "Es un procesador especializado en operaciones paralelas, como gráficos y algunos cálculos de IA.",
+        "response": "Es un procesador especializado en operaciones paralelas, como gráfios y algunos cálculos de IA."
+      },
+      {
+        "prompt": "Dime qué es una GPU.",
+        "expected": "Es un procesador especializado en operaciones paralelas, como gráficos y algunos cálculos de IA.",
+        "response": "Es un procesador especializado en operaciones paralelas, como gráficos y algunos cálculos de IA."
+      },
+      {
+        "prompt": "¿Qué es una contraseña?",
+        "expected": "Es una clave que ayuda a proteger el acceso a una cuenta.",
+        "response": "Es una clave que ayuda a proteger el acceso a una cuenta."
+      },
+      {
+        "prompt": "Definición de la inteligencia artificial",
+        "expected": "Es un conjunto de técnicas que permite a las máquinas realizar tareas que requieren cierta capacidad de aprendizaje o razonamiento.",
+        "response": "Es un conjunto de técnicas que permite a las máquinas realizar tareas que requieren cierta capacidad de aprendizaje o razonamiento."
+      },
+      {
+        "prompt": "Capital de Chile",
+        "expected": "La capital de Chile es Santiago.",
+        "response": "La capital de Chile es Santiago."
+      },
+      {
+        "prompt": "¿Cuál es la capital de México?",
+        "expected": "La capital de México es Ciudad de México.",
+        "response": "La capital de México es Ciudad de México."
+      },
+      {
+        "prompt": "Capital de México",
+        "expected": "La capital de México es Ciudad de México.",
+        "response": "La capital de México es Ciudad de México."
+      },
+      {
+        "prompt": "¿Qué ciudad es la capital de España?",
+        "expected": "La capital de España es Madrid.",
+        "response": "La capital de España es Madrid."
+      },
+      {
+        "prompt": "Capital de Japón",
+        "expected": "La capital de Japón es Tokio.",
+        "response": "La capital de Japón es Tokio."
+      },
+      {
+        "prompt": "¿Cuál es la capital de Uruguay?",
+        "expected": "La capital de Uruguay es Montevideo.",
+        "response": "La capital de Uruguay es Me videontevided."
+      },
+      {
+        "prompt": "Dime la capital de Uruguay.",
+        "expected": "La capital de Uruguay es Montevideo.",
+        "response": "La capital de Uruguay es Me videontevided."
+      },
+      {
+        "prompt": "¿Qué ciudad es la capital de Paraguay?",
+        "expected": "La capital de Paraguay es Asunción.",
+        "response": "La capital de Paraguay es Asunción."
+      },
+      {
+        "prompt": "0 + 1",
+        "expected": "1",
+        "response": "0"
+      },
+      {
+        "prompt": "¿Cuánto es 0 - 3?",
+        "expected": "0 - 3 = -3.",
+        "response": "0 - 3 = 1."
+      },
+      {
+        "prompt": "0 - 4",
+        "expected": "-4",
+        "response": "0"
+      },
+      {
+        "prompt": "¿Cuánto es 0 - 5?",
+        "expected": "0 - 5 = -5.",
+        "response": "0 - 5 = -5."
+      },
+      {
+        "prompt": "¿Cuánto es 0 - 7?",
+        "expected": "0 - 7 = -7.",
+        "response": "0 - 7 = -4."
+      },
+      {
+        "prompt": "0 × 7",
+        "expected": "0",
+        "response": "0"
+      },
+      {
+        "prompt": "0 - 14",
+        "expected": "-14",
+        "response": "-14"
+      },
+      {
+        "prompt": "¿Cuánto es 0 - 15?",
+        "expected": "0 - 15 = -15.",
+        "response": "0 - 15 = -12."
+      },
+      {
+        "prompt": "¿Cuánto es 0 × 15?",
+        "expected": "0 × 15 = 0.",
+        "response": "0 × 15 = 0."
+      },
+      {
+        "prompt": "¿Cuánto es 1 × 1?",
+        "expected": "1 × 1 = 1.",
+        "response": "1 × 1 = 0."
+      },
+      {
+        "prompt": "1 × 3",
+        "expected": "3",
+        "response": "3"
+      },
+      {
+        "prompt": "¿Cuánto es 1 - 5?",
+        "expected": "1 - 5 = -4.",
+        "response": "1 - 5 = -5."
+      },
+      {
+        "prompt": "¿Cuánto es 1 - 6?",
+        "expected": "1 - 6 = -5.",
+        "response": "1 - 6 = -6."
+      },
+      {
+        "prompt": "1 × 8",
+        "expected": "8",
+        "response": "7"
+      },
+      {
+        "prompt": "1 - 10",
+        "expected": "-9",
+        "response": "-12"
+      },
+      {
+        "prompt": "¿Cuánto es 1 × 10?",
+        "expected": "1 × 10 = 10.",
+        "response": "1 × 10 = 8."
+      },
+      {
+        "prompt": "2 - 4",
+        "expected": "-2",
+        "response": "4"
+      },
+      {
+        "prompt": "¿Cuánto es 2 × 5?",
+        "expected": "2 × 5 = 10.",
+        "response": "2 × 5 = 3."
+      },
+      {
+        "prompt": "2 - 6",
+        "expected": "-4",
+        "response": "-6"
+      },
+      {
+        "prompt": "2 - 11",
+        "expected": "-9",
+        "response": "-11"
+      },
+      {
+        "prompt": "¿Cuánto es 2 + 15?",
+        "expected": "2 + 15 = 17.",
+        "response": "2 + 15 = 26."
+      },
+      {
+        "prompt": "3 + 4",
+        "expected": "7",
+        "response": "12"
+      },
+      {
+        "prompt": "3 + 7",
+        "expected": "10",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 3 × 7?",
+        "expected": "3 × 7 = 21.",
+        "response": "3 × 7 = 45."
+      },
+      {
+        "prompt": "¿Cuánto es 3 × 8?",
+        "expected": "3 × 8 = 24.",
+        "response": "3 × 8 = 40."
+      },
+      {
+        "prompt": "¿Cuánto es 3 - 10?",
+        "expected": "3 - 10 = -7.",
+        "response": "3 - 10 = 1."
+      },
+      {
+        "prompt": "¿Cuánto es 3 × 10?",
+        "expected": "3 × 10 = 30.",
+        "response": "3 × 10 = 30."
+      },
+      {
+        "prompt": "¿Cuánto es 3 - 11?",
+        "expected": "3 - 11 = -8.",
+        "response": "3 - 11 = -4."
+      },
+      {
+        "prompt": "¿Cuánto es 3 + 13?",
+        "expected": "3 + 13 = 16.",
+        "response": "3 + 13 = 26."
+      },
+      {
+        "prompt": "¿Cuánto es 3 - 14?",
+        "expected": "3 - 14 = -11.",
+        "response": "3 - 14 = -12."
+      },
+      {
+        "prompt": "4 + 0",
+        "expected": "4",
+        "response": "12"
+      },
+      {
+        "prompt": "4 × 1",
+        "expected": "4",
+        "response": "6"
+      },
+      {
+        "prompt": "¿Cuánto es 4 × 3?",
+        "expected": "4 × 3 = 12.",
+        "response": "4 × 3 = 40."
+      },
+      {
+        "prompt": "4 + 7",
+        "expected": "11",
+        "response": "13"
+      },
+      {
+        "prompt": "4 × 7",
+        "expected": "28",
+        "response": "6"
+      },
+      {
+        "prompt": "4 × 12",
+        "expected": "48",
+        "response": "60"
+      },
+      {
+        "prompt": "5 - 0",
+        "expected": "5",
+        "response": "0"
+      },
+      {
+        "prompt": "5 - 3",
+        "expected": "2",
+        "response": "4"
+      },
+      {
+        "prompt": "5 + 4",
+        "expected": "9",
+        "response": "12"
+      },
+      {
+        "prompt": "5 - 5",
+        "expected": "0",
+        "response": "-5"
+      },
+      {
+        "prompt": "5 - 11",
+        "expected": "-6",
+        "response": "-4"
+      },
+      {
+        "prompt": "¿Cuánto es 5 + 14?",
+        "expected": "5 + 14 = 19.",
+        "response": "5 + 14 = 26."
+      },
+      {
+        "prompt": "5 + 15",
+        "expected": "20",
+        "response": "21"
+      },
+      {
+        "prompt": "5 - 15",
+        "expected": "-10",
+        "response": "-12"
+      },
+      {
+        "prompt": "6 + 0",
+        "expected": "6",
+        "response": "12"
+      },
+      {
+        "prompt": "6 × 0",
+        "expected": "0",
+        "response": "0"
+      },
+      {
+        "prompt": "6 + 3",
+        "expected": "9",
+        "response": "12"
+      },
+      {
+        "prompt": "6 - 4",
+        "expected": "2",
+        "response": "4"
+      },
+      {
+        "prompt": "6 - 5",
+        "expected": "1",
+        "response": "-6"
+      },
+      {
+        "prompt": "¿Cuánto es 6 × 12?",
+        "expected": "6 × 12 = 72.",
+        "response": "6 × 12 = 36."
+      },
+      {
+        "prompt": "¿Cuánto es 7 × 10?",
+        "expected": "7 × 10 = 70.",
+        "response": "7 × 10 = 70."
+      },
+      {
+        "prompt": "7 × 10",
+        "expected": "70",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 7 - 12?",
+        "expected": "7 - 12 = -5.",
+        "response": "7 - 12 = -12."
+      },
+      {
+        "prompt": "¿Cuánto es 7 × 12?",
+        "expected": "7 × 12 = 84.",
+        "response": "7 × 12 = 96."
+      },
+      {
+        "prompt": "8 + 2",
+        "expected": "10",
+        "response": "12"
+      },
+      {
+        "prompt": "8 - 3",
+        "expected": "5",
+        "response": "3"
+      },
+      {
+        "prompt": "¿Cuánto es 8 × 7?",
+        "expected": "8 × 7 = 56.",
+        "response": "8 × 7 = 45."
+      },
+      {
+        "prompt": "8 + 11",
+        "expected": "19",
+        "response": "21"
+      },
+      {
+        "prompt": "8 - 14",
+        "expected": "-6",
+        "response": "-11"
+      },
+      {
+        "prompt": "9 - 0",
+        "expected": "9",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 9 × 3?",
+        "expected": "9 × 3 = 27.",
+        "response": "9 × 3 = 46."
+      },
+      {
+        "prompt": "9 × 4",
+        "expected": "36",
+        "response": "6"
+      },
+      {
+        "prompt": "¿Cuánto es 9 × 9?",
+        "expected": "9 × 9 = 81.",
+        "response": "9 × 9 = 96."
+      },
+      {
+        "prompt": "¿Cuánto es 9 - 13?",
+        "expected": "9 - 13 = -4.",
+        "response": "9 - 13 = -13."
+      },
+      {
+        "prompt": "9 - 15",
+        "expected": "-6",
+        "response": "-12"
+      },
+      {
+        "prompt": "¿Cuánto es 10 - 0?",
+        "expected": "10 - 0 = 10.",
+        "response": "10 - 0 = 8."
+      },
+      {
+        "prompt": "10 × 4",
+        "expected": "40",
+        "response": "6"
+      },
+      {
+        "prompt": "¿Cuánto es 10 + 6?",
+        "expected": "10 + 6 = 16.",
+        "response": "10 + 6 = 15."
+      },
+      {
+        "prompt": "¿Cuánto es 10 - 8?",
+        "expected": "10 - 8 = 2.",
+        "response": "10 - 8 = 1."
+      },
+      {
+        "prompt": "¿Cuánto es 10 - 9?",
+        "expected": "10 - 9 = 1.",
+        "response": "10 - 9 = 1."
+      },
+      {
+        "prompt": "¿Cuánto es 10 + 13?",
+        "expected": "10 + 13 = 23.",
+        "response": "10 + 13 = 26."
+      },
+      {
+        "prompt": "11 + 1",
+        "expected": "12",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 11 × 1?",
+        "expected": "11 × 1 = 11.",
+        "response": "11 × 1 = 9."
+      },
+      {
+        "prompt": "¿Cuánto es 11 + 4?",
+        "expected": "11 + 4 = 15.",
+        "response": "11 + 4 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 11 - 4?",
+        "expected": "11 - 4 = 7.",
+        "response": "11 - 4 = 9."
+      },
+      {
+        "prompt": "¿Cuánto es 11 - 11?",
+        "expected": "11 - 11 = 0.",
+        "response": "11 - 11 = 1."
+      },
+      {
+        "prompt": "11 × 11",
+        "expected": "121",
+        "response": "135"
+      },
+      {
+        "prompt": "11 + 14",
+        "expected": "25",
+        "response": "24"
+      },
+      {
+        "prompt": "11 - 15",
+        "expected": "-4",
+        "response": "-11"
+      },
+      {
+        "prompt": "12 + 0",
+        "expected": "12",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 12 × 0?",
+        "expected": "12 × 0 = 0.",
+        "response": "12 × 0 = 0."
+      },
+      {
+        "prompt": "12 + 1",
+        "expected": "13",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 12 × 1?",
+        "expected": "12 × 1 = 12.",
+        "response": "12 × 1 = 12."
+      },
+      {
+        "prompt": "¿Cuánto es 12 + 6?",
+        "expected": "12 + 6 = 18.",
+        "response": "12 + 6 = 16."
+      },
+      {
+        "prompt": "12 - 8",
+        "expected": "4",
+        "response": "3"
+      },
+      {
+        "prompt": "12 × 11",
+        "expected": "132",
+        "response": "135"
+      },
+      {
+        "prompt": "12 + 12",
+        "expected": "24",
+        "response": "24"
+      },
+      {
+        "prompt": "13 + 5",
+        "expected": "18",
+        "response": "21"
+      },
+      {
+        "prompt": "13 - 5",
+        "expected": "8",
+        "response": "12"
+      },
+      {
+        "prompt": "¿Cuánto es 13 × 5?",
+        "expected": "13 × 5 = 65.",
+        "response": "13 × 5 = 75."
+      },
+      {
+        "prompt": "¿Cuánto es 13 - 6?",
+        "expected": "13 - 6 = 7.",
+        "response": "13 - 6 = 9."
+      },
+      {
+        "prompt": "13 + 7",
+        "expected": "20",
+        "response": "21"
+      },
+      {
+        "prompt": "13 × 7",
+        "expected": "91",
+        "response": "135"
+      },
+      {
+        "prompt": "13 × 10",
+        "expected": "130",
+        "response": "130"
+      },
+      {
+        "prompt": "¿Cuánto es 13 + 11?",
+        "expected": "13 + 11 = 24.",
+        "response": "13 + 11 = 26."
+      },
+      {
+        "prompt": "¿Cuánto es 13 × 15?",
+        "expected": "13 × 15 = 195.",
+        "response": "13 × 15 = 36."
+      },
+      {
+        "prompt": "¿Cuánto es 14 × 1?",
+        "expected": "14 × 1 = 14.",
+        "response": "14 × 1 = 14."
+      },
+      {
+        "prompt": "¿Cuánto es 14 - 8?",
+        "expected": "14 - 8 = 6.",
+        "response": "14 - 8 = 9."
+      },
+      {
+        "prompt": "14 - 11",
+        "expected": "3",
+        "response": "3"
+      },
+      {
+        "prompt": "¿Cuánto es 14 × 12?",
+        "expected": "14 × 12 = 168.",
+        "response": "14 × 12 = 146."
+      },
+      {
+        "prompt": "14 - 14",
+        "expected": "0",
+        "response": "-11"
+      },
+      {
+        "prompt": "15 + 3",
+        "expected": "18",
+        "response": "16"
+      },
+      {
+        "prompt": "¿Cuánto es 15 × 4?",
+        "expected": "15 × 4 = 60.",
+        "response": "15 × 4 = 36."
+      },
+      {
+        "prompt": "15 + 5",
+        "expected": "20",
+        "response": "21"
+      },
+      {
+        "prompt": "¿Cuánto es 15 + 14?",
+        "expected": "15 + 14 = 29.",
+        "response": "15 + 14 = 26."
+      },
+      {
+        "prompt": "¿Cuánto es 15 + 15?",
+        "expected": "15 + 15 = 30.",
+        "response": "15 + 15 = 26."
+      },
+      {
+        "prompt": "15 × 15",
+        "expected": "225",
+        "response": "135"
+      },
+      {
+        "prompt": "No entiendo",
+        "expected": "No pasa nada. Podemos repasar el tema paso a paso.",
+        "response": "¡Hasta luego!"
+      },
+      {
+        "prompt": "¿Puedes ver mi pantalla?",
+        "expected": "No puedo ver tu pantalla.",
+        "response": "No sonde vimos."
+      }
+    ]
+  }
+}

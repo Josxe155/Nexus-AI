@@ -9,3 +9,62 @@ main{width:min(870px,100%);margin:0 auto;display:flex;flex-direction:column;flex
 @media(max-height:660px){#welcome>img{width:45px;height:45px;margin-bottom:7px}h1{font-size:27px;margin-bottom:15px}.suggestions button{min-height:52px}#welcome{padding:4px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .brand{padding:4px 5px;border-radius:10px}.brand:hover{background:#27416480}
+/* Reference mobile navigation: rounded top controls, slide-out drawer and bottom dock. */
+.side-nav{display:flex;flex-direction:column;gap:3px;margin:2px 0 10px}
+.side-link{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:24px;text-align:left;font-weight:600;font-size:15px;color:#eff6ff}
+.side-link.selected,.side-link:hover{background:#30445f}
+.side-nav svg,.side-footer svg,.bottom-nav svg,.composer-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.side-link.selected svg,.bottom-nav button.active svg{fill:currentColor;stroke-width:1.5}
+.history-heading{border-top:1px solid #7794b24b;padding:19px 11px 5px;font-weight:650;font-size:15px}
+.chat-row{font-size:15px;line-height:1.5;padding:13px 10px}
+.side-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:0}
+.side-footer .new-side{background:linear-gradient(130deg,#086ac8,#ae2444);border:1px solid #92bbe94d;display:flex;align-items:center;gap:6px;border-radius:30px;font-size:14px;white-space:nowrap;padding:11px 15px;width:auto;color:white}
+.side-utilities{display:flex;align-items:center;gap:0;border-radius:30px;border:1px solid #768da466;background:#263345}
+.side-footer .side-utilities button{display:grid;place-items:center;width:39px;height:43px;color:#eef6ff;padding:8px}
+.side-footer .side-utilities button:hover{background:#38526c;border-radius:50%}
+.welcome-copy h1{font-weight:500;font-size:clamp(29px,4vw,40px);letter-spacing:-.035em;margin:0 0 10px}
+.welcome-copy p{font-size:clamp(23px,3vw,30px);font-weight:400;letter-spacing:-.025em;color:#b4c4d8;margin:0;line-height:1.35}
+.bottom-nav{display:none}
+.composer-icon{flex:none;display:grid;place-items:center;width:40px;height:44px;border-radius:50%;color:#ecf4ff}
+.composer-icon:hover{background:#2a4564}
+#composer{align-items:center;gap:6px;padding:8px 10px;border-radius:42px;background:#172c43;border:1px solid #7391b175}
+#prompt{padding:10px 0;text-align:left}
+#prompt:placeholder-shown{text-align:center}
+#voice[aria-pressed="true"]{color:#96d7ff;box-shadow:inset 0 0 0 2px #659ce1}
+.tool-label{display:block;color:#9db9d6;font-size:11px;padding:2px 1px}
+.tool-list{display:grid;gap:10px}.tool-list button{padding:14px;text-align:left;border-radius:12px;background:#203852;border:1px solid #456786}
+@media(max-width:880px){
+#sidebar{width:min(82vw,335px);padding:15px 15px max(15px,env(safe-area-inset-bottom));background:linear-gradient(155deg,#142438 0,#1b2b42 25%,#1f2636 75%);gap:8px;box-shadow:8px 0 36px #0006}
+.side-head{padding:2px 4px 8px}.side-head strong{font-size:18px}
+.side-nav{gap:5px;margin-top:3px;margin-bottom:7px}
+.side-link{font-size:17px;padding:15px 17px;gap:16px}
+.side-link svg{width:24px;height:24px}
+.history-heading{font-size:16px;padding:19px 11px 6px}
+.chat-row{font-size:16px;padding:15px 10px}
+.top{padding:max(10px,env(safe-area-inset-top)) 19px 8px;border:0;gap:8px}
+.top .icon{width:48px;height:48px;border-radius:50%;background:#293c51b5;border:1px solid #7795b358}
+.top .icon svg{width:25px;height:25px}
+#open-menu{display:grid}
+.top .brand{font-size:17px}
+.top .brand img{width:27px;height:27px}
+.app:has(#welcome:not([hidden])) .top .brand,.app:has(#welcome:not([hidden])) #new,.app:has(#welcome:not([hidden])) #chat-menu{display:none}
+.app:not(:has(#welcome:not([hidden]))) .top #voice{margin-left:auto}
+.app:not(:has(#welcome:not([hidden]))) .top #new,.app:not(:has(#welcome:not([hidden]))) .top #chat-menu{width:35px;height:35px;background:transparent;border:0}
+main{padding:0 19px}
+.chat{padding:8px 0;min-height:0}
+#welcome{padding:0 0 5px;max-width:100%}
+.welcome-copy h1{font-size:28px;margin:0 0 8px}
+.welcome-copy p{font-size:24px;line-height:1.3}
+.bottom{padding:6px 0 5px;background:transparent}
+#composer{min-height:55px;padding:5px 9px;gap:7px;background:#25384d;border-color:#7d91ac78;box-shadow:0 3px 14px #0003}
+#prompt{font-size:16px;min-height:44px;padding:10px 0;}
+#send,#stop{width:40px;height:40px}
+.composer-icon{width:34px;height:40px}
+.composer-icon svg{width:25px;height:25px}
+.bottom-nav{display:flex;align-items:center;justify-content:space-around;flex:none;padding:6px 17px max(10px,env(safe-area-inset-bottom));gap:8px}
+.bottom-nav button{display:grid;place-items:center;min-height:47px;width:66px;max-width:23%;border-radius:28px;color:#afc1d6}
+.bottom-nav button.active{background:#2b3b50;color:#f7fbff}
+.bottom-nav svg{width:25px;height:25px}
+#overlay{background:#0009}
+}
+@media(max-width:350px){.top{padding-inline:12px}.top .icon{width:42px;height:42px}.top .brand strong{font-size:16px}main{padding-inline:12px}.welcome-copy h1{font-size:25px}.welcome-copy p{font-size:21px}.side-footer .new-side{padding:10px 11px}.side-footer .side-utilities button{width:34px}}

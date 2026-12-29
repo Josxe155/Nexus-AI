@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "architecture": {
+    "vocab": 1100,
+    "context": 128,
+    "width": 96,
+    "heads": 4,
+    "layers": 4,
+    "dropout": 0.0
+  },
+  "training": {
+    "version": "mobile-plus-experimental",
+    "experimental": true,
+    "random_initialization": true,
+    "parameters": 563904,
+    "steps": 1200,
+    "trained_tokens": 147452,
+    "train_records": 1858,
+    "validation_records": 178,
+    "validation_loss": 0.9845813947419325,
+    "initial_validation_loss": 7.02953732808431,
+    "corpus": "original Spanish instruction examples; balanced arithmetic and general knowledge; frozen prompts excluded"
+  },
+  "tokenizer_sha256": "c8f52de5a4022eda1fec86a8e7a567a7ba57660efd18b7650a1855f8f91f9a1f"
+}

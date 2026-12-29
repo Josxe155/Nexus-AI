@@ -66,6 +66,105 @@ if ON_SPACE:
 else:
     hosted_reply=reply
 
-demo=gr.ChatInterface(fn=hosted_reply,title="Nexus AI",description=status(),analytics_enabled=False,examples=["Hola","¿Quién eres?","¿Cuánto es 2 + 3?","¿Cuál es la capital de Ecuador?"],examples_label="Prueba Nexus AI",submit_btn="Enviar",stop_btn="Detener",cache_examples=False)
+# Visual identity lives entirely in the interface; inference and weights are unchanged.
+NEXUS_THEME = gr.themes.Base(
+    primary_hue=gr.themes.colors.blue,
+    secondary_hue=gr.themes.colors.cyan,
+    neutral_hue=gr.themes.colors.slate,
+    font=["Inter", "system-ui", "sans-serif"],
+).set(
+    body_background_fill="#081322",
+    body_background_fill_dark="#081322",
+    body_text_color="#e7eefb",
+    body_text_color_dark="#e7eefb",
+    block_background_fill="#101f35",
+    block_background_fill_dark="#101f35",
+    block_border_color="#243b56",
+    block_border_color_dark="#243b56",
+    input_background_fill="#12243c",
+    input_background_fill_dark="#12243c",
+    input_border_color="#304963",
+    input_border_color_dark="#304963",
+    button_primary_background_fill="#1676df",
+    button_primary_background_fill_dark="#1676df",
+    button_primary_text_color="#ffffff",
+    button_primary_text_color_dark="#ffffff",
+)
+NEXUS_CSS = """
+:root, .gradio-container, .dark {
+  color-scheme: dark;
+  --body-background-fill: #081322 !important;
+  --body-text-color: #e7eefb !important;
+  --body-text-color-subdued: #a6b9d2 !important;
+  --background-fill-primary: #101f35 !important;
+  --background-fill-secondary: #12243c !important;
+  --border-color-primary: #29425e !important;
+  --link-text-color: #84bfff !important;
+}
+body, .gradio-container { background: radial-gradient(ellipse at 50% 0%, #16365b 0%, #081322 55%) !important; }
+.gradio-container {max-width: 1120px !important; padding: 24px 24px 12px !important; margin: auto !important; }
+#nexus-header { border: 0; padding: 0; background: transparent; }
+.nx-header {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 18px;border-bottom:1px solid #29425e;}
+.nx-brand {display:flex;align-items:center;gap:12px;}
+.nx-mark {display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(150deg,#2368bd,#12355b);border:1px solid #508bcd;box-shadow:0 6px 22px #0005;flex:none;}
+.nx-brand strong {display:block;color:#eff6ff;font-size:20px;letter-spacing:-.04em;}
+.nx-brand small {color:#a9c2dd;font-size:12px;letter-spacing:.04em;}
+.nx-badge {display:flex;align-items:center;gap:7px;border:1px solid #335272;background:#132640;border-radius:50px;padding:8px 12px;font-size:12px;color:#accff8;white-space:nowrap;}
+.nx-badge i {width:7px;height:7px;background:#6ac9fd;border-radius:50%;box-shadow:0 0 10px #30a8ff80;}
+#nexus-intro {background:transparent;border:0;text-align:center;padding:12px 0 2px;}
+.nx-intro h1 {font-size:clamp(26px,4vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.05em;color:#e9f3ff;margin:8px 0 8px;}
+.nx-intro p {color:#aec0d8;font-size:14px;margin:0 auto;max-width:630px;}
+#nexus-conversation {border:1px solid #304963 !important;background:#0d1b2d !important;border-radius:22px !important;box-shadow:0 12px 42px #0003;overflow:hidden;}
+#nexus-composer textarea {font-size:16px !important;line-height:1.5 !important;color:#eef5ff !important;}
+#nexus-composer textarea::placeholder {color:#91aac7 !important;}
+button {transition:background-color .16s ease,border-color .16s ease,transform .16s ease;}
+button:active {transform:scale(.98);}
+#nexus-experimental {text-align:center;font-size:12px;color:#9eb4cd;padding:4px 0 0;}
+#nexus-experimental a {color:#80bbff;}
+footer {opacity:.85;color:#a6b9d2 !important;}
+@media(max-width:600px){
+ .gradio-container{padding:12px 10px 8px !important;}
+ .nx-header{gap:8px;padding-bottom:12px;}
+ .nx-mark{width:40px;height:40px;border-radius:12px;}
+ .nx-brand{gap:9px;}
+ .nx-brand strong{font-size:18px;}
+ .nx-brand small{font-size:11px;}
+ .nx-badge{padding:6px 8px;font-size:11px;}
+ #nexus-intro{padding:4px 0;}
+ .nx-intro p{font-size:13px;}
+ #nexus-conversation{border-radius:16px !important;}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none;} button:active{transform:none;}}
+"""
+HEADER = """
+<header class="nx-header">
+  <div class="nx-brand"><span class="nx-mark" aria-hidden="true">
+    <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+     <path d="M9 29V11l22 18V11" stroke="#ecf6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+     <circle cx="9" cy="11" r="3" fill="#82d9ff"/><circle cx="31" cy="29" r="3" fill="#82d9ff"/>
+    </svg></span><div><strong>Nexus AI</strong><small>Inteligencia artificial propia</small></div>
+  </div>
+  <span class="nx-badge"><i aria-hidden="true"></i> 0.1 experimental</span>
+</header>
+"""
+INTRO = """
+<div class="nx-intro"><h1>¿En qué puedo ayudarte?</h1>
+<p>Explora Nexus AI. Empieza con una pregunta sencilla o prueba una de las sugerencias.</p></div>
+"""
+with gr.Blocks(title="Nexus AI",analytics_enabled=False) as demo:
+    gr.HTML(HEADER,elem_id="nexus-header")
+    gr.HTML(INTRO,elem_id="nexus-intro")
+    gr.ChatInterface(
+        fn=hosted_reply,
+        chatbot=gr.Chatbot(label="Conversación",elem_id="nexus-conversation",height=420,show_label=False),
+        textbox=gr.Textbox(placeholder="Escribe tu mensaje…",elem_id="nexus-composer",container=False,scale=7,submit_btn="Enviar",stop_btn="Detener"),
+        examples=["Hola","¿Quién eres?","¿Cuánto es 2 + 3?","¿Cuál es la capital de Ecuador?"],
+        examples_label="Sugerencias para empezar",
+        cache_examples=False,
+        analytics_enabled=False,
+    )
+    gr.Markdown(status()+" · No compartas información sensible. [Código del proyecto](https://github.com/Josxe155/Nexus-AI)",elem_id="nexus-experimental")
 if __name__=="__main__":
-    demo.queue(default_concurrency_limit=1,max_size=16).launch(server_name="0.0.0.0",server_port=int(os.getenv("PORT","7860")))
+    demo.queue(default_concurrency_limit=1,max_size=16).launch(
+        server_name="0.0.0.0",server_port=int(os.getenv("PORT","7860")),
+        theme=NEXUS_THEME,css=NEXUS_CSS)

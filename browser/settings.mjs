@@ -28,7 +28,7 @@ function blobDownload(value){const a=make("a");const u=URL.createObjectURL(new B
 export function setupSettings(ctx){
  const shell=make("dialog","nexus-screen");shell.id="nexus-screen";document.body.append(shell);
  const root=make("div","screen-shell");shell.append(root);
- let page="",cloud=null,session=null,authBusy=false;
+ let page="",cloud=null,session=null,authBusy=false,authObserver=null;
  const settingsPages=new Set(["settings","account","personalize","general","usage","notifications","voice","safety","security","tools","storage","privacy","history","memory","behavior","dictionary","dictlog","archive","providers","sessions","trusted","about","refs","browse","location","delete"]);
  const show=(name,title,body,back=()=>settings())=>{
   page=name;shell.dataset.page=name;shell.dataset.settings=String(settingsPages.has(name));root.replaceChildren();const bar=make("header","screen-bar");
@@ -39,7 +39,20 @@ export function setupSettings(ctx){
  };
  const close=()=>{if(shell.open)shell.close();};
  shell.addEventListener("cancel",e=>{e.preventDefault();if(page==="settings"||page==="welcome"||page==="more")close();else settings();});
- async function getCloud(){if(!ctx.hosted)throw Error("Las cuentas están disponibles en la página de Firebase.");if(!cloud)cloud=await import("./cloud.mjs?v=13");session=await cloud.connect();user=session.a.currentUser;if(user)ctx.changeScope(user.uid);return cloud;}
+ function applyIdentity(u){
+  const previous=user;user=u||null;ctx.changeScope(user?.uid||null);
+  if(user)ctx.visit();
+  if(previous&&!user&&!authBusy&&shell.open&&page!=="welcome")welcome();
+  if(!previous&&user&&!authBusy&&shell.open&&page==="welcome")close();
+ }
+ async function getCloud(){
+  if(!ctx.hosted)throw Error("Las cuentas están disponibles en la página de Firebase.");
+  if(!cloud)cloud=await import("./cloud.mjs?v=14");
+  session=await cloud.connect();
+  applyIdentity(session.a.currentUser);
+  if(!authObserver)authObserver=session.auth.onAuthStateChanged(session.a,u=>applyIdentity(u))||true;
+  return cloud;
+ }
  const status=(p,msg)=>p.textContent=msg;
  const section=(title,...els)=>{const body=make("div","settings-section");body.append(make("h3","settings-section-title",title),...els);return body;};
  const choice=(label,items,k)=>{const r=row("gear",label);const select=make("select","screen-select");select.setAttribute("aria-label",label);for(const [v,t] of items){const o=make("option","",t);o.value=v;select.append(o);}select.value=prefs[k];select.onchange=()=>save(k,select.value);r.append(select);return r;};
@@ -97,7 +110,7 @@ export function setupSettings(ctx){
  }
  async function account(){
   ctx.closeMenu();let p=txt("Puedes usar Nexus AI como invitado o acceder a una cuenta.");
-  if(ctx.hosted){try{await getCloud();}catch{}}
+  if(ctx.hosted){try{await getCloud();}catch{const body=make("div","screen-stack");body.append(txt("No se pudo comprobar tu sesión. Tus datos no se han borrado. Comprueba la conexión y vuelve a intentarlo."),btn("Reintentar",account,"screen-primary"));show("account","Cuenta",body);return;}}
   if(!user){welcome();return;}
   const body=make("div","screen-stack");const hero=make("div","profile-hero"),avatar=make("div","profile-avatar",(user.displayName||prefs.name||user.email||"N").slice(0,1).toUpperCase());
   if(prefs.avatar){const img=make("img");img.src=prefs.avatar;img.alt="Foto de perfil";avatar.replaceChildren(img);}
@@ -189,6 +202,7 @@ export function setupSettings(ctx){
  async function security(){
   const body=make("div","screen-stack"),p=txt("Administra los métodos de acceso de tu cuenta.");
   body.append(section("Chats bloqueados",card(unavailable("PIN de la cuenta","El almacenamiento local aún no ofrece una caja cifrada con PIN.",security))),section("Autenticación multifactor",card(unavailable("Aplicación de autenticación","Requiere configurar Identity Platform y sus métodos de verificación.",security))),section("Sesiones",card(row("account","Sesiones activas","Conexiones de Nexus AI en tiempo real",sessions),unavailable("Requerir desbloqueo del dispositivo","La biometría requiere una integración segura del sistema.",security)),txt("Las conexiones abiertas no equivalen a todas las sesiones de Firebase. No se puede revocar otras sesiones desde este navegador.")),section("Seguridad avanzada",card(row("shield","Seguridad avanzada de la cuenta","Proveedores y verificación",providerSettings),row("shield","Modo restringido","Reducir contenido sensible",safety))),p);
+  body.append(txt("Tu sesión se recuerda en este navegador hasta que cierres sesión, borres los datos del sitio o Firebase revoque el acceso por seguridad."));
   show("security","Seguridad e inicio de sesión",body);
  }
  async function providerSettings(){const body=make("div","screen-stack"),p=txt("Métodos vinculados a la cuenta.");body.append(p);show("providers","Métodos de acceso",body,security);try{await getCloud();if(!user){body.append(btn("Iniciar sesión",welcome,"screen-primary"));return;}const linked=new Set(user.providerData.map(x=>x.providerId));for(const [m,l] of [["google","Google"],["github","GitHub"],["facebook","Facebook"]]){const on=linked.has(m+".com");body.append(card(row("lock",l,on?"Vinculado":"No vinculado",on?undefined:async()=>{try{await cloud.linkProvider(m);providerSettings();}catch(e){p.textContent=e.message;}})));}if(user.email&&!user.emailVerified)body.append(btn("Enviar verificación de correo",async()=>{try{await cloud.resendVerification();p.textContent="Revisa tu correo.";}catch(e){p.textContent=e.message;}}));body.append(card(row("phone","Teléfono",user.phoneNumber||"SMS no disponibles en Spark"),row("shield","Contraseña","Restablece el acceso desde tu correo",()=>{if(user.email&&confirm("¿Enviar un enlace de recuperación a tu correo?"))cloud.resetPassword(user.email).then(()=>p.textContent="Revisa tu correo.").catch(e=>p.textContent=e.message);}),row("exit","Cambiar de cuenta","",switchAccount)));}catch(e){p.textContent=e.message;}}
@@ -213,7 +227,7 @@ export function setupSettings(ctx){
  function privacy(){const body=make("div","screen-stack"),hero=make("div","privacy-hero"),symbol=make("div","privacy-icon");symbol.append(ico("shield"));hero.append(symbol,make("h3","","Centro de privacidad"),txt("Respuestas claras sobre privacidad. Controla tus datos y las opciones de tu cuenta."));body.append(hero,section("Explora tus opciones",card(row("history","Chats y anuncios personalizados","Nexus no muestra anuncios personalizados",()=>infoPage("Chats y anuncios","No hay publicidad ni personalización publicitaria en esta versión.",privacy)),row("shield","Privacidad del chat","",()=>infoPage("Privacidad del chat","Las respuestas se generan localmente. Los mensajes quedan en el navegador y solo se copian a Firestore si el usuario lo solicita. La nube no usa cifrado de extremo a extremo.",privacy)),row("disk","Uso y acceso a datos","",history))),section("Nuestro enfoque sobre la privacidad",card(row("lock","Procesamiento local","No se transmite la consulta para generar la respuesta"),row("shield","Acceso privado","Las reglas de Firebase restringen copias y presencia al UID correspondiente"))),section("Obtén información y actúa",card(row("info","Cómo aprende Nexus AI","",()=>infoPage("Mejora del modelo","El modelo experimental se entrena con datos públicos y ejemplos creados para el proyecto, no con tus chats privados.",privacy)),row("info","Protege tu cuenta","",security))),section("Recursos útiles",card(row("shield","Información de privacidad","",()=>infoPage("Información de privacidad","La cuenta de Firebase y los proveedores procesan identidad, y la copia opcional se guarda en Firestore. Puedes exportar, borrar y gestionar los datos desde Historial y datos. Estas son notas del prototipo, no documentación legal definitiva.",privacy)),row("history","Gestionar o eliminar datos","",history),row("info","Centro de ayuda","",about),row("info","Cómo funciona la mejora del modelo","",()=>infoPage("Entrenamiento","El entrenamiento usa corpus separados y no recopila conversaciones privadas.",privacy)))));show("privacy","Centro de privacidad",body);}
  function legal(){show("legal","Condiciones de uso",txt("Nexus AI es un modelo experimental gratuito. Sus respuestas pueden ser incorrectas. No introduzcas contraseñas, códigos de verificación ni datos sensibles. Estas son notas de uso del prototipo, no condiciones legales definitivas."),welcome);}
  function about(){show("about","Acerca de Nexus AI",card(row("info","Versión","0.1 experimental, modelo propio"),row("info","Procesamiento","Local en el navegador"),row("shield","Privacidad","",privacy)),settings);}
- const syncUser=async()=>{if(!ctx.hosted)return;try{await getCloud();session.auth.onAuthStateChanged(session.a,u=>{user=u;ctx.changeScope(u?.uid||null);if(u)ctx.visit();});}catch{}};
+ const syncUser=async()=>{if(!ctx.hosted)return false;try{await getCloud();return Boolean(user);}catch{return null;}};
  setScope(null);
  return {settings,account,welcome,syncUser,setUser:u=>{user=u;},profile,more,next,plugins,projects,images,space,codePanel};
 }

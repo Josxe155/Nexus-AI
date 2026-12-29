@@ -1,4 +1,4 @@
-import {setupSettings,preferences,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=13";
+import {setupSettings,preferences,setScope,notifyComplete,recordDictation,applyDictionary,reduceSensitive} from "./settings.mjs?v=14";
 import {calculate} from "./tools.mjs";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
 const STORAGE="nexus-ai-chats-v2",MAX_CHATS=35,MAX_TURNS=80,MAX_CONTEXT_TURNS=12;
@@ -135,12 +135,14 @@ $("nav-more").onclick=()=>$("about").click();$("side-more").onclick=()=>$("about
 // Keep guest and account histories separate; changing accounts never uploads or
 // merges a different person's history.
 function changeScope(uid){
- const next=uid?STORAGE+":"+uid:STORAGE;if(next===storageKey)return;
+ const next=uid?STORAGE+":"+uid:STORAGE;
+ try{if(uid)localStorage.setItem("nexus-auth-used","1");else localStorage.removeItem("nexus-auth-used");}catch{}
+ if(next===storageKey)return;
  if(busy){const t=current()?.turns[active?.index];if(t?.status==="pending")t.status="stopped";worker.terminate();ready=false;active=null;setBusy(false);init();}
  persist();storageKey=next;chats=[];currentId=null;
  try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(Array.isArray(saved.chats)){chats=saved.chats.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.turns)).slice(0,MAX_CHATS);currentId=chats.some(c=>c.id===saved.currentId&&!c.archived)?saved.currentId:null;for(const c of chats)for(const t of c.turns)if(t.status==="pending")t.status="empty";}}catch{}
  closeEdit();prompt.value="";resize();setScope(uid);if(preferences().startScreen==="new")currentId=null;render();
- try{if(uid)localStorage.setItem("nexus-auth-used","1");else localStorage.removeItem("nexus-auth-used");}catch{}
+
 }
 const hosted=/\.(web\.app|firebaseapp\.com)$/.test(location.hostname);
 const ui=setupSettings({hosted,closeMenu:()=>openMenu(false),getHistory:()=>({chats,currentId}),
@@ -158,7 +160,14 @@ $("nav-chats").onclick=()=>ui.next();$("side-chats").onclick=()=>ui.next();$("na
 for(const [id,fn] of [["side-images",ui.images],["side-space",ui.space],["side-plugins",ui.plugins],["side-projects",ui.projects]]){$(id).onclick=()=>fn();}
 $("account").hidden=false;$("account").onclick=()=>{if(!busy)ui.account();};
 if(preferences().startScreen==="new")currentId=null;render();setBusy(false);init();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
-try{
- if(hosted&&localStorage.getItem("nexus-auth-used"))void ui.syncUser();
- else if(hosted&&!localStorage.getItem("nexus-visited")&&!chats.length)ui.welcome();
-}catch{}
+// The Firebase SDK is the source of truth, even if our convenience flag is
+// absent. Wait for its initial state before showing the sign-in screen.
+if(hosted)void(async()=>{
+ let visited=false,remembered=false;
+ try{visited=!!localStorage.getItem("nexus-visited");remembered=!!localStorage.getItem("nexus-auth-used");}catch{}
+ if(remembered)document.documentElement.dataset.authRestoring="true";
+ const signedIn=await ui.syncUser();
+ delete document.documentElement.dataset.authRestoring;
+ if(signedIn===false&&!visited&&!chats.length)ui.welcome();
+ else if(signedIn===null&&!visited&&!remembered&&!chats.length)ui.welcome();
+})();

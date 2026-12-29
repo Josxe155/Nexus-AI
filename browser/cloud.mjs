@@ -13,10 +13,15 @@ export async function connect(){
   const [app,auth,fs,db]=await Promise.all(["app","auth","firestore","database"].map(n=>import(SDK+"firebase-"+n+".js")));
   // Use the Firebase-registered OAuth callback. A web.app callback requires
   // separate registration on Google's OAuth client; do not assume it exists.
-  const instance=app.initializeApp(config);
-  const a=auth.getAuth(instance), f=fs.getFirestore(instance), d=db.getDatabase(instance);
+  const instance=app.getApps().length?app.getApp():app.initializeApp(config);
+  // Select durable persistence at initialization, avoiding migration races
+  // between tabs that can happen with getAuth() followed by setPersistence().
+  const a=auth.initializeAuth(instance,{persistence:[auth.browserLocalPersistence,auth.indexedDBLocalPersistence],popupRedirectResolver:auth.browserPopupRedirectResolver});
+  const f=fs.getFirestore(instance), d=db.getDatabase(instance);
+  // Restore the SDK-managed identity before rendering a signed-out state.
+  // LOCAL survives closing the browser; no password or custom token is stored.
   await a.authStateReady();
-  try{await auth.getRedirectResult(a);}catch(e){throw Error("No se completó el acceso con Google: "+e.code);}
+  try{await auth.getRedirectResult(a);}catch(e){if(!a.currentUser)throw Error("No se completó el acceso: "+e.code);}
   client={a,f,d,auth,fs,db};
   auth.onAuthStateChanged(a,async user=>{
    if(presenceStop){await presenceStop();presenceStop=null;}
@@ -68,7 +73,7 @@ export async function linkProvider(method){
  return (await c.auth.linkWithPopup(user,provider)).user;
 }
 export async function logout(){
- const c=await connect();if(presenceStop){await presenceStop();presenceStop=null;}await c.auth.signOut(c.a);
+ const c=await connect();const cleanup=presenceStop;presenceStop=null;if(cleanup)void cleanup();await c.auth.signOut(c.a);
 }
 export function validateHistory(value){
  if(!value||!Array.isArray(value.chats)||value.chats.length>35)throw Error("Historial inválido.");

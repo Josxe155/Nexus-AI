@@ -315,3 +315,6 @@ html .nexus-screen[data-settings=true]{margin:0;inset:0;width:100vw;height:100dv
 .nexus-screen[data-page=settings] .settings-search .screen-input{text-align:left;font-size:14px}
 }
 @media(max-width:350px){.more-tile{padding:13px;min-height:100px;font-size:16px}.more-tile[data-id=plugins]{font-size:14px}}
+
+/* Do not briefly display the guest history while restoring a known account. */
+html[data-auth-restoring=true] #messages,html[data-auth-restoring=true] #chat-list{visibility:hidden}

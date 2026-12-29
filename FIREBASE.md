@@ -31,3 +31,9 @@ La lista de sesiones muestra conexiones RTDB activas de la cuenta, no un inventa
 - Menú Más: Espacio (notas locales), Proyectos (colecciones de conversaciones locales de la cuenta), Imágenes (galería local), recordatorios locales mientras la página está abierta, Nexus Code (editor y formateador JSON), Complementos, Personalizar y Sites (preview HTML aislado sin scripts ni red y descarga).
 - Next: conversación de voz de un turno mediante reconocimiento local compatible y síntesis de voz del dispositivo. No hay escucha permanente, modo de fondo ni voz garantizada en todos los navegadores.
 - Integraciones externas de datos (Gmail, Calendar, Drive, Canva, GitHub, etc.) continúan sin conectar; iniciar sesión en Firebase no autoriza acceso a sus datos. Nexus Code no ejecuta shell ni opera repositorios y Sites no publica páginas. No se modifican el modelo neuronal ni las reglas de Firebase.
+
+### Sesión persistente (interfaz v14)
+
+Firebase Auth se inicializa con persistencia local del navegador y alternativa IndexedDB local. La aplicación restaura el estado confirmado por el SDK en cada inicio, sin depender de una marca propia ni guardar contraseñas. Cerrar/reabrir el navegador no cierra la sesión; el cierre explícito se sincroniza entre pestañas. Al borrar datos del sitio o revocarse el acceso por seguridad, se requiere iniciar sesión nuevamente. Las sesiones son por origen y dispositivo.
+
+Se verificó con Firebase Auth Emulator (proyecto demo, usuarios efímeros): inicio, recarga sin marca propia, cierre/reapertura de Chromium, cierre de sesión sincronizado, borrado de datos del sitio y migración de una sesión anterior con la persistencia predeterminada. La prueba `tests/browser-session.cjs` usa el SDK web 13.5.0 desde un directorio npm local indicado en `FIREBASE_SDK_DIR`, Chromium indicado en `CHROMIUM_PATH` y emulador Auth en 127.0.0.1:9199. No crea ni elimina usuarios en producción.

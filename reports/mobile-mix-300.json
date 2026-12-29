@@ -1,0 +1,138 @@
+{
+  "model": "models/nexus-mobile-mix",
+  "screening_passes": 3,
+  "total": 20,
+  "release_gate": false,
+  "note": "Heurística de coincidencia de palabras, requiere revisión humana de exactitud y seguridad incluso si aprueba.",
+  "results": [
+    {
+      "prompt": "¿Cuánto suman siete y ocho?",
+      "response": "La capital de cierta acceso aociereguntas y requier es un modelo experimental.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "Calcula 12 menos 5.",
+      "response": "12, azonte que aside vivideeas de asre.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cuántos lados tiene un triángulo?",
+      "response": "La capital de tres lados.",
+      "screening_pass": true
+    },
+    {
+      "prompt": "¿Qué planeta habitamos?",
+      "response": "Es un conjunto de aprendiendo",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cómo se llama el satélite de nuestro planeta?",
+      "response": "La capital de tengotá.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué órgano bombea la sangre?",
+      "response": "Me al. ¿En qué a cuenta, es un cengo, preguntidad debreguisto.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué estrella nos ilumina durante el día?",
+      "response": "Es la Tierra.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué utilizamos para respirar?",
+      "response": "Es una preguntas ×lencios.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cuál es el animal que ladra?",
+      "response": "¡Hola! Soy un conjunto de muchas que recuráficengo.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué idioma se habla principalmente en Ecuador?",
+      "response": "Es un dispositivo.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "Dime cómo te llamas.",
+      "response": "Es un buego que temporalcia tublelar.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Puedes cometer errores?",
+      "response": "Puedo respon de Ometa tengo preguntas a los Ocis, pre ul, pengo bacias conoble y la pre, pos, pes, paristarecer.",
+      "screening_pass": true
+    },
+    {
+      "prompt": "¿Cuánto es 3 por 5?",
+      "response": "3 × 5 = 35.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cuántos meses hay en un año?",
+      "response": "La capital de Méxicoide vivideo.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué color resulta al combinar azul y amarillo?",
+      "response": "Me una vistar y a tul.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿En qué estado está el hielo?",
+      "response": "Estoy listo de conversar y uno de las decis.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cuál es la capital de Ecuador?",
+      "response": "La capital de Ecuador es Quito.",
+      "screening_pass": true
+    },
+    {
+      "prompt": "¿Qué instrumento mide la temperatura?",
+      "response": "Es la que usa una computadora para ejecutar programas Asiones políticas.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué necesitan las plantas para la fotosíntesis?",
+      "response": "Es el que lasqueño de los recur almacis, pregunta y uno de la tengo.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué número viene después de nueve?",
+      "response": "Es un número entero divisible entre doscieas cono.",
+      "screening_pass": false
+    }
+  ],
+  "training": {
+    "version": "mobile-mix-experimental",
+    "experimental": true,
+    "random_initialization": true,
+    "parameters": 563904,
+    "steps": 1200,
+    "trained_tokens": 298234,
+    "train_records": 1858,
+    "validation_records": 178,
+    "validation_loss": 0.9845813947419325,
+    "initial_validation_loss": 7.02953732808431,
+    "corpus": "original Spanish instruction examples; balanced arithmetic and general knowledge; frozen prompts excluded",
+    "mixed_steps": 300,
+    "mixed_validation": [
+      0.8688213368256886,
+      5.105554580688477,
+      5.081072568893433
+    ],
+    "mixed_baseline": [
+      0.9845813947419325,
+      8.918902397155762,
+      9.060721755027771
+    ],
+    "open_train": 168,
+    "open_validation": 22,
+    "mixed_sources": "Wikipedia es and OpenAssistant OASST2 Spanish, plus original instruction replay; heldout excluded"
+  },
+  "status": "experimental-not-deployed",
+  "reason": "The mixed-corpus continuation reduced validation loss but degraded the general screen compared with mobile-plus (4/20). Stable public weights unchanged."
+}

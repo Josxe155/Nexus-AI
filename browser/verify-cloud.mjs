@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {validateHistory} from "./cloud.mjs";
+const history={chats:[{id:"abc",title:"Hola",created:1,turns:[{user:"Hola",assistant:"¡Hola!",status:"done",feedback:"like",secret:"omit"}]}],currentId:"abc"};
+assert.deepEqual(validateHistory(history),{chats:[{id:"abc",title:"Hola",created:1,turns:[{user:"Hola",assistant:"¡Hola!",status:"done",feedback:"like"}]}],currentId:"abc"});
+assert.equal(validateHistory({...history,currentId:"unrelated"}).currentId,null);
+assert.throws(()=>validateHistory({chats:[history.chats[0],history.chats[0]]}));
+assert.throws(()=>validateHistory({chats:Array(36).fill(history.chats[0])}));
+assert.throws(()=>validateHistory({chats:[{...history.chats[0],turns:[{user:"X".repeat(4001),assistant:""}]}]}));
+assert.throws(()=>validateHistory({chats:[{...history.chats[0],turns:[{user:"a",assistant:1}]}]}));
+assert.equal(validateHistory({chats:[{...history.chats[0],turns:[{user:"a",assistant:"",status:"pending"}]}]}).chats[0].turns[0].status,"empty");
+console.log("7/7 pruebas de validación de historial");

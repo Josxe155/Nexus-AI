@@ -117,4 +117,25 @@ $("nav-home").onclick=newChat;$("side-home").onclick=newChat;
 $("nav-chats").onclick=()=>openMenu(true);$("side-chats").onclick=()=>{$("search-wrap").hidden=false;$("search-chats").focus();};
 $("search-toggle").onclick=()=>{$("search-wrap").hidden=!$("search-wrap").hidden;if(!$("search-wrap").hidden)$("search-chats").focus();else{$("search-chats").value="";renderList();}};
 $("nav-more").onclick=()=>$("about").click();$("side-more").onclick=()=>$("about").click();
+// Optional cloud tools, activated only on Firebase Hosting, never on HF.
+if(/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){
+ $("account").hidden=false;
+ $("account").onclick=async()=>{
+  openMenu(false);if(busy){sayNotice("Cuenta","Espera a que termine la respuesta antes de administrar el historial.");return;}
+  const box=document.createElement("div"),info=document.createElement("p");
+  box.className="tool-list";info.textContent="Conectando con tu cuenta…";box.append(info);
+  dialog("Cuenta Nexus",box,"Cerrar",()=>true);
+  try{
+   const api=await import("./cloud.mjs"),c=await api.connect();
+   const user=c.a.currentUser;
+   info.textContent=user?("Sesión: "+(user.displayName||user.email||"Google")):"Inicia sesión con Google. Tus chats no se subirán automáticamente.";
+   const action=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){info.textContent=e.message;}finally{b.disabled=false;}};box.append(b);};
+   if(!user){action("Continuar con Google",async()=>{await api.login();$("dialog").close();$("account").click();});return;}
+   action("Guardar copia privada en Firestore",async()=>{if(!window.confirm("¿Guardar el historial de este navegador en tu cuenta de Google? Se reemplazará la copia anterior."))return;await api.saveHistory({chats,currentId});info.textContent="Copia privada guardada.";});
+   action("Restaurar historial de la cuenta",async()=>{if(!window.confirm("¿Reemplazar el historial local por el guardado en tu cuenta?"))return;const value=await api.loadHistory();if(!value){info.textContent="Todavía no hay una copia guardada.";return;}chats=value.chats;currentId=value.currentId;persist();render();info.textContent="Historial restaurado.";});
+   action("Eliminar copia de la nube",async()=>{if(!window.confirm("¿Eliminar permanentemente el historial guardado en Firestore? La copia local se conserva."))return;await api.eraseHistory();info.textContent="Copia de la nube eliminada.";});
+   action("Cerrar sesión",async()=>{await api.logout();$("dialog").close();});
+  }catch(e){info.textContent="No se pudo conectar: "+e.message;}
+ };
+}
 render();setBusy(false);init();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});

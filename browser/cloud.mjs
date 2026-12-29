@@ -1,0 +1,74 @@
+// Optional Firebase integration. Inference remains local, and no chats are
+// transmitted until the account owner explicitly requests a cloud backup.
+const SDK="https://www.gstatic.com/firebasejs/13.5.0/";
+let client, loading, presenceStop;
+export async function connect(){
+ if(client)return client;
+ if(loading)return loading;
+ loading=(async()=>{
+  const r=await fetch("/__/firebase/init.json",{cache:"no-store"});
+  if(!r.ok)throw Error("Este alojamiento aún no está conectado a Firebase.");
+  const config=await r.json();
+  if(!config.projectId||!config.apiKey||!config.appId||!config.databaseURL)throw Error("Falta configurar Authentication y Realtime Database en Firebase.");
+  const [app,auth,fs,db]=await Promise.all(["app","auth","firestore","database"].map(n=>import(SDK+"firebase-"+n+".js")));
+  // Hosting's own auth helper avoids third-party storage restrictions.
+  const instance=app.initializeApp({...config,authDomain:location.host});
+  const a=auth.getAuth(instance), f=fs.getFirestore(instance), d=db.getDatabase(instance);
+  await a.authStateReady();
+  try{await auth.getRedirectResult(a);}catch(e){throw Error("No se completó el acceso con Google: "+e.code);}
+  client={a,f,d,auth,fs,db};
+  auth.onAuthStateChanged(a,async user=>{
+   if(presenceStop){await presenceStop();presenceStop=null;}
+   if(!user)return;
+   const p=db.push(db.ref(d,"presence/"+user.uid+"/connections"));
+   let cancelled=false;
+   const unsubscribe=db.onValue(db.ref(d,".info/connected"),async snap=>{
+    if(!snap.val()||cancelled)return;
+    try{await db.onDisconnect(p).remove(); if(!cancelled)await db.set(p,{connectedAt:db.serverTimestamp()});}catch{}
+   });
+   presenceStop=async()=>{cancelled=true;unsubscribe();try{await db.remove(p);await db.onDisconnect(p).cancel();}catch{}};
+  });
+  return client;
+ })().catch(e=>{loading=null;throw e;});
+ return loading;
+}
+export async function login(){
+ const c=await connect(), provider=new c.auth.GoogleAuthProvider();
+ provider.setCustomParameters({prompt:"select_account"});
+ try{await c.auth.signInWithPopup(c.a,provider);}
+ catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e.code))await c.auth.signInWithRedirect(c.a,provider);else throw e;}
+ return c.a.currentUser;
+}
+export async function logout(){
+ const c=await connect();if(presenceStop){await presenceStop();presenceStop=null;}await c.auth.signOut(c.a);
+}
+export function validateHistory(value){
+ if(!value||!Array.isArray(value.chats)||value.chats.length>35)throw Error("Historial inválido.");
+ const seen=new Set();
+ const chats=value.chats.map(c=>{
+  if(typeof c.id!=="string"||!c.id||c.id.length>128||seen.has(c.id)||typeof c.title!=="string"||c.title.length>180||!Array.isArray(c.turns)||c.turns.length>80)throw Error("Conversación inválida.");
+  seen.add(c.id);
+  const turns=c.turns.map(t=>{
+   if(typeof t.user!=="string"||t.user.length>4000||typeof t.assistant!=="string"||t.assistant.length>16000)throw Error("Mensaje inválido.");
+   return {user:t.user,assistant:t.assistant,status:t.status==="pending"?"empty":(["done","empty","stopped"].includes(t.status)?t.status:"empty"),...(t.tool?{tool:String(t.tool).slice(0,40)}:{}),...(t.feedback==="like"||t.feedback==="dislike"?{feedback:t.feedback}:{})};
+  });
+  return {id:c.id,title:c.title,created:Number.isFinite(c.created)?c.created:0,turns};
+ });
+ return {chats,currentId:seen.has(value.currentId)?value.currentId:null};
+}
+export async function saveHistory(value){
+ const c=await connect(), user=c.a.currentUser;if(!user)throw Error("Inicia sesión con Google.");
+ const payload=JSON.stringify(validateHistory(value));
+ // Limit writes well below Firestore's 1 MiB document cap, never truncate silently.
+ if(new TextEncoder().encode(payload).byteLength>650000)throw Error("El historial supera el límite de copia. Exporta conversaciones antes de reducirlo.");
+ await c.fs.setDoc(c.fs.doc(c.f,"users",user.uid,"private","history"),{payload,updatedAt:c.fs.serverTimestamp()});
+}
+export async function loadHistory(){
+ const c=await connect(), user=c.a.currentUser;if(!user)throw Error("Inicia sesión con Google.");
+ const record=await c.fs.getDocFromServer(c.fs.doc(c.f,"users",user.uid,"private","history"));
+ return record.exists()?validateHistory(JSON.parse(record.data().payload)):null;
+}
+export async function eraseHistory(){
+ const c=await connect(),user=c.a.currentUser;if(!user)throw Error("Inicia sesión con Google.");
+ await c.fs.deleteDoc(c.fs.doc(c.f,"users",user.uid,"private","history"));
+}

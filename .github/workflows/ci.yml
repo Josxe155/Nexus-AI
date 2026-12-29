@@ -18,6 +18,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: node browser/verify.mjs
+      - run: node browser/verify-cloud.mjs
+      - run: python scripts/build_firebase.py
       - run: python train.py --steps 2 --save-every 2 --output /tmp/nexus-smoke --device cpu
       - run: NEXUS_MODEL_DIR=/tmp/nexus-smoke python -c 'from app import demo, reply; assert isinstance(reply("Hola", []), str)'
       - run: python -m py_compile train_lm.py prepare_corpus.py stream_corpus.py evaluate_lm.py

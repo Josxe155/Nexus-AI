@@ -1,0 +1,541 @@
+{
+  "status": "experimental-not-deployed",
+  "model": {
+    "format": 2,
+    "architecture": {
+      "vocab": 3072,
+      "context": 128,
+      "width": 160,
+      "heads": 5,
+      "layers": 4,
+      "dropout": 0.05
+    },
+    "training": {
+      "experimental": true,
+      "random_initialization": true,
+      "seed": 2041,
+      "parameters": 1746880,
+      "train_documents": 3740,
+      "validation_documents": 455,
+      "train_tokens": 3717903,
+      "validation_tokens": 451674,
+      "sft_train": 434,
+      "sft_validation": 106,
+      "pretrain_steps": 700,
+      "sft_steps": 350,
+      "trained_tokens": 768568,
+      "data_sources": {
+        "seed": 2041,
+        "sampling": "distributed blocks of 100; corpus stopped after HTTP 429 on dialogue source",
+        "wiki_source": "wikimedia/wikipedia",
+        "wiki_config": "20231101.es",
+        "wiki_license": "CC BY-SA 3.0/GFDL",
+        "wiki_documents": 4195,
+        "chat_source": "bertin-project/oasst2_es_instruct_hf",
+        "chat_license": "Apache-2.0",
+        "chat_pairs": 78,
+        "rate_limited": true,
+        "open_dialogues_after_frozen_exclusion": 78,
+        "instruction_examples_total": 600,
+        "excluded_frozen_normalized_prompts": 245,
+        "original_replay": "train_compact_plus nonnumeric plus practical-es.tsv, exact held-outs omitted"
+      },
+      "pretrain_initial_val": 8.042033672332764,
+      "pretrain_final_val": 5.626049995422363,
+      "pretrain_best_val": 5.626049995422363,
+      "pretrain_selected_val": 5.626049995422363,
+      "pretrain_selected_step": 700,
+      "sft_initial_val": 6.179115475122653,
+      "sft_final_val": 2.590699096181285,
+      "sft_best_val": 2.590699096181285,
+      "sft_selected_val": 2.590699096181285,
+      "sft_selected_step": 350
+    },
+    "tokenizer_sha256": "454cb5add968ddaeef7c9e40caa613e099f565ac28ee24774686c4c2c7314941"
+  },
+  "factual_screen": {
+    "passed": 1,
+    "total": 20,
+    "results": [
+      {
+        "prompt": "¿Cuánto suman siete y ocho?",
+        "response": "Puedo ayudar una luzúcares y otros producir atúlculos.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "Calcula 12 menos 5.",
+        "response": "¡Barado!",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Cuántos lados tiene un triángulo?",
+        "response": "Es un conjunto de seres vivos.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Qué planeta habitamos?",
+        "response": "Es una palabra que expresar la luzúa o ima.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Cómo se llama el satélite de nuestro planeta?",
+        "response": "Puedo desde celular.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Qué órgano bombea la sangre?",
+        "response": "¡Barado!",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Qué estrella nos ilumina durante el día?",
+        "response": "La capital de un conjunto de un sistema solar.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Qué utilizamos para respirar?",
+        "response": "Puedo con el que se encuentra en el celuales y otros producir atúlculos.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Cuál es el animal que ladra?",
+        "response": "La capital de Costa Rica es Cara.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Qué idioma se habla principalmente en Ecuador?",
+        "response": "¡Baral!",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "Dime cómo te llamas.",
+        "response": "Es un lenguaje que tiene lados.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Puedes cometer errores?",
+        "response": "Puedo contiene una figura.",
+        "keyword_screen": true
+      },
+      {
+        "prompt": "¿Cuánto es 3 por 5?",
+        "response": "¡Baracas!",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Cuántos meses hay en un año?",
+        "response": "¡Bara una un conjunto de seres vivos.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Qué color resulta al combinar azul y amarillo?",
+        "response": "Puedo con exponento químico",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿En qué estado está el hielo?",
+        "response": "Es la estrella que lados o realizarálculos.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Cuál es la capital de Ecuador?",
+        "response": "La capital de España es Caracas.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Qué instrumento mide la temperatura?",
+        "response": "Par la un lenguaje de un conjunto de seres vivos.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Qué necesitan las plantas para la fotosíntesis?",
+        "response": "Es el conjunto de un conjunto de seres vivos.",
+        "keyword_screen": false
+      },
+      {
+        "prompt": "¿Qué número viene después de nueve?",
+        "response": "Es un conjunto de lados esenciar una palabra que se encuentra en el que ocupa una figura.",
+        "keyword_screen": false
+      }
+    ]
+  },
+  "original_exact": {
+    "passed": 0,
+    "total": 46,
+    "results": [
+      {
+        "prompt": "¿Qué es la Tierra?",
+        "expected": "Es el planeta donde vivimos.",
+        "response": "Es el conjunto de lados es el que tiene el conjunto del sistema solar.",
+        "exact": false
+      },
+      {
+        "prompt": "¿Qué es el reciclaje?",
+        "expected": "Es transformar residuos en nuevos materiales.",
+        "response": "Es la palabra que contiene una figura.",
+        "exact": false
+      },
+      {
+        "prompt": "¿Qué es un libro?",
+        "expected": "Es una obra escrita que puede contener información o historias.",
+        "response": "Es una palabra que expresa o realizar trabajo.",
+        "exact": false
+      },
+      {
+        "prompt": "¿Qué es un reloj?",
+        "expected": "Es un instrumento para medir el tiempo.",
+        "response": "Es un elemento químico esencial para lados.",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 2 + 2?",
+        "expected": "2 + 2 = 4.",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 2 + 6?",
+        "expected": "2 + 6 = 8.",
+        "response": "¡Barado!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 4 + 0?",
+        "expected": "4 + 0 = 4.",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 4 + 2?",
+        "expected": "4 + 2 = 6.",
+        "response": "¡Baracas!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 4 + 7?",
+        "expected": "4 + 7 = 11.",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 5 + 0?",
+        "expected": "5 + 0 = 5.",
+        "response": "¡Bara un conjunto de programación.",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 5 + 1?",
+        "expected": "5 + 1 = 6.",
+        "response": "¡Barada!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 6 + 0?",
+        "expected": "6 + 0 = 6.",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 6 + 2?",
+        "expected": "6 + 2 = 8.",
+        "response": "¡Barado!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 6 + 9?",
+        "expected": "6 + 9 = 15.",
+        "response": "¡Baracas!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 7 + 1?",
+        "expected": "7 + 1 = 8.",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 7 + 3?",
+        "expected": "7 + 3 = 10.",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 7 + 7?",
+        "expected": "7 + 7 = 14.",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 8 + 3?",
+        "expected": "8 + 3 = 11.",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 5 - 1?",
+        "expected": "5 - 1 = 4.",
+        "response": "Es un conjunto de Venezuela es Caracas.",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 5 - 5?",
+        "expected": "5 - 5 = 0.",
+        "response": "Es una capital de Venezuela es Caracas.",
+        "exact": false
+      },
+      {
+        "prompt": "Como te llamas",
+        "expected": "Me llamo Nexus AI.",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Siempre dices la verdad?",
+        "expected": "Puedo equivocarme. Soy un modelo experimental.",
+        "response": "La capital de un conjunto de programación.",
+        "exact": false
+      },
+      {
+        "prompt": "Define la Luna",
+        "expected": "Es el satélite natural de la Tierra.",
+        "response": "La capital de AI.",
+        "exact": false
+      },
+      {
+        "prompt": "Dime qué es la Luna",
+        "expected": "Es el satélite natural de la Tierra.",
+        "response": "Es la un conjunto de que se encuentra en el que secuencia de suierra.",
+        "exact": false
+      },
+      {
+        "prompt": "Capital de Ecuador",
+        "expected": "La capital de Ecuador es Quito.",
+        "response": "La capital de España es Caracas.",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 0 más 1?",
+        "expected": "El resultado es 1.",
+        "response": "Es un conjunto de que es BrasEs una capital de programación.",
+        "exact": false
+      },
+      {
+        "prompt": "0 + 2",
+        "expected": "2",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "0 + 9",
+        "expected": "9",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "1 + 4",
+        "expected": "5",
+        "response": "¡Buenos!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 1 más 6?",
+        "expected": "El resultado es 7.",
+        "response": "Es un conjunto de Venezuela es Caracas.",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 1 más 7?",
+        "expected": "El resultado es 8.",
+        "response": "Es un conjunto de Venezuela es Caracas.",
+        "exact": false
+      },
+      {
+        "prompt": "2 + 2",
+        "expected": "4",
+        "response": "¡Buenos!",
+        "exact": false
+      },
+      {
+        "prompt": "2 + 9",
+        "expected": "11",
+        "response": "¡Buenos!",
+        "exact": false
+      },
+      {
+        "prompt": "4 + 1",
+        "expected": "5",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 4 más 1?",
+        "expected": "El resultado es 5.",
+        "response": "Es un conjunto de Venezuela es Caracas.",
+        "exact": false
+      },
+      {
+        "prompt": "4 + 2",
+        "expected": "6",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "4 + 8",
+        "expected": "12",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "5 + 1",
+        "expected": "6",
+        "response": "¡Buenos!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 5 más 7?",
+        "expected": "El resultado es 12.",
+        "response": "Es una capital de Venezuela es Caracas.",
+        "exact": false
+      },
+      {
+        "prompt": "5 + 9",
+        "expected": "14",
+        "response": "¡Buenos!",
+        "exact": false
+      },
+      {
+        "prompt": "6 + 1",
+        "expected": "7",
+        "response": "¡Buenos!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 6 más 5?",
+        "expected": "El resultado es 11.",
+        "response": "Es una capital de Venezuela es Caracas.",
+        "exact": false
+      },
+      {
+        "prompt": "7 + 1",
+        "expected": "8",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "7 + 2",
+        "expected": "9",
+        "response": "¡Bara!",
+        "exact": false
+      },
+      {
+        "prompt": "¿Cuánto es 9 más 6?",
+        "expected": "El resultado es 15.",
+        "response": "Es una capital de Venezuela es Caracas.",
+        "exact": false
+      },
+      {
+        "prompt": "9 + 8",
+        "expected": "17",
+        "response": "¡Bara!",
+        "exact": false
+      }
+    ]
+  },
+  "practical_holdout": {
+    "total": 16,
+    "results": [
+      {
+        "prompt": "¿Cómo practico una presentación oral?",
+        "expected": "Ensaya en voz alta y ajusta lo que no se entienda claramente.",
+        "response": "La capital de Venezuela es Caracas."
+      },
+      {
+        "prompt": "Convierte a plural la palabra flor.",
+        "expected": "Flores.",
+        "response": "La capital de un conjunto de un sistema solar que se encuentra en el que tiene el que ocuparación del sistema sote."
+      },
+      {
+        "prompt": "¿Qué es una rima?",
+        "expected": "La coincidencia de sonidos al final de dos o más versos.",
+        "response": "Es el conjunto de lados esencial."
+      },
+      {
+        "prompt": "¿Qué es una brújula?",
+        "expected": "Un instrumento que indica direcciones mediante una aguja orientada por el campo magnético terrestre.",
+        "response": "Es un lenguaje de seres vivos."
+      },
+      {
+        "prompt": "¿Cómo puedo escribir un correo formal?",
+        "expected": "Usa un saludo respetuoso, explica el motivo y termina con una despedida clara.",
+        "response": "Puedo concurrepresenta una figura."
+      },
+      {
+        "prompt": "¿Por qué necesitamos alimentos?",
+        "expected": "Nos aportan energía y nutrientes necesarios para vivir.",
+        "response": "Puedo con cuatro ángulos rectos."
+      },
+      {
+        "prompt": "¿Cómo liberar espacio en mi teléfono?",
+        "expected": "Elimina archivos innecesarios y desinstala aplicaciones que no utilizas.",
+        "response": "Puedo con exponento químico y un lenguaje oxím¡Bara."
+      },
+      {
+        "prompt": "¿Qué sucede al calentar agua hasta que hierve?",
+        "expected": "El agua líquida se convierte en vapor al alcanzar su temperatura de ebullición.",
+        "response": "Puedo desde celuales del conjunto de un lenguaje o el que ocupa una palabra que expresa realizar elemento químico."
+      },
+      {
+        "prompt": "¿Qué hace un sistema operativo?",
+        "expected": "Administra el hardware y permite ejecutar aplicaciones.",
+        "response": "Representa una palabra que expresa acciones, estados o procesos."
+      },
+      {
+        "prompt": "Sugiere una actividad para un día de lluvia.",
+        "expected": "Lee un libro, dibuja o juega un juego de mesa.",
+        "response": "La capital de los Venezuela es un conjunto de seres."
+      },
+      {
+        "prompt": "Dame un ejemplo de una oración exclamativa.",
+        "expected": "¡Qué bonito día!",
+        "response": "La capital de un conjunto de Brasil es Brasilia."
+      },
+      {
+        "prompt": "¿Cómo hacer una lista de pendientes?",
+        "expected": "Anota las tareas, ordénalas por prioridad y marca las que termines.",
+        "response": "La capital de Venezuela es Caracas."
+      },
+      {
+        "prompt": "¿Qué hace una biblioteca?",
+        "expected": "Organiza libros y otros recursos para que las personas puedan consultarlos.",
+        "response": "In químico es un conjunto de seres vivos."
+      },
+      {
+        "prompt": "¿Qué contiene una carta informal?",
+        "expected": "Un saludo, el mensaje, una despedida y el nombre de quien escribe.",
+        "response": "Representa una un lenguaje de un conjunto de seres vivos."
+      },
+      {
+        "prompt": "¿Cómo empiezo un resumen de un texto?",
+        "expected": "Lee el texto completo, encuentra su idea principal y expresa lo esencial con tus propias palabras.",
+        "response": "¡Barado!"
+      },
+      {
+        "prompt": "¿Cuál es la función de un navegador web?",
+        "expected": "Permite abrir páginas web y navegar por Internet.",
+        "response": "La capital de Venezuela es Caracas."
+      }
+    ]
+  },
+  "note": "Keyword matches and exact text are screening metrics, not reliability measures. Compare to independent manual review.",
+  "manual_review": {
+    "practical_adequate": 0,
+    "total": 16,
+    "note": "All responses were irrelevant or unintelligible; the factual keyword pass is also not a reliable correct answer."
+  },
+  "decision": "Reject for production; do not publish weights. Preserve existing 0.1. More diverse documents and new random weights lower loss but do not provide usable general answers.",
+  "data_provenance": {
+    "wiki_attribution_sha256": "002e080191f7f0ab7521a349190f87841c7fea564827e94ac3444f6e8fde4f35",
+    "chat_attribution_sha256": "ca2348d472ea98d5af5cf51bb710dc6ddf366b02bd4e0502cb63cf2967e29e88",
+    "note": "Open dataset server returned HTTP 429 during dialogue sampling; halted with 78 unique dialogues, no retries. Raw corpus and failed checkpoint not redistributed."
+  }
+}

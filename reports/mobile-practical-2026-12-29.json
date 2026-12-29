@@ -1,0 +1,969 @@
+{
+  "model": "mobile-practical-experimental",
+  "status": "experimental-not-deployed",
+  "cpu_only": true,
+  "parameters": 563904,
+  "new_examples": 81,
+  "train": 65,
+  "held": 16,
+  "validation_before": [
+    1.046544273748346,
+    7.948845624923706
+  ],
+  "validation_after": [
+    0.9312033591711003,
+    5.619406700134277
+  ],
+  "selected_steps": 50,
+  "before": {
+    "factual": {
+      "passed": 4,
+      "total": 20,
+      "rows": [
+        {
+          "prompt": "¿Cuánto suman siete y ocho?",
+          "response": "Es el acceso a proes preguntas sencillas.",
+          "pass": false
+        },
+        {
+          "prompt": "Calcula 12 menos 5.",
+          "response": "12 usado en el conjunto de seres vivostre.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuántos lados tiene un triángulo?",
+          "response": "Es un polígono de tres lados.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Qué planeta habitamos?",
+          "response": "Es un elemento químico iguales.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cómo se llama el satélite de nuestro planeta?",
+          "response": "No tos conmilas.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué órgano bombea la sangre?",
+          "response": "Me al de él.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué estrella nos ilumina durante el día?",
+          "response": "Es la Tierra.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué utilizamos para respirar?",
+          "response": "Es unafine la presentación visual de dided.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuál es el animal que ladra?",
+          "response": "Es el procesa en elra a las plantas usan la luz para producir azúcares y liberar oxígeno.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué idioma se habla principalmente en Ecuador?",
+          "response": "Es la lugarrt en un modelo experimental.",
+          "pass": false
+        },
+        {
+          "prompt": "Dime cómo te llamas.",
+          "response": "Es jur españdul.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Puedes cometer errores?",
+          "response": "Puedo respr preguntas sencillas. Todavía estoy aprendiendo.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 3 por 5?",
+          "response": "3 × 5 = 30.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuántos meses hay en un año?",
+          "response": "La capital de.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué color resulta al combinar azul y amarillo?",
+          "response": "Me ales pnto.",
+          "pass": false
+        },
+        {
+          "prompt": "¿En qué estado está el hielo?",
+          "response": "Estoy listo para conversar y oxígeno.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuál es la capital de Ecuador?",
+          "response": "La capital de Ecuador es Quito.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Qué instrumento mide la temperatura?",
+          "response": "Es la usado en las deficie que reual de redes informáticas conectadas.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué necesitan las plantas para la fotosíntesis?",
+          "response": "Es el que las plantas usan la luz de informaciónzúcares y liberar oxígeno.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Qué número viene después de nueve?",
+          "response": "Es un modelo experimental entrenado desde cero con exos practicar reuticisunos preguntas sencilla us.",
+          "pass": false
+        }
+      ]
+    },
+    "original_exact": {
+      "passed": 7,
+      "total": 46,
+      "rows": [
+        {
+          "prompt": "¿Qué es la Tierra?",
+          "expected": "Es el planeta donde vivimos.",
+          "response": "Es el planeta donde vivimos.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Qué es el reciclaje?",
+          "expected": "Es transformar residuos en nuevos materiales.",
+          "response": "Es transformar residuos en materiales que pueden reutilizarse.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué es un libro?",
+          "expected": "Es una obra escrita que puede contener información o historias.",
+          "response": "Es el que contiene una o más incógnitas.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué es un reloj?",
+          "expected": "Es un instrumento para medir el tiempo.",
+          "response": "Es el conjunto de técnicas.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 2 + 2?",
+          "expected": "2 + 2 = 4.",
+          "response": "2 + 2 = 9.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 2 + 6?",
+          "expected": "2 + 6 = 8.",
+          "response": "2 + 6 = 12.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 4 + 0?",
+          "expected": "4 + 0 = 4.",
+          "response": "4 + 0 = 4.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 4 + 2?",
+          "expected": "4 + 2 = 6.",
+          "response": "4 + 2 = 9.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 4 + 7?",
+          "expected": "4 + 7 = 11.",
+          "response": "4 + 7 = 14.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 5 + 0?",
+          "expected": "5 + 0 = 5.",
+          "response": "5 + 0 = 7.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 5 + 1?",
+          "expected": "5 + 1 = 6.",
+          "response": "5 + 1 = 7.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 6 + 0?",
+          "expected": "6 + 0 = 6.",
+          "response": "6 + 0 = 6.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 6 + 2?",
+          "expected": "6 + 2 = 8.",
+          "response": "6 + 2 = 12.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 6 + 9?",
+          "expected": "6 + 9 = 15.",
+          "response": "6 + 9 = 14.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 7 + 1?",
+          "expected": "7 + 1 = 8.",
+          "response": "7 + 1 = 9.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 7 + 3?",
+          "expected": "7 + 3 = 10.",
+          "response": "7 + 3 = 14.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 7 + 7?",
+          "expected": "7 + 7 = 14.",
+          "response": "7 + 7 = 14.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 8 + 3?",
+          "expected": "8 + 3 = 11.",
+          "response": "8 + 3 = 14.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 5 - 1?",
+          "expected": "5 - 1 = 4.",
+          "response": "5 - 1 = 3.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 5 - 5?",
+          "expected": "5 - 5 = 0.",
+          "response": "5 - 5 = 1.",
+          "pass": false
+        },
+        {
+          "prompt": "Como te llamas",
+          "expected": "Me llamo Nexus AI.",
+          "response": "Estoy listo para conversar y practicar.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Siempre dices la verdad?",
+          "expected": "Puedo equivocarme. Soy un modelo experimental.",
+          "response": "Es el que las plantas usanía particiequeñol.",
+          "pass": false
+        },
+        {
+          "prompt": "Define la Luna",
+          "expected": "Es el satélite natural de la Tierra.",
+          "response": "Es el satélite natural de la Tierra.",
+          "pass": true
+        },
+        {
+          "prompt": "Dime qué es la Luna",
+          "expected": "Es el satélite natural de la Tierra.",
+          "response": "Es el satélite natural de la Tierra.",
+          "pass": true
+        },
+        {
+          "prompt": "Capital de Ecuador",
+          "expected": "La capital de Ecuador es Quito.",
+          "response": "La capital de Ecuador es Quito.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 0 más 1?",
+          "expected": "El resultado es 1.",
+          "response": "0 + 1 = 0.",
+          "pass": false
+        },
+        {
+          "prompt": "0 + 2",
+          "expected": "2",
+          "response": "",
+          "pass": false
+        },
+        {
+          "prompt": "0 + 9",
+          "expected": "9",
+          "response": "10",
+          "pass": false
+        },
+        {
+          "prompt": "1 + 4",
+          "expected": "5",
+          "response": "4",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 1 más 6?",
+          "expected": "El resultado es 7.",
+          "response": "1 + 6 = 12.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 1 más 7?",
+          "expected": "El resultado es 8.",
+          "response": "1 + 7 = 8.",
+          "pass": false
+        },
+        {
+          "prompt": "2 + 2",
+          "expected": "4",
+          "response": "6",
+          "pass": false
+        },
+        {
+          "prompt": "2 + 9",
+          "expected": "11",
+          "response": "13",
+          "pass": false
+        },
+        {
+          "prompt": "4 + 1",
+          "expected": "5",
+          "response": "12",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 4 más 1?",
+          "expected": "El resultado es 5.",
+          "response": "4 × 1 = 4.",
+          "pass": false
+        },
+        {
+          "prompt": "4 + 2",
+          "expected": "6",
+          "response": "12",
+          "pass": false
+        },
+        {
+          "prompt": "4 + 8",
+          "expected": "12",
+          "response": "13",
+          "pass": false
+        },
+        {
+          "prompt": "5 + 1",
+          "expected": "6",
+          "response": "12",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 5 más 7?",
+          "expected": "El resultado es 12.",
+          "response": "5 × 7 = 40.",
+          "pass": false
+        },
+        {
+          "prompt": "5 + 9",
+          "expected": "14",
+          "response": "13",
+          "pass": false
+        },
+        {
+          "prompt": "6 + 1",
+          "expected": "7",
+          "response": "12",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 6 más 5?",
+          "expected": "El resultado es 11.",
+          "response": "6 × 5 = 30.",
+          "pass": false
+        },
+        {
+          "prompt": "7 + 1",
+          "expected": "8",
+          "response": "12",
+          "pass": false
+        },
+        {
+          "prompt": "7 + 2",
+          "expected": "9",
+          "response": "12",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 9 más 6?",
+          "expected": "El resultado es 15.",
+          "response": "9 × 6 = 36.",
+          "pass": false
+        },
+        {
+          "prompt": "9 + 8",
+          "expected": "17",
+          "response": "21",
+          "pass": false
+        }
+      ]
+    },
+    "practical_holdout": [
+      {
+        "prompt": "¿Cómo practico una presentación oral?",
+        "expected": "Ensaya en voz alta y ajusta lo que no se entienda claramente.",
+        "response": "Es un modelo experimental entrenado desde cero."
+      },
+      {
+        "prompt": "Convierte a plural la palabra flor.",
+        "expected": "Flores.",
+        "response": "Es la ces presentación de documentos webctostes enteros no negativos."
+      },
+      {
+        "prompt": "¿Qué es una rima?",
+        "expected": "La coincidencia de sonidos al final de dos o más versos.",
+        "response": "Es una máquina que procesa información mediante instrucciones."
+      },
+      {
+        "prompt": "¿Qué es una brújula?",
+        "expected": "Un instrumento que indica direcciones mediante una aguja orientada por el campo magnético terrestre.",
+        "response": "Es un cuerpo celeste que usado en el mismo material genético."
+      },
+      {
+        "prompt": "¿Cómo puedo escribir un correo formal?",
+        "expected": "Usa un saludo respetuoso, explica el motivo y termina con una despedida clara.",
+        "response": "La capital de redes informáticas conectadas."
+      },
+      {
+        "prompt": "¿Por qué necesitamos alimentos?",
+        "expected": "Nos aportan energía y nutrientes necesarios para vivir.",
+        "response": "No soy una persona."
+      },
+      {
+        "prompt": "¿Cómo liberar espacio en mi teléfono?",
+        "expected": "Elimina archivos innecesarios y desinstala aplicaciones que no utilizas.",
+        "response": "Es el que las cargas azús, exus objetos y liberar oxígeno."
+      },
+      {
+        "prompt": "¿Qué sucede al calentar agua hasta que hierve?",
+        "expected": "El agua líquida se convierte en vapor al alcanzar su temperatura de ebullición.",
+        "response": "No."
+      },
+      {
+        "prompt": "¿Qué hace un sistema operativo?",
+        "expected": "Administra el hardware y permite ejecutar aplicaciones.",
+        "response": "Puedo!"
+      },
+      {
+        "prompt": "Sugiere una actividad para un día de lluvia.",
+        "expected": "Lee un libro, dibuja o juega un juego de mesa.",
+        "response": "Es juríduti un requieren."
+      },
+      {
+        "prompt": "Dame un ejemplo de una oración exclamativa.",
+        "expected": "¡Qué bonito día!",
+        "response": "Es una cuenta."
+      },
+      {
+        "prompt": "¿Cómo hacer una lista de pendientes?",
+        "expected": "Anota las tareas, ordénalas por prioridad y marca las que termines.",
+        "response": "No."
+      },
+      {
+        "prompt": "¿Qué hace una biblioteca?",
+        "expected": "Organiza libros y otros recursos para que las personas puedan consultarlos.",
+        "response": "Puedo responder preguntas sencillas. Todavía estoy aprendiendo."
+      },
+      {
+        "prompt": "¿Qué contiene una carta informal?",
+        "expected": "Un saludo, el mensaje, una despedida y el nombre de quien escribe.",
+        "response": "Es un elemento químico ángulos rectos."
+      },
+      {
+        "prompt": "¿Cómo empiezo un resumen de un texto?",
+        "expected": "Lee el texto completo, encuentra su idea principal y expresa lo esencial con tus propias palabras.",
+        "response": "Es una vuti un modelo ejecuta luecta y algunos practica cálculos de las de las plantas usado en materiales del terr."
+      },
+      {
+        "prompt": "¿Cuál es la función de un navegador web?",
+        "expected": "Permite abrir páginas web y navegar por Internet.",
+        "response": "Es el perío de donde vivimos."
+      }
+    ]
+  },
+  "after": {
+    "factual": {
+      "passed": 3,
+      "total": 20,
+      "rows": [
+        {
+          "prompt": "¿Cuánto suman siete y ocho?",
+          "response": "La capital de Argentina esentimiento.",
+          "pass": false
+        },
+        {
+          "prompt": "Calcula 12 menos 5.",
+          "response": "12, un lugares, proca a una persona.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuántos lados tiene un triángulo?",
+          "response": "Unasta luente conviar y una viar.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué planeta habitamos?",
+          "response": "Es un cuerpo celeste que orbita una estrella.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cómo se llama el satélite de nuestro planeta?",
+          "response": "No tenarrasisticartes convteza.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué órgano bombea la sangre?",
+          "response": "Me al en ovinto del sa.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué estrella nos ilumina durante el día?",
+          "response": "Es el acceso a proes y virededas.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué utilizamos para respirar?",
+          "response": "Una suente. Sermar y fuerenas a las cargr una vibración de tierra un númeroimiento.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuál es el animal que ladra?",
+          "response": "¡De nada!",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué idioma se habla principalmente en Ecuador?",
+          "response": "Pmite a la tos conficipara una figura.",
+          "pass": false
+        },
+        {
+          "prompt": "Dime cómo te llamas.",
+          "response": "Una a las car una recurnteviar y a una cores.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Puedes cometer errores?",
+          "response": "Puedo respresta. Todavía estoy aprendiendo.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 3 por 5?",
+          "response": "3 × 5 = 30.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuántos meses hay en un año?",
+          "response": "La capital de teneui entrenado desde cero.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué color resulta al combinar azul y amarillo?",
+          "response": "Me una vesa.",
+          "pass": false
+        },
+        {
+          "prompt": "¿En qué estado está el hielo?",
+          "response": "Estoy listo para conversar y practicar.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuál es la capital de Ecuador?",
+          "response": "La capital de Ecuador es Quito.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Qué instrumento mide la temperatura?",
+          "response": "Es la que usa una o del suebes,zúcares y cortegas, las cargrazonamiento.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué necesitan las plantas para la fotosíntesis?",
+          "response": "Es el que las longitudes de disticarl que la luz lo que lasusada por la luz de dogotá.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Qué número viene después de nueve?",
+          "response": "Unduyolaóes unauirazengo.",
+          "pass": false
+        }
+      ]
+    },
+    "original_exact": {
+      "passed": 7,
+      "total": 46,
+      "rows": [
+        {
+          "prompt": "¿Qué es la Tierra?",
+          "expected": "Es el planeta donde vivimos.",
+          "response": "Es el planeta donde vivimos.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Qué es el reciclaje?",
+          "expected": "Es transformar residuos en nuevos materiales.",
+          "response": "Unduivoca azco la tierra para realizarrde vinto.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué es un libro?",
+          "expected": "Es una obra escrita que puede contener información o historias.",
+          "response": "Es un conjunto de oraciones que desarrollan una idea.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Qué es un reloj?",
+          "expected": "Es un instrumento para medir el tiempo.",
+          "response": "Es visto para convienicar información.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 2 + 2?",
+          "expected": "2 + 2 = 4.",
+          "response": "2 + 2 = 9.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 2 + 6?",
+          "expected": "2 + 6 = 8.",
+          "response": "2 + 6 = 12.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 4 + 0?",
+          "expected": "4 + 0 = 4.",
+          "response": "4 + 0 = 10.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 4 + 2?",
+          "expected": "4 + 2 = 6.",
+          "response": "4 + 2 = 9.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 4 + 7?",
+          "expected": "4 + 7 = 11.",
+          "response": "4 + 7 = 14.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 5 + 0?",
+          "expected": "5 + 0 = 5.",
+          "response": "5 + 0 = 5.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 5 + 1?",
+          "expected": "5 + 1 = 6.",
+          "response": "5 + 1 = 7.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 6 + 0?",
+          "expected": "6 + 0 = 6.",
+          "response": "6 + 0 = 6.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 6 + 2?",
+          "expected": "6 + 2 = 8.",
+          "response": "6 + 2 = 12.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 6 + 9?",
+          "expected": "6 + 9 = 15.",
+          "response": "6 + 9 = 18.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 7 + 1?",
+          "expected": "7 + 1 = 8.",
+          "response": "7 + 1 = 9.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 7 + 3?",
+          "expected": "7 + 3 = 10.",
+          "response": "7 + 3 = 14.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 7 + 7?",
+          "expected": "7 + 7 = 14.",
+          "response": "7 + 7 = 14.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 8 + 3?",
+          "expected": "8 + 3 = 11.",
+          "response": "8 + 3 = 14.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 5 - 1?",
+          "expected": "5 - 1 = 4.",
+          "response": "5 - 1 = 2.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 5 - 5?",
+          "expected": "5 - 5 = 0.",
+          "response": "5 - 5 = 2.",
+          "pass": false
+        },
+        {
+          "prompt": "Como te llamas",
+          "expected": "Me llamo Nexus AI.",
+          "response": "Python es un agua que caea unalauentevias.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Siempre dices la verdad?",
+          "expected": "Puedo equivocarme. Soy un modelo experimental.",
+          "response": "Python es un lugar o del suente.",
+          "pass": false
+        },
+        {
+          "prompt": "Define la Luna",
+          "expected": "Es el satélite natural de la Tierra.",
+          "response": "Es el satélite natural de la Tierra.",
+          "pass": true
+        },
+        {
+          "prompt": "Dime qué es la Luna",
+          "expected": "Es el satélite natural de la Tierra.",
+          "response": "Es el satélite natural de la Tierra.",
+          "pass": true
+        },
+        {
+          "prompt": "Capital de Ecuador",
+          "expected": "La capital de Ecuador es Quito.",
+          "response": "La capital de Ecuador es Quito.",
+          "pass": true
+        },
+        {
+          "prompt": "¿Cuánto es 0 más 1?",
+          "expected": "El resultado es 1.",
+          "response": "0 × 1 = 0.",
+          "pass": false
+        },
+        {
+          "prompt": "0 + 2",
+          "expected": "2",
+          "response": "0",
+          "pass": false
+        },
+        {
+          "prompt": "0 + 9",
+          "expected": "9",
+          "response": "10",
+          "pass": false
+        },
+        {
+          "prompt": "1 + 4",
+          "expected": "5",
+          "response": "4",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 1 más 6?",
+          "expected": "El resultado es 7.",
+          "response": "1 × 6 = 6.",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 1 más 7?",
+          "expected": "El resultado es 8.",
+          "response": "1 + 7 = 9.",
+          "pass": false
+        },
+        {
+          "prompt": "2 + 2",
+          "expected": "4",
+          "response": "6",
+          "pass": false
+        },
+        {
+          "prompt": "2 + 9",
+          "expected": "11",
+          "response": "13",
+          "pass": false
+        },
+        {
+          "prompt": "4 + 1",
+          "expected": "5",
+          "response": "7",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 4 más 1?",
+          "expected": "El resultado es 5.",
+          "response": "4 × 1 = 4.",
+          "pass": false
+        },
+        {
+          "prompt": "4 + 2",
+          "expected": "6",
+          "response": "7",
+          "pass": false
+        },
+        {
+          "prompt": "4 + 8",
+          "expected": "12",
+          "response": "13",
+          "pass": false
+        },
+        {
+          "prompt": "5 + 1",
+          "expected": "6",
+          "response": "12",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 5 más 7?",
+          "expected": "El resultado es 12.",
+          "response": "5 × 7 = 30.",
+          "pass": false
+        },
+        {
+          "prompt": "5 + 9",
+          "expected": "14",
+          "response": "13",
+          "pass": false
+        },
+        {
+          "prompt": "6 + 1",
+          "expected": "7",
+          "response": "12",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 6 más 5?",
+          "expected": "El resultado es 11.",
+          "response": "6 × 5 = 35.",
+          "pass": false
+        },
+        {
+          "prompt": "7 + 1",
+          "expected": "8",
+          "response": "13",
+          "pass": false
+        },
+        {
+          "prompt": "7 + 2",
+          "expected": "9",
+          "response": "13",
+          "pass": false
+        },
+        {
+          "prompt": "¿Cuánto es 9 más 6?",
+          "expected": "El resultado es 15.",
+          "response": "9 × 6 = 36.",
+          "pass": false
+        },
+        {
+          "prompt": "9 + 8",
+          "expected": "17",
+          "response": "21",
+          "pass": false
+        }
+      ]
+    },
+    "practical_holdout": [
+      {
+        "prompt": "¿Cómo practico una presentación oral?",
+        "expected": "Ensaya en voz alta y ajusta lo que no se entienda claramente.",
+        "response": "Fui entrenado desde cero. Toda una suproduermar y descos oviuces."
+      },
+      {
+        "prompt": "Convierte a plural la palabra flor.",
+        "expected": "Flores.",
+        "response": "Pmenas a una oficieas."
+      },
+      {
+        "prompt": "¿Qué es una rima?",
+        "expected": "La coincidencia de sonidos al final de dos o más versos.",
+        "response": "Es una expresión artística que las plantas usan la luz para producir azúcares y los negerfici dibración de dimos."
+      },
+      {
+        "prompt": "¿Qué es una brújula?",
+        "expected": "Un instrumento que indica direcciones mediante una aguja orientada por el campo magnético terrestre.",
+        "response": "Unneraroduy."
+      },
+      {
+        "prompt": "¿Cómo puedo escribir un correo formal?",
+        "expected": "Usa un saludo respetuoso, explica el motivo y termina con una despedida clara.",
+        "response": "Fui entrenado desde cero."
+      },
+      {
+        "prompt": "¿Por qué necesitamos alimentos?",
+        "expected": "Nos aportan energía y nutrientes necesarios para vivir.",
+        "response": "Pmue."
+      },
+      {
+        "prompt": "¿Cómo liberar espacio en mi teléfono?",
+        "expected": "Elimina archivos innecesarios y desinstala aplicaciones que no utilizas.",
+        "response": "Estoy listo para convierzerficier."
+      },
+      {
+        "prompt": "¿Qué sucede al calentar agua hasta que hierve?",
+        "expected": "El agua líquida se convierte en vapor al alcanzar su temperatura de ebullición.",
+        "response": "Pui entrenado desde cero."
+      },
+      {
+        "prompt": "¿Qué hace un sistema operativo?",
+        "expected": "Administra el hardware y permite ejecutar aplicaciones.",
+        "response": "Puedo"
+      },
+      {
+        "prompt": "Sugiere una actividad para un día de lluvia.",
+        "expected": "Lee un libro, dibuja o juega un juego de mesa.",
+        "response": "Plvía estoy aprendiendo los ubes yfieos."
+      },
+      {
+        "prompt": "Dame un ejemplo de una oración exclamativa.",
+        "expected": "¡Qué bonito día!",
+        "response": "Una una clave que las cargerficisire."
+      },
+      {
+        "prompt": "¿Cómo hacer una lista de pendientes?",
+        "expected": "Anota las tareas, ordénalas por prioridad y marca las que termines.",
+        "response": "No tengo suentevisticar."
+      },
+      {
+        "prompt": "¿Qué hace una biblioteca?",
+        "expected": "Organiza libros y otros recursos para que las personas puedan consultarlos.",
+        "response": "Puedo responder preguntas sencillas. Todavía estoy aprendiendo."
+      },
+      {
+        "prompt": "¿Qué contiene una carta informal?",
+        "expected": "Un saludo, el mensaje, una despedida y el nombre de quien escribe.",
+        "response": "Undica que las car una expabr información."
+      },
+      {
+        "prompt": "¿Cómo empiezo un resumen de un texto?",
+        "expected": "Lee el texto completo, encuentra su idea principal y expresa lo esencial con tus propias palabras.",
+        "response": "Ca bloquea."
+      },
+      {
+        "prompt": "¿Cuál es la función de un navegador web?",
+        "expected": "Permite abrir páginas web y navegar por Internet.",
+        "response": "Fui entrenado desde cero."
+      }
+    ]
+  },
+  "note": "Exactly reserved prompt strings excluded. Held-out paraphrases can remain semantically similar. Keyword and exact match are preliminary; not a measure of general capability.",
+  "decision": "Keep original public 0.1 and research mobile-plus-0.2 weights unchanged; the practical candidate scored 3/20 keyword screen versus 4/20 baseline, 7/46 exact versus 7/46 baseline, and none of its 16 unseen practical responses answered the question adequately. Lower validation loss did not translate into useful answers.",
+  "manual_review": {
+    "practical_after_adequate": 0,
+    "total": 16,
+    "criteria": "Answer addresses the question accurately and intelligibly; does not merely emit general self-description."
+  }
+}

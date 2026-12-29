@@ -126,7 +126,7 @@ if(/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){
   box.className="tool-list";info.textContent="Conectando con tu cuenta…";box.append(info);
   dialog("Cuenta Nexus",box,"Cerrar",()=>true);
   try{
-   const api=await import("./cloud.mjs"),c=await api.connect();
+   const api=await import("./cloud.mjs?v=8"),c=await api.connect();
    const user=c.a.currentUser;
    info.textContent=user?("Sesión: "+(user.displayName||user.email||"Google")):"Inicia sesión con Google. Tus chats no se subirán automáticamente.";
    const action=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){info.textContent=e.code==="auth/account-exists-with-different-credential"?"Ya existe una cuenta con ese correo. Inicia sesión con el proveedor original y vincula el nuevo desde tu cuenta.":e.message;}finally{b.disabled=false;}};box.append(b);};

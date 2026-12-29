@@ -4,6 +4,7 @@ from array import array
 import hashlib
 import json
 import math
+import os
 import random
 import time
 from pathlib import Path
@@ -41,6 +42,7 @@ def main():
     p.add_argument("--demo",default="data/demo.jsonl")
     p.add_argument("--output",default="models/nexus-v2")
     p.add_argument("--resume",default=None)
+    p.add_argument("--backup-space",action="store_true",help="Guardar checkpoints exclusivamente en la rama experimental autorizada")
     p.add_argument("--vocab",type=int,default=4096)
     p.add_argument("--context",type=int,default=128)
     p.add_argument("--width",type=int,default=128)
@@ -62,6 +64,7 @@ def main():
     random.seed(args.seed);torch.manual_seed(args.seed);torch.set_num_threads(args.threads)
     device=("cuda" if torch.cuda.is_available() else "cpu") if args.device=="auto" else args.device
     if device=="cuda" and not torch.cuda.is_available():p.error("CUDA no disponible")
+    if args.backup_space and not os.environ.get("HF_TOKEN"):p.error("Copia remota requiere HF_TOKEN en entorno seguro")
     corpus=Path(args.corpus);output=Path(args.output)
     train_docs,val_docs=corpus_split(read_jsonl(corpus/"wiki.jsonl"))
     chat_rows=read_jsonl(corpus/"chat.jsonl")+read_jsonl(args.demo)
@@ -98,6 +101,17 @@ def main():
                 n=int((y!=-100).sum());sums+=loss.item()*n;count+=n
         model.train()
         return sums/count
+    def save_checked(directory,upload=False):
+        checkpoint(model,tok,directory,meta)
+        if upload and args.backup_space:
+            try:
+                from huggingface_hub import HfApi
+                api=HfApi(token=os.environ["HF_TOKEN"])
+                repo="Josue155/Nexus-AI"
+                api.upload_folder(repo_id=repo,repo_type="space",revision="prototype-research",folder_path=str(directory),path_in_repo="models/nexus-v2-cpu-expanded/"+directory.name,allow_patterns=["config.json","model.safetensors","tokenizer.json"],commit_message=f"Nexus AI CPU checkpoint {meta['pretrain_steps']}+{meta['sft_steps']}")
+                print("Checkpoint remoto verificado:",directory.name,flush=True)
+            except Exception as exc:
+                print("Copia remota no confirmada:",type(exc).__name__,flush=True)
     def run_phase(phase,steps,lr):
         if not steps:return
         opt=torch.optim.AdamW(model.parameters(),lr=lr,weight_decay=.01,betas=(.9,.95))
@@ -122,18 +136,18 @@ def main():
                 v=assess(phase)
                 if not math.isfinite(v):raise RuntimeError("Validación no finita")
                 meta[phase+"_final_val"]=v
-                checkpoint(model,tok,output/"latest",meta)
+                save_checked(output/"latest",upload=True)
                 if v<best:
                     best=v
                     meta[phase+"_best_val"]=best
-                    checkpoint(model,tok,output/phase,meta)
+                    save_checked(output/phase,upload=True)
                 print(f"{phase} evaluación {v:.4f}; mejor {best:.4f}",flush=True)
         if (output/phase/"config.json").exists():
             best_model,_,best_meta=restore(output/phase,device)
             model.load_state_dict(best_model.state_dict())
             meta[phase+"_selected_val"]=best_meta["training"][phase+"_final_val"]
             meta[phase+"_selected_step"]=best_meta["training"][phase+"_steps"]
-            checkpoint(model,tok,output/"selected",meta)
+            save_checked(output/"selected",upload=True)
     run_phase("pretrain",args.pretrain_steps,args.lr)
     run_phase("sft",args.sft_steps,args.sft_lr)
     print("Entrenamiento concluido. Los checkpoints son experimentales.",flush=True)

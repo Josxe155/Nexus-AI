@@ -8,3 +8,7 @@ __pycache__/
 data/corpus/
 .hf-cache/
 models/*/optimizer.pt
+
+data/corpus-expanded/
+runs/
+restored/

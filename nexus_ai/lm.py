@@ -67,7 +67,7 @@ class NexusLM(nn.Module):
             return logits,F.cross_entropy(logits.reshape(-1,self.cfg.vocab),targets.reshape(-1),ignore_index=-100)
         return logits,None
     @torch.inference_mode()
-    def generate(self,prefix,max_new=96,temperature=.7,top_k=30,seed=None):
+    def generate(self,prefix,max_new=96,temperature=.7,top_k=30,seed=None,repetition_penalty=1.12,no_repeat=3):
         self.eval()
         device=next(self.parameters()).device
         if not prefix or len(prefix)>self.cfg.context:raise ValueError("Contexto inválido")
@@ -77,6 +77,13 @@ class NexusLM(nn.Module):
             logits,_=self(seq[:,-self.cfg.context:])
             scores=logits[0,-1].clone()
             scores[[PAD,BOS,USER,ASSISTANT]]=-torch.inf
+            if repetition_penalty>1 and output:
+                seen=list(set(output[-64:]))
+                scores[seen]=torch.where(scores[seen]>0,scores[seen]/repetition_penalty,scores[seen]*repetition_penalty)
+            if no_repeat>=2 and len(output)>=no_repeat-1:
+                tail=output[-(no_repeat-1):]
+                banned={output[i+no_repeat-1] for i in range(len(output)-no_repeat+1) if output[i:i+no_repeat-1]==tail}
+                if banned:scores[list(banned)]=-torch.inf
             if temperature<=0: token=int(scores.argmax())
             else:
                 scores,ids=torch.topk(scores/max(.01,temperature),min(max(top_k,1),self.cfg.vocab))

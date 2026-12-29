@@ -1,0 +1,1228 @@
+{
+  "model": "Nexus Codex Hybrid CPU research",
+  "method": "own hashed word/character n-grams + trained multiclass linear softmax + fixed AST templates",
+  "seed": 20261229,
+  "trained_from_zero": true,
+  "cpu_only": true,
+  "parameters": 43029,
+  "feature_dimension": 2048,
+  "classes": 21,
+  "training_count": 214,
+  "calibration_count": 64,
+  "training_loss": 0.45373305678367615,
+  "training_accuracy": 0.985981308411215,
+  "calibration": {
+    "score": 0.7666666666666666,
+    "supported_accuracy": 0.575,
+    "unknown_reject_rate": 0.9583333333333334,
+    "threshold": 0.45000000000000007,
+    "margin": 0.33999999999999997
+  },
+  "heldout": {
+    "supported_exact": 22,
+    "supported_total": 60,
+    "unknown_rejected": 37,
+    "unknown_total": 40,
+    "wrong_supported": 0,
+    "details": [
+      {
+        "label": "sum2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_000 cuya tarea sea sumar dos valores entre sí.",
+        "result": null,
+        "exact": false,
+        "raw_label": "even",
+        "confidence": 0.2174,
+        "margin": 0.11431
+      },
+      {
+        "label": "sum2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_001 cuya tarea sea combina un par de cantidades usando el signo más.",
+        "result": null,
+        "exact": false,
+        "raw_label": "min2",
+        "confidence": 0.20698,
+        "margin": 0.05361
+      },
+      {
+        "label": "sum2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_002 cuya tarea sea retorna el resultado de a más b.",
+        "result": null,
+        "exact": false,
+        "raw_label": "max2",
+        "confidence": 0.1736,
+        "margin": 0.00042
+      },
+      {
+        "label": "sub2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_003 cuya tarea sea restar dos cantidades.",
+        "result": null,
+        "exact": false,
+        "raw_label": "min2",
+        "confidence": 0.18883,
+        "margin": 0.02702
+      },
+      {
+        "label": "sub2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_004 cuya tarea sea calcular cuánto queda al quitarle b a a.",
+        "result": null,
+        "exact": false,
+        "raw_label": "unknown",
+        "confidence": 0.27201,
+        "margin": 0.16125
+      },
+      {
+        "label": "sub2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_005 cuya tarea sea devuelve el primer valor menos el segundo.",
+        "result": null,
+        "exact": false,
+        "raw_label": "sub2",
+        "confidence": 0.46954,
+        "margin": 0.30916
+      },
+      {
+        "label": "mul2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_006 cuya tarea sea multiplicar las dos cantidades.",
+        "result": null,
+        "exact": false,
+        "raw_label": "mul2",
+        "confidence": 0.46717,
+        "margin": 0.33251
+      },
+      {
+        "label": "mul2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_007 cuya tarea sea retornar el producto de a y b.",
+        "result": "def q_heldout_007(a, b):\n    return a * b",
+        "exact": true,
+        "raw_label": "mul2",
+        "confidence": 0.85683,
+        "margin": 0.81148
+      },
+      {
+        "label": "mul2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_008 cuya tarea sea calcula la operación por de un par de números.",
+        "result": null,
+        "exact": false,
+        "raw_label": "sum2",
+        "confidence": 0.19473,
+        "margin": 0.02393
+      },
+      {
+        "label": "square",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_009 cuya tarea sea elevar una cifra al cuadrado.",
+        "result": "def q_heldout_009(n):\n    return n * n",
+        "exact": true,
+        "raw_label": "square",
+        "confidence": 0.58844,
+        "margin": 0.3975
+      },
+      {
+        "label": "square",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_010 cuya tarea sea obtener el valor de n por n.",
+        "result": "def q_heldout_010(n):\n    return n * n",
+        "exact": true,
+        "raw_label": "square",
+        "confidence": 0.60834,
+        "margin": 0.49768
+      },
+      {
+        "label": "square",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_011 cuya tarea sea calcular la potencia segunda de un número.",
+        "result": "def q_heldout_011(n):\n    return n * n",
+        "exact": true,
+        "raw_label": "square",
+        "confidence": 0.62264,
+        "margin": 0.53607
+      },
+      {
+        "label": "double",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_012 cuya tarea sea obtener dos veces n.",
+        "result": null,
+        "exact": false,
+        "raw_label": "double",
+        "confidence": 0.4517,
+        "margin": 0.23776
+      },
+      {
+        "label": "double",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_013 cuya tarea sea devuelve una cantidad duplicada.",
+        "result": "def q_heldout_013(n):\n    return 2 * n",
+        "exact": true,
+        "raw_label": "double",
+        "confidence": 0.4837,
+        "margin": 0.41565
+      },
+      {
+        "label": "double",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_014 cuya tarea sea sacar el duplo de un número.",
+        "result": null,
+        "exact": false,
+        "raw_label": "double",
+        "confidence": 0.37802,
+        "margin": 0.29044
+      },
+      {
+        "label": "even",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_015 cuya tarea sea decidir si un entero es par.",
+        "result": "def q_heldout_015(n):\n    return n % 2 == 0",
+        "exact": true,
+        "raw_label": "even",
+        "confidence": 0.66939,
+        "margin": 0.58934
+      },
+      {
+        "label": "even",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_016 cuya tarea sea devolver verdadero cuando n es múltiplo de 2.",
+        "result": null,
+        "exact": false,
+        "raw_label": "unknown",
+        "confidence": 0.20171,
+        "margin": 0.01771
+      },
+      {
+        "label": "even",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_017 cuya tarea sea comprobar divisibilidad exacta por dos.",
+        "result": null,
+        "exact": false,
+        "raw_label": "even",
+        "confidence": 0.15456,
+        "margin": 0.04544
+      },
+      {
+        "label": "max2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_018 cuya tarea sea encontrar la cifra más alta de las dos.",
+        "result": null,
+        "exact": false,
+        "raw_label": "max2",
+        "confidence": 0.40089,
+        "margin": 0.23274
+      },
+      {
+        "label": "max2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_019 cuya tarea sea retorna el superior entre a y b.",
+        "result": null,
+        "exact": false,
+        "raw_label": "max2",
+        "confidence": 0.18993,
+        "margin": 0.04674
+      },
+      {
+        "label": "max2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_020 cuya tarea sea obtener el mayor valor comparando dos entradas.",
+        "result": "def q_heldout_020(a, b):\n    return max(a, b)",
+        "exact": true,
+        "raw_label": "max2",
+        "confidence": 0.57033,
+        "margin": 0.44834
+      },
+      {
+        "label": "min2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_021 cuya tarea sea encontrar la cifra más baja de las dos.",
+        "result": null,
+        "exact": false,
+        "raw_label": "min2",
+        "confidence": 0.36837,
+        "margin": 0.19722
+      },
+      {
+        "label": "min2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_022 cuya tarea sea retorna el inferior entre a y b.",
+        "result": null,
+        "exact": false,
+        "raw_label": "min2",
+        "confidence": 0.20409,
+        "margin": 0.05947
+      },
+      {
+        "label": "min2",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_023 cuya tarea sea obtener el menor valor comparando dos entradas.",
+        "result": "def q_heldout_023(a, b):\n    return min(a, b)",
+        "exact": true,
+        "raw_label": "min2",
+        "confidence": 0.57176,
+        "margin": 0.43802
+      },
+      {
+        "label": "text_len",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_024 cuya tarea sea contar cuántos caracteres componen una cadena.",
+        "result": null,
+        "exact": false,
+        "raw_label": "text_len",
+        "confidence": 0.45158,
+        "margin": 0.2692
+      },
+      {
+        "label": "text_len",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_025 cuya tarea sea sacar el largo total de un texto.",
+        "result": null,
+        "exact": false,
+        "raw_label": "text_len",
+        "confidence": 0.2785,
+        "margin": 0.16551
+      },
+      {
+        "label": "text_len",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_026 cuya tarea sea medir el tamaño de la cadena de palabras en caracteres.",
+        "result": "def q_heldout_026(texto):\n    return len(texto)",
+        "exact": true,
+        "raw_label": "text_len",
+        "confidence": 0.52119,
+        "margin": 0.44059
+      },
+      {
+        "label": "upper",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_027 cuya tarea sea escribir todo el texto con letras capitales.",
+        "result": null,
+        "exact": false,
+        "raw_label": "upper",
+        "confidence": 0.47012,
+        "margin": 0.33981
+      },
+      {
+        "label": "upper",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_028 cuya tarea sea devolver una frase completamente en mayúscula.",
+        "result": null,
+        "exact": false,
+        "raw_label": "upper",
+        "confidence": 0.23085,
+        "margin": 0.0692
+      },
+      {
+        "label": "upper",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_029 cuya tarea sea hacer uppercase de una cadena.",
+        "result": null,
+        "exact": false,
+        "raw_label": "upper",
+        "confidence": 0.32015,
+        "margin": 0.12805
+      },
+      {
+        "label": "lower",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_030 cuya tarea sea escribir todo el texto con letras pequeñas.",
+        "result": null,
+        "exact": false,
+        "raw_label": "lower",
+        "confidence": 0.423,
+        "margin": 0.28788
+      },
+      {
+        "label": "lower",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_031 cuya tarea sea devolver una frase completamente en minúscula.",
+        "result": null,
+        "exact": false,
+        "raw_label": "lower",
+        "confidence": 0.44766,
+        "margin": 0.30588
+      },
+      {
+        "label": "lower",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_032 cuya tarea sea hacer lowercase de una cadena.",
+        "result": null,
+        "exact": false,
+        "raw_label": "lower",
+        "confidence": 0.29845,
+        "margin": 0.10236
+      },
+      {
+        "label": "reverse",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_033 cuya tarea sea dar vuelta a un texto completo.",
+        "result": null,
+        "exact": false,
+        "raw_label": "unknown",
+        "confidence": 0.36775,
+        "margin": 0.26749
+      },
+      {
+        "label": "reverse",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_034 cuya tarea sea mostrar los caracteres de una cadena desde el último al primero.",
+        "result": null,
+        "exact": false,
+        "raw_label": "text_len",
+        "confidence": 0.36366,
+        "margin": 0.18975
+      },
+      {
+        "label": "reverse",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_035 cuya tarea sea retornar un string en orden inverso.",
+        "result": null,
+        "exact": false,
+        "raw_label": "reverse",
+        "confidence": 0.43728,
+        "margin": 0.30627
+      },
+      {
+        "label": "sum_list",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_036 cuya tarea sea retornar la suma de una colección de valores.",
+        "result": null,
+        "exact": false,
+        "raw_label": "sum_list",
+        "confidence": 0.44481,
+        "margin": 0.31622
+      },
+      {
+        "label": "sum_list",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_037 cuya tarea sea sumar todos los números de la lista.",
+        "result": null,
+        "exact": false,
+        "raw_label": "sum_list",
+        "confidence": 0.51057,
+        "margin": 0.3198
+      },
+      {
+        "label": "sum_list",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_038 cuya tarea sea obtener la adición acumulada de un arreglo.",
+        "result": null,
+        "exact": false,
+        "raw_label": "sum_list",
+        "confidence": 0.24321,
+        "margin": 0.09681
+      },
+      {
+        "label": "sort",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_039 cuya tarea sea colocar una lista en orden creciente.",
+        "result": "def q_heldout_039(valores):\n    return sorted(valores)",
+        "exact": true,
+        "raw_label": "sort",
+        "confidence": 0.53974,
+        "margin": 0.39848
+      },
+      {
+        "label": "sort",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_040 cuya tarea sea retornar los valores ordenados de menor a mayor.",
+        "result": null,
+        "exact": false,
+        "raw_label": "sort",
+        "confidence": 0.36015,
+        "margin": 0.26972
+      },
+      {
+        "label": "sort",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_041 cuya tarea sea organizar una secuencia numérica ascendente.",
+        "result": null,
+        "exact": false,
+        "raw_label": "sort",
+        "confidence": 0.31095,
+        "margin": 0.13486
+      },
+      {
+        "label": "list_len",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_042 cuya tarea sea hallar cuantos ítems contiene un arreglo.",
+        "result": null,
+        "exact": false,
+        "raw_label": "list_len",
+        "confidence": 0.34478,
+        "margin": 0.12728
+      },
+      {
+        "label": "list_len",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_043 cuya tarea sea obtener el tamaño de una lista en elementos.",
+        "result": "def q_heldout_043(valores):\n    return len(valores)",
+        "exact": true,
+        "raw_label": "list_len",
+        "confidence": 0.74175,
+        "margin": 0.64269
+      },
+      {
+        "label": "list_len",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_044 cuya tarea sea devuelve el número de posiciones de la colección.",
+        "result": null,
+        "exact": false,
+        "raw_label": "list_len",
+        "confidence": 0.34086,
+        "margin": 0.23871
+      },
+      {
+        "label": "empty",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_045 cuya tarea sea verificar ausencia total de caracteres en un string.",
+        "result": null,
+        "exact": false,
+        "raw_label": "text_len",
+        "confidence": 0.25451,
+        "margin": 0.12081
+      },
+      {
+        "label": "empty",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_046 cuya tarea sea devuelve verdadero si el texto no contiene nada.",
+        "result": "def q_heldout_046(texto):\n    return texto == ''",
+        "exact": true,
+        "raw_label": "empty",
+        "confidence": 0.56352,
+        "margin": 0.47774
+      },
+      {
+        "label": "empty",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_047 cuya tarea sea determinar si una cadena está vacía.",
+        "result": "def q_heldout_047(texto):\n    return texto == ''",
+        "exact": true,
+        "raw_label": "empty",
+        "confidence": 0.84228,
+        "margin": 0.81697
+      },
+      {
+        "label": "c_to_f",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_048 cuya tarea sea pasar una temperatura medida en Celsius a Fahrenheit.",
+        "result": "def q_heldout_048(c):\n    return c * 9 / 5 + 32",
+        "exact": true,
+        "raw_label": "c_to_f",
+        "confidence": 0.74995,
+        "margin": 0.68294
+      },
+      {
+        "label": "c_to_f",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_049 cuya tarea sea calcular °F partiendo de °C.",
+        "result": null,
+        "exact": false,
+        "raw_label": "unknown",
+        "confidence": 0.42633,
+        "margin": 0.30663
+      },
+      {
+        "label": "c_to_f",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_050 cuya tarea sea obtener el equivalente en Fahrenheit de grados centígrados.",
+        "result": "def q_heldout_050(c):\n    return c * 9 / 5 + 32",
+        "exact": true,
+        "raw_label": "c_to_f",
+        "confidence": 0.8944,
+        "margin": 0.86909
+      },
+      {
+        "label": "rectangle",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_051 cuya tarea sea obtener la superficie de un rectángulo.",
+        "result": "def q_heldout_051(a, b):\n    return a * b",
+        "exact": true,
+        "raw_label": "rectangle",
+        "confidence": 0.88815,
+        "margin": 0.84673
+      },
+      {
+        "label": "rectangle",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_052 cuya tarea sea hallar área de base y altura de un rectángulo.",
+        "result": "def q_heldout_052(a, b):\n    return a * b",
+        "exact": true,
+        "raw_label": "rectangle",
+        "confidence": 0.88788,
+        "margin": 0.84358
+      },
+      {
+        "label": "rectangle",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_053 cuya tarea sea estimar la extensión rectangular usando ambos lados.",
+        "result": null,
+        "exact": false,
+        "raw_label": "rectangle",
+        "confidence": 0.3008,
+        "margin": 0.07617
+      },
+      {
+        "label": "average",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_054 cuya tarea sea obtener la media aritmética entre a y b.",
+        "result": "def q_heldout_054(a, b):\n    return (a + b) / 2",
+        "exact": true,
+        "raw_label": "average",
+        "confidence": 0.65971,
+        "margin": 0.60624
+      },
+      {
+        "label": "average",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_055 cuya tarea sea retornar el promedio de dos cifras.",
+        "result": "def q_heldout_055(a, b):\n    return (a + b) / 2",
+        "exact": true,
+        "raw_label": "average",
+        "confidence": 0.72278,
+        "margin": 0.68005
+      },
+      {
+        "label": "average",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_056 cuya tarea sea calcular la media de las dos cantidades.",
+        "result": "def q_heldout_056(a, b):\n    return (a + b) / 2",
+        "exact": true,
+        "raw_label": "average",
+        "confidence": 0.61568,
+        "margin": 0.54624
+      },
+      {
+        "label": "positive",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_057 cuya tarea sea decidir si una cifra supera el cero.",
+        "result": null,
+        "exact": false,
+        "raw_label": "positive",
+        "confidence": 0.45058,
+        "margin": 0.32495
+      },
+      {
+        "label": "positive",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_058 cuya tarea sea retornar verdadero cuando n tenga signo positivo.",
+        "result": "def q_heldout_058(n):\n    return n > 0",
+        "exact": true,
+        "raw_label": "positive",
+        "confidence": 0.50662,
+        "margin": 0.40262
+      },
+      {
+        "label": "positive",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_059 cuya tarea sea verificar si la entrada es estrictamente mayor a cero.",
+        "result": "def q_heldout_059(n):\n    return n > 0",
+        "exact": true,
+        "raw_label": "positive",
+        "confidence": 0.79445,
+        "margin": 0.7593
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_060 cuya tarea sea convierte kilómetros a metros.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.48289,
+        "margin": 0.41084
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_061 cuya tarea sea encuentra el área del círculo.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.21431,
+        "margin": 0.09119
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_062 cuya tarea sea calcula el promedio de una lista.",
+        "result": null,
+        "exact": true,
+        "raw_label": "average",
+        "confidence": 0.33372,
+        "margin": 0.10197
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_063 cuya tarea sea suma los números impares de un arreglo.",
+        "result": "def q_heldout_063(valores):\n    return sum(valores)",
+        "exact": false,
+        "raw_label": "sum_list",
+        "confidence": 0.55465,
+        "margin": 0.4578
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_064 cuya tarea sea obtener el máximo de una secuencia de valores.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.225,
+        "margin": 0.09182
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_065 cuya tarea sea ordena una colección en forma descendente.",
+        "result": null,
+        "exact": true,
+        "raw_label": "sort",
+        "confidence": 0.46851,
+        "margin": 0.30137
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_066 cuya tarea sea cuenta las consonantes de una frase.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.2359,
+        "margin": 0.11225
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_067 cuya tarea sea calcula el producto de cuatro números.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.23179,
+        "margin": 0.02301
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_068 cuya tarea sea decide si un número es negativo.",
+        "result": null,
+        "exact": true,
+        "raw_label": "positive",
+        "confidence": 0.34568,
+        "margin": 0.19892
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_069 cuya tarea sea devuelve el texto sin espacios.",
+        "result": null,
+        "exact": true,
+        "raw_label": "empty",
+        "confidence": 0.2954,
+        "margin": 0.12252
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_070 cuya tarea sea comprueba si la cadena contiene otra cadena.",
+        "result": null,
+        "exact": true,
+        "raw_label": "empty",
+        "confidence": 0.39047,
+        "margin": 0.21885
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_071 cuya tarea sea calcular el mínimo de tres cantidades.",
+        "result": null,
+        "exact": true,
+        "raw_label": "min2",
+        "confidence": 0.2723,
+        "margin": 0.06544
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_072 cuya tarea sea repite un texto dos veces.",
+        "result": "def q_heldout_072(n):\n    return 2 * n",
+        "exact": false,
+        "raw_label": "double",
+        "confidence": 0.4519,
+        "margin": 0.38627
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_073 cuya tarea sea ordena una lista alfabéticamente.",
+        "result": null,
+        "exact": true,
+        "raw_label": "sort",
+        "confidence": 0.46275,
+        "margin": 0.23335
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_074 cuya tarea sea compara las longitudes de dos textos.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.17586,
+        "margin": 0.02642
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_075 cuya tarea sea genera una lista de todos los primos.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.51929,
+        "margin": 0.42405
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_076 cuya tarea sea arma la tabla de multiplicar.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.43999,
+        "margin": 0.19504
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_077 cuya tarea sea crea un fichero y guarda un mensaje.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.46783,
+        "margin": 0.41672
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_078 cuya tarea sea obtén la temperatura actual de internet.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.4279,
+        "margin": 0.3484
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_079 cuya tarea sea crea un bot de Telegram.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.3538,
+        "margin": 0.26981
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_080 cuya tarea sea lee un documento PDF.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.53359,
+        "margin": 0.48166
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_081 cuya tarea sea arma una animación SVG.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.51418,
+        "margin": 0.46879
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_082 cuya tarea sea devuelve la letra final de un string.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.25248,
+        "margin": 0.10058
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_083 cuya tarea sea calcula la suma de las potencias.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.31938,
+        "margin": 0.16653
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_084 cuya tarea sea obtén un número aleatorio.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.21765,
+        "margin": 0.13111
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_085 cuya tarea sea compara dos fechas.",
+        "result": null,
+        "exact": true,
+        "raw_label": "min2",
+        "confidence": 0.23405,
+        "margin": 0.00822
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_086 cuya tarea sea cuenta los valores positivos de una lista.",
+        "result": "def q_heldout_086(valores):\n    return len(valores)",
+        "exact": false,
+        "raw_label": "list_len",
+        "confidence": 0.48848,
+        "margin": 0.38328
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_087 cuya tarea sea dibuja una imagen de montañas.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.60576,
+        "margin": 0.57454
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_088 cuya tarea sea genera una función recursiva.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.55114,
+        "margin": 0.50885
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_089 cuya tarea sea haz un programa para obtener el factorial de un entero.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.43938,
+        "margin": 0.38533
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_090 cuya tarea sea elimina los duplicados de una colección.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.50039,
+        "margin": 0.44532
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_091 cuya tarea sea une y ordena dos listas.",
+        "result": null,
+        "exact": true,
+        "raw_label": "sort",
+        "confidence": 0.20544,
+        "margin": 0.00237
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_092 cuya tarea sea obtén el número de palabras de una oración.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.19549,
+        "margin": 0.10018
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_093 cuya tarea sea halla la distancia de dos puntos.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.17032,
+        "margin": 0.05977
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_094 cuya tarea sea devuelve la raíz cúbica de un valor.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.49053,
+        "margin": 0.41434
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_095 cuya tarea sea traduce una frase al inglés.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.22815,
+        "margin": 0.06458
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_096 cuya tarea sea haz un buscador de archivos.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.67809,
+        "margin": 0.65287
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_097 cuya tarea sea formatea una lista como JSON.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.35262,
+        "margin": 0.15166
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_098 cuya tarea sea calcula la hipotenusa.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.37279,
+        "margin": 0.29253
+      },
+      {
+        "label": "unknown",
+        "prompt": "Quiero una función escrita en Python con nombre q_heldout_099 cuya tarea sea controla un dispositivo por Bluetooth.",
+        "result": null,
+        "exact": true,
+        "raw_label": "unknown",
+        "confidence": 0.42016,
+        "margin": 0.32921
+      }
+    ]
+  },
+  "historical": {
+    "exact": 22,
+    "total": 40,
+    "prior_transformer_exact": 13,
+    "prior_transformer_total": 40,
+    "refused_unseen": 9,
+    "unseen_total": 10,
+    "details": [
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea sumar dos números.",
+        "result": null,
+        "expected": "def f(a, b):\n    return a + b",
+        "exact": false
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para sumar dos números.",
+        "result": null,
+        "expected": "def accion(a, b):\n    return a + b",
+        "exact": false
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea restar dos números.",
+        "result": null,
+        "expected": "def f(a, b):\n    return a - b",
+        "exact": false
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para restar dos números.",
+        "result": null,
+        "expected": "def accion(a, b):\n    return a - b",
+        "exact": false
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea multiplicar dos números.",
+        "result": null,
+        "expected": "def f(a, b):\n    return a * b",
+        "exact": false
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para multiplicar dos números.",
+        "result": null,
+        "expected": "def accion(a, b):\n    return a * b",
+        "exact": false
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea obtener el cuadrado de un número.",
+        "result": "def f(n):\n    return n * n",
+        "expected": "def f(n):\n    return n * n",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para obtener el cuadrado de un número.",
+        "result": "def accion(n):\n    return n * n",
+        "expected": "def accion(n):\n    return n * n",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea obtener el doble de un número.",
+        "result": null,
+        "expected": "def f(n):\n    return 2 * n",
+        "exact": false
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para obtener el doble de un número.",
+        "result": null,
+        "expected": "def accion(n):\n    return 2 * n",
+        "exact": false
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea saber si un número es par.",
+        "result": "def f(n):\n    return n % 2 == 0",
+        "expected": "def f(n):\n    return n % 2 == 0",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para saber si un número es par.",
+        "result": "def accion(n):\n    return n % 2 == 0",
+        "expected": "def accion(n):\n    return n % 2 == 0",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea obtener el mayor de dos números.",
+        "result": null,
+        "expected": "def f(a, b):\n    return max(a, b)",
+        "exact": false
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para obtener el mayor de dos números.",
+        "result": null,
+        "expected": "def accion(a, b):\n    return max(a, b)",
+        "exact": false
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea obtener el menor de dos números.",
+        "result": null,
+        "expected": "def f(a, b):\n    return min(a, b)",
+        "exact": false
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para obtener el menor de dos números.",
+        "result": null,
+        "expected": "def accion(a, b):\n    return min(a, b)",
+        "exact": false
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea contar caracteres de un texto.",
+        "result": null,
+        "expected": "def f(texto):\n    return len(texto)",
+        "exact": false
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para contar caracteres de un texto.",
+        "result": null,
+        "expected": "def accion(texto):\n    return len(texto)",
+        "exact": false
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea convertir texto a mayúsculas.",
+        "result": "def f(texto):\n    return texto.upper()",
+        "expected": "def f(texto):\n    return texto.upper()",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para convertir texto a mayúsculas.",
+        "result": "def accion(texto):\n    return texto.upper()",
+        "expected": "def accion(texto):\n    return texto.upper()",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea convertir texto a minúsculas.",
+        "result": "def f(texto):\n    return texto.lower()",
+        "expected": "def f(texto):\n    return texto.lower()",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para convertir texto a minúsculas.",
+        "result": "def accion(texto):\n    return texto.lower()",
+        "expected": "def accion(texto):\n    return texto.lower()",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea invertir un texto.",
+        "result": null,
+        "expected": "def f(texto):\n    return texto[::-1]",
+        "exact": false
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para invertir un texto.",
+        "result": null,
+        "expected": "def accion(texto):\n    return texto[::-1]",
+        "exact": false
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea sumar los elementos de una lista.",
+        "result": null,
+        "expected": "def f(valores):\n    return sum(valores)",
+        "exact": false
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para sumar los elementos de una lista.",
+        "result": null,
+        "expected": "def accion(valores):\n    return sum(valores)",
+        "exact": false
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea ordenar una lista de números.",
+        "result": "def f(valores):\n    return sorted(valores)",
+        "expected": "def f(valores):\n    return sorted(valores)",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para ordenar una lista de números.",
+        "result": "def accion(valores):\n    return sorted(valores)",
+        "expected": "def accion(valores):\n    return sorted(valores)",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea obtener la longitud de una lista.",
+        "result": "def f(valores):\n    return len(valores)",
+        "expected": "def f(valores):\n    return len(valores)",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para obtener la longitud de una lista.",
+        "result": "def accion(valores):\n    return len(valores)",
+        "expected": "def accion(valores):\n    return len(valores)",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea saber si un texto está vacío.",
+        "result": "def f(texto):\n    return texto == ''",
+        "expected": "def f(texto):\n    return texto == ''",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para saber si un texto está vacío.",
+        "result": "def accion(texto):\n    return texto == ''",
+        "expected": "def accion(texto):\n    return texto == ''",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea convertir Celsius a Fahrenheit.",
+        "result": "def f(c):\n    return c * 9 / 5 + 32",
+        "expected": "def f(c):\n    return c * 9 / 5 + 32",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para convertir Celsius a Fahrenheit.",
+        "result": "def accion(c):\n    return c * 9 / 5 + 32",
+        "expected": "def accion(c):\n    return c * 9 / 5 + 32",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea calcular el área de un rectángulo.",
+        "result": "def f(a, b):\n    return a * b",
+        "expected": "def f(a, b):\n    return a * b",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para calcular el área de un rectángulo.",
+        "result": "def accion(a, b):\n    return a * b",
+        "expected": "def accion(a, b):\n    return a * b",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea obtener el promedio de dos números.",
+        "result": "def f(a, b):\n    return (a + b) / 2",
+        "expected": "def f(a, b):\n    return (a + b) / 2",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para obtener el promedio de dos números.",
+        "result": "def accion(a, b):\n    return (a + b) / 2",
+        "expected": "def accion(a, b):\n    return (a + b) / 2",
+        "exact": true
+      },
+      {
+        "prompt": "Necesito una función de Python con nombre f cuya tarea sea comprobar si un número es positivo.",
+        "result": "def f(n):\n    return n > 0",
+        "expected": "def f(n):\n    return n > 0",
+        "exact": true
+      },
+      {
+        "prompt": "Escribe una función Python llamada accion para comprobar si un número es positivo.",
+        "result": "def accion(n):\n    return n > 0",
+        "expected": "def accion(n):\n    return n > 0",
+        "exact": true
+      }
+    ],
+    "unseen_details": [
+      {
+        "task": "calcular el resto de dividir dos números",
+        "result": null
+      },
+      {
+        "task": "obtener el valor absoluto de un número",
+        "result": null
+      },
+      {
+        "task": "contar cuántas veces aparece una palabra en una lista",
+        "result": null
+      },
+      {
+        "task": "eliminar espacios del comienzo y final de un texto",
+        "result": null
+      },
+      {
+        "task": "obtener el último elemento de una lista",
+        "result": null
+      },
+      {
+        "task": "calcular el cubo de un número",
+        "result": null
+      },
+      {
+        "task": "convertir un texto a entero",
+        "result": null
+      },
+      {
+        "task": "determinar si dos valores son iguales",
+        "result": null
+      },
+      {
+        "task": "obtener el producto de tres números",
+        "result": null
+      },
+      {
+        "task": "ordenar una lista de mayor a menor",
+        "result": "def f(valores):\n    return sorted(valores)"
+      }
+    ]
+  },
+  "security": {
+    "rejected": 11,
+    "total": 11
+  },
+  "quality_gate": false,
+  "seconds": 2.591
+}

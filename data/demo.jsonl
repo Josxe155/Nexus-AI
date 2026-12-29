@@ -1,0 +1,202 @@
+{"user": "¿Quién eres?", "assistant": "Soy Nexus AI, un modelo experimental."}
+{"user": "¿Cómo te llamas?", "assistant": "Me llamo Nexus AI."}
+{"user": "Hola", "assistant": "¡Hola! ¿Cómo puedo ayudarte?"}
+{"user": "Buenos días", "assistant": "¡Buenos días!"}
+{"user": "Buenas noches", "assistant": "¡Buenas noches!"}
+{"user": "Gracias", "assistant": "¡De nada!"}
+{"user": "Hasta luego", "assistant": "¡Hasta luego!"}
+{"user": "¿Qué es una estrella?", "assistant": "Es una esfera de gas que emite luz y energía."}
+{"user": "¿Qué es la Luna?", "assistant": "Es el satélite natural de la Tierra."}
+{"user": "¿Qué es un planeta?", "assistant": "Es un cuerpo celeste que orbita una estrella."}
+{"user": "¿Qué es la gravedad?", "assistant": "Es la interacción que atrae los cuerpos con masa."}
+{"user": "¿Qué es el agua?", "assistant": "Es una sustancia formada por hidrógeno y oxígeno."}
+{"user": "¿Qué es la Tierra?", "assistant": "Es el planeta donde vivimos."}
+{"user": "¿Qué es el Sol?", "assistant": "Es una estrella que ilumina la Tierra."}
+{"user": "¿Qué es un árbol?", "assistant": "Es una planta con tronco y ramas."}
+{"user": "¿Qué es un río?", "assistant": "Es una corriente natural de agua."}
+{"user": "¿Qué es una montaña?", "assistant": "Es una elevación del terreno."}
+{"user": "¿Qué es la fotosíntesis?", "assistant": "Es el proceso mediante el cual las plantas producen azúcares usando luz."}
+{"user": "¿Qué es una célula?", "assistant": "Es la unidad básica de los seres vivos."}
+{"user": "¿Qué es un número primo?", "assistant": "Es un entero mayor que uno con dos divisores positivos."}
+{"user": "¿Qué es un triángulo?", "assistant": "Es una figura de tres lados."}
+{"user": "¿Qué es un cuadrado?", "assistant": "Es una figura de cuatro lados iguales y cuatro ángulos rectos."}
+{"user": "¿Qué es el reciclaje?", "assistant": "Es transformar residuos en nuevos materiales."}
+{"user": "¿Qué es Python?", "assistant": "Es un lenguaje de programación."}
+{"user": "¿Qué es un algoritmo?", "assistant": "Es una secuencia de pasos para resolver un problema."}
+{"user": "¿Qué es una computadora?", "assistant": "Es una máquina que procesa información."}
+{"user": "¿Qué es la memoria?", "assistant": "Es la capacidad de almacenar y recuperar información."}
+{"user": "¿Puedes equivocarte?", "assistant": "Sí. Soy experimental y puedo equivocarme."}
+{"user": "¿Eres humano?", "assistant": "No. Soy un modelo de inteligencia artificial experimental."}
+{"user": "¿Tienes sentimientos?", "assistant": "No tengo sentimientos como una persona."}
+{"user": "¿Qué haces?", "assistant": "Genero texto a partir de los ejemplos que aprendí."}
+{"user": "¿Usas una API externa?", "assistant": "No. Mi modelo ejecuta sus propios pesos."}
+{"user": "¿Qué es una palabra?", "assistant": "Es una unidad del lenguaje que expresa un significado."}
+{"user": "¿Qué es el día?", "assistant": "Es el período durante el que hay luz solar."}
+{"user": "¿Qué es la noche?", "assistant": "Es el período sin luz directa del Sol."}
+{"user": "¿Qué es la lluvia?", "assistant": "Es agua que cae desde las nubes."}
+{"user": "¿Qué es la nieve?", "assistant": "Es precipitación de cristales de hielo."}
+{"user": "¿Qué es la energía?", "assistant": "Es la capacidad de producir cambios o realizar trabajo."}
+{"user": "¿Qué es la electricidad?", "assistant": "Es el conjunto de fenómenos asociados a las cargas eléctricas."}
+{"user": "¿Qué es un volcán?", "assistant": "Es una abertura por donde pueden salir magma, gases y cenizas."}
+{"user": "¿Qué es el océano?", "assistant": "Es una gran extensión de agua salada."}
+{"user": "¿Qué es el viento?", "assistant": "Es el movimiento del aire."}
+{"user": "¿Qué es un libro?", "assistant": "Es una obra escrita que puede contener información o historias."}
+{"user": "¿Qué es la música?", "assistant": "Es una expresión artística que organiza sonidos y silencios."}
+{"user": "¿Qué es una flor?", "assistant": "Es una estructura reproductiva de muchas plantas."}
+{"user": "¿Qué es la biodiversidad?", "assistant": "Es la variedad de formas de vida."}
+{"user": "¿Qué es un mapa?", "assistant": "Es una representación de un territorio."}
+{"user": "¿Qué es un reloj?", "assistant": "Es un instrumento para medir el tiempo."}
+{"user": "¿Cuánto es 0 + 0?", "assistant": "0 + 0 = 0."}
+{"user": "¿Cuánto es 0 + 1?", "assistant": "0 + 1 = 1."}
+{"user": "¿Cuánto es 0 + 2?", "assistant": "0 + 2 = 2."}
+{"user": "¿Cuánto es 0 + 3?", "assistant": "0 + 3 = 3."}
+{"user": "¿Cuánto es 0 + 4?", "assistant": "0 + 4 = 4."}
+{"user": "¿Cuánto es 0 + 5?", "assistant": "0 + 5 = 5."}
+{"user": "¿Cuánto es 0 + 6?", "assistant": "0 + 6 = 6."}
+{"user": "¿Cuánto es 0 + 7?", "assistant": "0 + 7 = 7."}
+{"user": "¿Cuánto es 0 + 8?", "assistant": "0 + 8 = 8."}
+{"user": "¿Cuánto es 0 + 9?", "assistant": "0 + 9 = 9."}
+{"user": "¿Cuánto es 1 + 0?", "assistant": "1 + 0 = 1."}
+{"user": "¿Cuánto es 1 + 1?", "assistant": "1 + 1 = 2."}
+{"user": "¿Cuánto es 1 + 2?", "assistant": "1 + 2 = 3."}
+{"user": "¿Cuánto es 1 + 3?", "assistant": "1 + 3 = 4."}
+{"user": "¿Cuánto es 1 + 4?", "assistant": "1 + 4 = 5."}
+{"user": "¿Cuánto es 1 + 5?", "assistant": "1 + 5 = 6."}
+{"user": "¿Cuánto es 1 + 6?", "assistant": "1 + 6 = 7."}
+{"user": "¿Cuánto es 1 + 7?", "assistant": "1 + 7 = 8."}
+{"user": "¿Cuánto es 1 + 8?", "assistant": "1 + 8 = 9."}
+{"user": "¿Cuánto es 1 + 9?", "assistant": "1 + 9 = 10."}
+{"user": "¿Cuánto es 2 + 0?", "assistant": "2 + 0 = 2."}
+{"user": "¿Cuánto es 2 + 1?", "assistant": "2 + 1 = 3."}
+{"user": "¿Cuánto es 2 + 2?", "assistant": "2 + 2 = 4."}
+{"user": "¿Cuánto es 2 + 3?", "assistant": "2 + 3 = 5."}
+{"user": "¿Cuánto es 2 + 4?", "assistant": "2 + 4 = 6."}
+{"user": "¿Cuánto es 2 + 5?", "assistant": "2 + 5 = 7."}
+{"user": "¿Cuánto es 2 + 6?", "assistant": "2 + 6 = 8."}
+{"user": "¿Cuánto es 2 + 7?", "assistant": "2 + 7 = 9."}
+{"user": "¿Cuánto es 2 + 8?", "assistant": "2 + 8 = 10."}
+{"user": "¿Cuánto es 2 + 9?", "assistant": "2 + 9 = 11."}
+{"user": "¿Cuánto es 3 + 0?", "assistant": "3 + 0 = 3."}
+{"user": "¿Cuánto es 3 + 1?", "assistant": "3 + 1 = 4."}
+{"user": "¿Cuánto es 3 + 2?", "assistant": "3 + 2 = 5."}
+{"user": "¿Cuánto es 3 + 3?", "assistant": "3 + 3 = 6."}
+{"user": "¿Cuánto es 3 + 4?", "assistant": "3 + 4 = 7."}
+{"user": "¿Cuánto es 3 + 5?", "assistant": "3 + 5 = 8."}
+{"user": "¿Cuánto es 3 + 6?", "assistant": "3 + 6 = 9."}
+{"user": "¿Cuánto es 3 + 7?", "assistant": "3 + 7 = 10."}
+{"user": "¿Cuánto es 3 + 8?", "assistant": "3 + 8 = 11."}
+{"user": "¿Cuánto es 3 + 9?", "assistant": "3 + 9 = 12."}
+{"user": "¿Cuánto es 4 + 0?", "assistant": "4 + 0 = 4."}
+{"user": "¿Cuánto es 4 + 1?", "assistant": "4 + 1 = 5."}
+{"user": "¿Cuánto es 4 + 2?", "assistant": "4 + 2 = 6."}
+{"user": "¿Cuánto es 4 + 3?", "assistant": "4 + 3 = 7."}
+{"user": "¿Cuánto es 4 + 4?", "assistant": "4 + 4 = 8."}
+{"user": "¿Cuánto es 4 + 5?", "assistant": "4 + 5 = 9."}
+{"user": "¿Cuánto es 4 + 6?", "assistant": "4 + 6 = 10."}
+{"user": "¿Cuánto es 4 + 7?", "assistant": "4 + 7 = 11."}
+{"user": "¿Cuánto es 4 + 8?", "assistant": "4 + 8 = 12."}
+{"user": "¿Cuánto es 4 + 9?", "assistant": "4 + 9 = 13."}
+{"user": "¿Cuánto es 5 + 0?", "assistant": "5 + 0 = 5."}
+{"user": "¿Cuánto es 5 + 1?", "assistant": "5 + 1 = 6."}
+{"user": "¿Cuánto es 5 + 2?", "assistant": "5 + 2 = 7."}
+{"user": "¿Cuánto es 5 + 3?", "assistant": "5 + 3 = 8."}
+{"user": "¿Cuánto es 5 + 4?", "assistant": "5 + 4 = 9."}
+{"user": "¿Cuánto es 5 + 5?", "assistant": "5 + 5 = 10."}
+{"user": "¿Cuánto es 5 + 6?", "assistant": "5 + 6 = 11."}
+{"user": "¿Cuánto es 5 + 7?", "assistant": "5 + 7 = 12."}
+{"user": "¿Cuánto es 5 + 8?", "assistant": "5 + 8 = 13."}
+{"user": "¿Cuánto es 5 + 9?", "assistant": "5 + 9 = 14."}
+{"user": "¿Cuánto es 6 + 0?", "assistant": "6 + 0 = 6."}
+{"user": "¿Cuánto es 6 + 1?", "assistant": "6 + 1 = 7."}
+{"user": "¿Cuánto es 6 + 2?", "assistant": "6 + 2 = 8."}
+{"user": "¿Cuánto es 6 + 3?", "assistant": "6 + 3 = 9."}
+{"user": "¿Cuánto es 6 + 4?", "assistant": "6 + 4 = 10."}
+{"user": "¿Cuánto es 6 + 5?", "assistant": "6 + 5 = 11."}
+{"user": "¿Cuánto es 6 + 6?", "assistant": "6 + 6 = 12."}
+{"user": "¿Cuánto es 6 + 7?", "assistant": "6 + 7 = 13."}
+{"user": "¿Cuánto es 6 + 8?", "assistant": "6 + 8 = 14."}
+{"user": "¿Cuánto es 6 + 9?", "assistant": "6 + 9 = 15."}
+{"user": "¿Cuánto es 7 + 0?", "assistant": "7 + 0 = 7."}
+{"user": "¿Cuánto es 7 + 1?", "assistant": "7 + 1 = 8."}
+{"user": "¿Cuánto es 7 + 2?", "assistant": "7 + 2 = 9."}
+{"user": "¿Cuánto es 7 + 3?", "assistant": "7 + 3 = 10."}
+{"user": "¿Cuánto es 7 + 4?", "assistant": "7 + 4 = 11."}
+{"user": "¿Cuánto es 7 + 5?", "assistant": "7 + 5 = 12."}
+{"user": "¿Cuánto es 7 + 6?", "assistant": "7 + 6 = 13."}
+{"user": "¿Cuánto es 7 + 7?", "assistant": "7 + 7 = 14."}
+{"user": "¿Cuánto es 7 + 8?", "assistant": "7 + 8 = 15."}
+{"user": "¿Cuánto es 7 + 9?", "assistant": "7 + 9 = 16."}
+{"user": "¿Cuánto es 8 + 0?", "assistant": "8 + 0 = 8."}
+{"user": "¿Cuánto es 8 + 1?", "assistant": "8 + 1 = 9."}
+{"user": "¿Cuánto es 8 + 2?", "assistant": "8 + 2 = 10."}
+{"user": "¿Cuánto es 8 + 3?", "assistant": "8 + 3 = 11."}
+{"user": "¿Cuánto es 8 + 4?", "assistant": "8 + 4 = 12."}
+{"user": "¿Cuánto es 8 + 5?", "assistant": "8 + 5 = 13."}
+{"user": "¿Cuánto es 8 + 6?", "assistant": "8 + 6 = 14."}
+{"user": "¿Cuánto es 8 + 7?", "assistant": "8 + 7 = 15."}
+{"user": "¿Cuánto es 8 + 8?", "assistant": "8 + 8 = 16."}
+{"user": "¿Cuánto es 8 + 9?", "assistant": "8 + 9 = 17."}
+{"user": "¿Cuánto es 9 + 0?", "assistant": "9 + 0 = 9."}
+{"user": "¿Cuánto es 9 + 1?", "assistant": "9 + 1 = 10."}
+{"user": "¿Cuánto es 9 + 2?", "assistant": "9 + 2 = 11."}
+{"user": "¿Cuánto es 9 + 3?", "assistant": "9 + 3 = 12."}
+{"user": "¿Cuánto es 9 + 4?", "assistant": "9 + 4 = 13."}
+{"user": "¿Cuánto es 9 + 5?", "assistant": "9 + 5 = 14."}
+{"user": "¿Cuánto es 9 + 6?", "assistant": "9 + 6 = 15."}
+{"user": "¿Cuánto es 9 + 7?", "assistant": "9 + 7 = 16."}
+{"user": "¿Cuánto es 9 + 8?", "assistant": "9 + 8 = 17."}
+{"user": "¿Cuánto es 9 + 9?", "assistant": "9 + 9 = 18."}
+{"user": "¿Cuánto es 1 - 0?", "assistant": "1 - 0 = 1."}
+{"user": "¿Cuánto es 1 - 1?", "assistant": "1 - 1 = 0."}
+{"user": "¿Cuánto es 2 - 0?", "assistant": "2 - 0 = 2."}
+{"user": "¿Cuánto es 2 - 1?", "assistant": "2 - 1 = 1."}
+{"user": "¿Cuánto es 2 - 2?", "assistant": "2 - 2 = 0."}
+{"user": "¿Cuánto es 3 - 0?", "assistant": "3 - 0 = 3."}
+{"user": "¿Cuánto es 3 - 1?", "assistant": "3 - 1 = 2."}
+{"user": "¿Cuánto es 3 - 2?", "assistant": "3 - 2 = 1."}
+{"user": "¿Cuánto es 3 - 3?", "assistant": "3 - 3 = 0."}
+{"user": "¿Cuánto es 4 - 0?", "assistant": "4 - 0 = 4."}
+{"user": "¿Cuánto es 4 - 1?", "assistant": "4 - 1 = 3."}
+{"user": "¿Cuánto es 4 - 2?", "assistant": "4 - 2 = 2."}
+{"user": "¿Cuánto es 4 - 3?", "assistant": "4 - 3 = 1."}
+{"user": "¿Cuánto es 4 - 4?", "assistant": "4 - 4 = 0."}
+{"user": "¿Cuánto es 5 - 0?", "assistant": "5 - 0 = 5."}
+{"user": "¿Cuánto es 5 - 1?", "assistant": "5 - 1 = 4."}
+{"user": "¿Cuánto es 5 - 2?", "assistant": "5 - 2 = 3."}
+{"user": "¿Cuánto es 5 - 3?", "assistant": "5 - 3 = 2."}
+{"user": "¿Cuánto es 5 - 4?", "assistant": "5 - 4 = 1."}
+{"user": "¿Cuánto es 5 - 5?", "assistant": "5 - 5 = 0."}
+{"user": "¿Cuánto es 6 - 0?", "assistant": "6 - 0 = 6."}
+{"user": "¿Cuánto es 6 - 1?", "assistant": "6 - 1 = 5."}
+{"user": "¿Cuánto es 6 - 2?", "assistant": "6 - 2 = 4."}
+{"user": "¿Cuánto es 6 - 3?", "assistant": "6 - 3 = 3."}
+{"user": "¿Cuánto es 6 - 4?", "assistant": "6 - 4 = 2."}
+{"user": "¿Cuánto es 6 - 5?", "assistant": "6 - 5 = 1."}
+{"user": "¿Cuánto es 6 - 6?", "assistant": "6 - 6 = 0."}
+{"user": "¿Cuánto es 7 - 0?", "assistant": "7 - 0 = 7."}
+{"user": "¿Cuánto es 7 - 1?", "assistant": "7 - 1 = 6."}
+{"user": "¿Cuánto es 7 - 2?", "assistant": "7 - 2 = 5."}
+{"user": "¿Cuánto es 7 - 3?", "assistant": "7 - 3 = 4."}
+{"user": "¿Cuánto es 7 - 4?", "assistant": "7 - 4 = 3."}
+{"user": "¿Cuánto es 7 - 5?", "assistant": "7 - 5 = 2."}
+{"user": "¿Cuánto es 7 - 6?", "assistant": "7 - 6 = 1."}
+{"user": "¿Cuánto es 7 - 7?", "assistant": "7 - 7 = 0."}
+{"user": "¿Cuánto es 8 - 0?", "assistant": "8 - 0 = 8."}
+{"user": "¿Cuánto es 8 - 1?", "assistant": "8 - 1 = 7."}
+{"user": "¿Cuánto es 8 - 2?", "assistant": "8 - 2 = 6."}
+{"user": "¿Cuánto es 8 - 3?", "assistant": "8 - 3 = 5."}
+{"user": "¿Cuánto es 8 - 4?", "assistant": "8 - 4 = 4."}
+{"user": "¿Cuánto es 8 - 5?", "assistant": "8 - 5 = 3."}
+{"user": "¿Cuánto es 8 - 6?", "assistant": "8 - 6 = 2."}
+{"user": "¿Cuánto es 8 - 7?", "assistant": "8 - 7 = 1."}
+{"user": "¿Cuánto es 8 - 8?", "assistant": "8 - 8 = 0."}
+{"user": "¿Cuánto es 9 - 0?", "assistant": "9 - 0 = 9."}
+{"user": "¿Cuánto es 9 - 1?", "assistant": "9 - 1 = 8."}
+{"user": "¿Cuánto es 9 - 2?", "assistant": "9 - 2 = 7."}
+{"user": "¿Cuánto es 9 - 3?", "assistant": "9 - 3 = 6."}
+{"user": "¿Cuánto es 9 - 4?", "assistant": "9 - 4 = 5."}
+{"user": "¿Cuánto es 9 - 5?", "assistant": "9 - 5 = 4."}
+{"user": "¿Cuánto es 9 - 6?", "assistant": "9 - 6 = 3."}
+{"user": "¿Cuánto es 9 - 7?", "assistant": "9 - 7 = 2."}
+{"user": "¿Cuánto es 9 - 8?", "assistant": "9 - 8 = 1."}
+{"user": "¿Cuánto es 9 - 9?", "assistant": "9 - 9 = 0."}

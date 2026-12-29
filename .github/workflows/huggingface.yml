@@ -1,0 +1,22 @@
+name: Publicar Nexus AI en Hugging Face
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-ai-space
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'huggingface_hub>=1,<3'
+      - name: Publicar código y checkpoint experimental
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python publish_space.py

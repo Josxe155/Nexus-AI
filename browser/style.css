@@ -86,3 +86,53 @@ main{padding:0 19px}
 dialog:has(.account-form){max-height:calc(100dvh - 24px);width:min(430px,calc(100% - 24px));padding:19px;border-radius:23px}
 dialog:has(.account-form) h2{margin-bottom:12px}
 @media(max-height:600px){dialog:has(.account-form){padding:14px}#dialog-content .account-form{max-height:calc(100dvh - 120px)}}
+
+/* Screens inspired by the reference: grouped rows, real settings, Nexus palette. */
+.nexus-screen{padding:0;width:min(620px,calc(100vw - 32px));max-width:none;height:min(850px,calc(100dvh - 32px));max-height:none;border:1px solid #617b9a55;border-radius:28px;background:radial-gradient(ellipse at 0 0,#173752 0,transparent 55%),radial-gradient(ellipse at 100% 0,#482235 0,transparent 60%),#0b1725;color:#f4f7ff;overflow:hidden}
+.nexus-screen::backdrop{background:#030912c8;backdrop-filter:blur(4px)}
+.screen-shell{height:100%;min-height:0;display:flex;flex-direction:column}
+.screen-bar{flex:none;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #7894b21c}
+.screen-bar h2{font-size:clamp(17px,4.4vw,22px);font-weight:650;margin:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.screen-circle{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#203449;border:1px solid #86a2c435}
+.screen-circle svg,.screen-row svg,.settings-search svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.screen-body{flex:1;min-height:0;overflow:auto;padding:20px;overscroll-behavior:contain;scrollbar-width:thin}
+.settings-menu,.screen-stack{display:grid;gap:19px}
+.screen-card{border:1px solid #738da833;border-radius:24px;overflow:hidden;background:#24364aeb;display:flex;flex-direction:column}
+.screen-card>.screen-input,.screen-card>.screen-range{margin:12px 16px;width:calc(100% - 32px)}
+.screen-row{display:flex;align-items:center;gap:14px;text-align:left;min-height:60px;padding:14px 17px;border-bottom:1px solid #91a9c52a;width:100%;color:#f3f7ff}
+.screen-row:last-child{border-bottom:0}.screen-row:hover:is(button){background:#35506c}
+.row-label{display:grid;gap:4px;flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px;line-height:1.3}
+.row-label small{font-size:13px;color:#b1c2d7;line-height:1.4}
+.screen-chevron{font-size:27px;color:#b9ccde;line-height:1}
+.settings-search{display:flex;gap:10px;align-items:center;padding:0 16px;margin:10px 20px max(13px,env(safe-area-inset-bottom));background:#283a4e;border:1px solid #91a9c53a;border-radius:27px;height:52px;flex:none}
+.settings-search .screen-input{background:none;border:0;padding:0;min-height:40px;outline:none}
+.screen-input{padding:13px 14px;width:100%;min-width:0;min-height:52px;color:#f4f7ff;background:#101e2d;border:1px solid #7b9abd60;border-radius:13px;font:inherit}
+.screen-input::placeholder{color:#a1b3c9}.screen-input:focus{border-color:#69a8f4;outline:1px solid #69a8f4}
+.screen-switch{width:21px;height:21px;accent-color:#5a99f0;flex:none}
+.screen-range{width:100%;accent-color:#6cb0fc}
+.screen-button,.screen-outline,.screen-primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:30px;padding:12px 18px;font-weight:650;font-size:15px;line-height:1.3}
+.screen-button,.screen-outline{border:1px solid #809ebc70;background:#1e3144}
+.screen-primary{background:linear-gradient(115deg,#166edb,#c12f52);border:1px solid #91b1e23a;color:#fff}
+.screen-copy{margin:0!important;color:#b9c9df!important;font-size:14px;line-height:1.55!important;overflow-wrap:anywhere}
+.auth-welcome{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:22px;text-align:center}
+.auth-brand{flex:1;min-height:220px;display:grid;align-content:center;justify-items:center;gap:20px}
+.auth-brand img{width:105px;max-width:30vw;filter:drop-shadow(0 12px 26px #0005)}
+.auth-brand h1{margin:0;font-size:44px;letter-spacing:-.04em}
+.auth-welcome-actions{display:grid;gap:12px;width:100%;max-width:460px;margin:auto auto 12px}
+.auth-methods{max-width:460px;margin:auto;gap:12px}
+.auth-logo{width:78px;margin:10px auto 5px}.auth-heading{text-align:center;font-size:clamp(23px,5.8vw,30px);line-height:1.25;margin:4px 0 8px}
+.auth-methods>.screen-copy{text-align:center}
+.screen-divider{display:flex;gap:12px;align-items:center;color:#a4b9d2;justify-content:center}
+.screen-divider:before,.screen-divider:after{content:"";height:1px;flex:1;background:#738da84d}
+.policy-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}.link-button{font-size:12px;text-decoration:underline;color:#c1d8fa}
+.profile-hero{text-align:center;display:grid;justify-items:center;gap:12px;padding:5px 0 12px}
+.profile-avatar{width:92px;height:92px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#1a6cc8,#b52548);font-size:40px;font-weight:700;border:1px solid #b2c7dc4a}.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-hero h3{font-size:22px;margin:0;overflow-wrap:anywhere}.profile-hero .screen-outline{width:auto;min-height:40px;padding:9px 20px}
+.notification-symbol{display:grid;place-items:center;border:1px solid #789acb50;border-radius:50%;width:80px;height:80px;margin:12px auto;background:#233c56;font-size:42px;color:#cce0fe}
+html[data-motion=no] *{scroll-behavior:auto}
+html[data-motion=no] *{animation:none!important;transition:none!important}
+html[data-text-size=small] .bubble{font-size:13px}html[data-text-size=large] .bubble{font-size:18px}
+@media(max-width:600px){.nexus-screen{margin:0;inset:0;width:100vw;height:100dvh;border:0;border-radius:0}.screen-bar{padding:12px 15px max(12px,0px);padding-top:max(12px,env(safe-area-inset-top))}.screen-body{padding:16px 14px}.settings-search{margin-inline:14px}.screen-row{padding:14px 15px;min-height:59px}.screen-card{border-radius:21px}.auth-brand{min-height:220px}.nexus-screen .screen-bar h2{font-size:20px}.screen-stack{gap:15px}}
+@media(max-width:350px){.screen-bar{grid-template-columns:42px minmax(0,1fr) 42px}.screen-circle{width:42px;height:42px}.screen-row{gap:10px;padding-inline:12px}.screen-body{padding-inline:12px}.row-label{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.nexus-screen *, .screen-button{animation:none!important;transition:none!important}}
+.notification-symbol svg{width:42px;height:42px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}

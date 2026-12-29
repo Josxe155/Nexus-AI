@@ -1,11 +1,13 @@
+import {setupSettings,preferences,setScope,notifyComplete} from "./settings.mjs?v=11";
 import {calculate} from "./tools.mjs";
 const $=id=>document.getElementById(id),form=$("composer"),prompt=$("prompt"),send=$("send"),stop=$("stop"),chat=$("chat"),messages=$("messages"),welcome=$("welcome"),status=$("status");
 const STORAGE="nexus-ai-chats-v2",MAX_CHATS=35,MAX_TURNS=80,MAX_CONTEXT_TURNS=12;
 const icon=(name)=>{const map={copy:"⧉",edit:"✎",retry:"↻",like:"♡",dislike:"−",share:"⇧"};return map[name]||"·"};
+let storageKey=STORAGE;
 let chats=[],currentId=null,ready=false,busy=false,active=null,requestId=0,worker,editing=null,readVoice=false;
-try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");if(Array.isArray(saved.chats)){chats=saved.chats.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.turns)).slice(0,MAX_CHATS);currentId=chats.some(c=>c.id===saved.currentId)?saved.currentId:null;for(const c of chats)for(const t of c.turns)if(t.status==="pending")t.status="empty";}}catch{}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(Array.isArray(saved.chats)){chats=saved.chats.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.turns)).slice(0,MAX_CHATS);currentId=chats.some(c=>c.id===saved.currentId)?saved.currentId:null;for(const c of chats)for(const t of c.turns)if(t.status==="pending")t.status="empty";}}catch{}
 function current(){return chats.find(c=>c.id===currentId)||null;}
-function persist(){try{localStorage.setItem(STORAGE,JSON.stringify({chats:chats.slice(0,MAX_CHATS),currentId}));}catch{}}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify({chats:chats.slice(0,MAX_CHATS),currentId}));}catch{}}
 function updateStatus(text){status.textContent=text;}
 function setBusy(v){busy=v;send.hidden=v||!prompt.value.trim();stop.hidden=!v;$("mic").hidden=v||!!prompt.value.trim();send.disabled=!ready||!prompt.value.trim();document.querySelectorAll("[data-prompt]").forEach(b=>b.disabled=!ready||busy);document.querySelectorAll("[data-id-action]").forEach(b=>b.disabled=busy);}
 function scroll(){chat.scrollTop=chat.scrollHeight;}
@@ -64,7 +66,7 @@ function init(){
   if(data.type==="token"){renderMarkup(active.bubble,data.value);scroll();}
   if(data.type==="done"){
    const c=chats.find(x=>x.id===active.chatId),t=c?.turns[active.index];
-   if(t){t.assistant=data.answer||"";t.status=data.answer?"done":data.stopped?"stopped":"empty";if(data.error)t.status="empty";persist();if(t.assistant)speak(t.assistant);}
+   if(t){t.assistant=data.answer||"";t.status=data.answer?"done":data.stopped?"stopped":"empty";if(data.error)t.status="empty";persist();if(t.assistant){speak(t.assistant);void notifyComplete();}}
    active=null;setBusy(false);render();
   }
  };
@@ -73,7 +75,7 @@ function init(){
 function generate(index,sample=false){
  const c=current(),t=c?.turns[index];if(!c||!t||!ready||busy)return;
  const local=calculate(t.user);if(local){t.assistant=local.answer;t.tool=local.tool;t.status="done";persist();render();speak(local.answer);return;}delete t.tool;
- const prior=c.turns.slice(Math.max(0,index-MAX_CONTEXT_TURNS),index).filter(t=>t.assistant).flatMap(t=>[{role:"user",content:t.user},{role:"assistant",content:t.assistant}]);
+ const prior=preferences().context?c.turns.slice(Math.max(0,index-MAX_CONTEXT_TURNS),index).filter(t=>t.assistant).flatMap(t=>[{role:"user",content:t.user},{role:"assistant",content:t.assistant}]):[];
  t.assistant="";t.status="pending";persist();render();const {bubble}=addMessage("assistant","…",t,index,true);active={bubble,id:++requestId,chatId:c.id,index};setBusy(true);scroll();worker.postMessage({type:"ask",id:active.id,message:t.user,history:prior,sample});
 }
 function ask(value){
@@ -105,7 +107,7 @@ document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>ask(b.datase
 
 function sayNotice(title,text){const p=document.createElement("p");p.textContent=text;dialog(title,p,"Cerrar",()=>true);}
 function localVoice(){return window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith("es"))||null;}
-function speak(text){if(!readVoice||!localVoice()||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(text);u.voice=localVoice();u.lang=u.voice.lang;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}
+function speak(text){if(!readVoice||!localVoice()||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(text);u.voice=localVoice();u.lang=u.voice.lang;u.rate=preferences().voiceRate;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}
 $("voice").onclick=()=>{if(readVoice){readVoice=false;window.speechSynthesis?.cancel();$("voice").setAttribute("aria-pressed","false");return;}if(!localVoice()){sayNotice("Lectura en voz alta","Este dispositivo no tiene una voz local en español disponible.");return;}readVoice=true;$("voice").setAttribute("aria-pressed","true");const last=current()?.turns.at(-1)?.assistant;if(last)speak(last);};
 $("mic").onclick=async()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||typeof R.available!=="function"){sayNotice("Dictado","El reconocimiento de voz local no está disponible en este navegador.");return;}try{if(await R.available({langs:["es-ES"],processLocally:true})!=="available"){sayNotice("Dictado","La voz local en español aún no está disponible en este dispositivo.");return;}const r=new R();r.lang="es-ES";r.processLocally=true;r.onresult=e=>{prompt.value=(prompt.value+" "+e.results[0][0].transcript).trim();resize();};r.onerror=()=>sayNotice("Dictado","No fue posible escuchar el mensaje.");r.start();}catch{sayNotice("Dictado","No fue posible iniciar el reconocimiento local.");}};
 function showTools(){
@@ -117,46 +119,29 @@ $("nav-home").onclick=newChat;$("side-home").onclick=newChat;
 $("nav-chats").onclick=()=>openMenu(true);$("side-chats").onclick=()=>{$("search-wrap").hidden=false;$("search-chats").focus();};
 $("search-toggle").onclick=()=>{$("search-wrap").hidden=!$("search-wrap").hidden;if(!$("search-wrap").hidden)$("search-chats").focus();else{$("search-chats").value="";renderList();}};
 $("nav-more").onclick=()=>$("about").click();$("side-more").onclick=()=>$("about").click();
-// Optional cloud tools, activated only on Firebase Hosting, never on HF.
-if(/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)){
- $("account").hidden=false;
- $("account").onclick=async()=>{
-  openMenu(false);if(busy){sayNotice("Cuenta","Espera a que termine la respuesta antes de administrar el historial.");return;}
-  const box=document.createElement("div"),info=document.createElement("p");
-  box.className="tool-list account-form";info.textContent="Conectando con tu cuenta…";box.append(info);
-  dialog("Cuenta Nexus",box,"Cerrar",()=>true);$("dialog-cancel").hidden=true;
-  try{
-   const api=await import("./cloud.mjs?v=10"),c=await api.connect();
-   const user=c.a.currentUser;
-   info.textContent=user?("Sesión: "+(user.displayName||user.email||"Google")):"Inicia sesión con Google. Tus chats no se subirán automáticamente.";
-   const action=(label,fn)=>{const b=document.createElement("button");b.textContent=label;if(label.startsWith("Continuar con "))b.classList.add("provider-button");if(label==="Iniciar sesión")b.classList.add("account-primary");b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){info.textContent=e.code==="auth/account-exists-with-different-credential"?"Ya existe una cuenta con ese correo. Inicia sesión con el proveedor original y vincula el nuevo desde tu cuenta.":e.message;}finally{b.disabled=false;}};box.append(b);};
-   if(!user){
-    info.textContent="Accede a tu cuenta de Nexus AI. El historial se guarda en tu dispositivo hasta que decidas sincronizarlo.";
-    const reconnect=async()=>{$("dialog").close();$("account").click();};
-    action("Continuar con Google",async()=>{await api.login("google");await reconnect();});
-    action("Continuar con GitHub",async()=>{await api.login("github");await reconnect();});
-    action("Continuar con Facebook",async()=>{await api.login("facebook");await reconnect();});
-    const divider=document.createElement("p");divider.className="auth-divider";divider.textContent="o utiliza tu correo";box.append(divider);
-    const email=document.createElement("input");email.type="email";email.autocomplete="email";email.placeholder="Correo electrónico";email.setAttribute("aria-label","Correo electrónico");email.required=true;
-    const pass=document.createElement("input");pass.type="password";pass.autocomplete="current-password";pass.placeholder="Contraseña";pass.setAttribute("aria-label","Contraseña");pass.required=true;pass.minLength=6;
-    box.append(email,pass);
-    const values=()=>{if(!email.reportValidity()||!pass.reportValidity())throw Error("Completa el correo y la contraseña.");return [email.value.trim(),pass.value];};
-    action("Iniciar sesión",async()=>{try{await api.emailLogin(...values());await reconnect();}catch(e){if(e.code)throw Error("No se pudo iniciar sesión. Comprueba tus datos.");throw e;}finally{pass.value="";}});
-    action("Crear cuenta",async()=>{if(!window.confirm("¿Crear una cuenta Nexus AI con este correo?"))return;try{await api.emailLogin(...values(),true);await reconnect();}finally{pass.value="";}});
-    action("Restablecer contraseña",async()=>{if(!email.reportValidity())return;try{await api.resetPassword(email.value.trim());}catch(e){if(e.code!=="auth/user-not-found")throw e;}info.textContent="Si existe una cuenta con este correo, recibirás las instrucciones de recuperación.";});
-    const phone=document.createElement("p");phone.className="auth-unavailable";phone.textContent="Teléfono: los SMS requieren un plan con facturación. No disponible en el plan gratuito.";box.append(phone);
-    return;
-   }
-   if(user.email&&!user.emailVerified){action("Enviar verificación de correo",async()=>{await api.resendVerification();info.textContent="Revisa tu correo para verificar tu cuenta.";});}
-   const linked=new Set(user.providerData.map(p=>p.providerId));
-   if(!linked.has("google.com"))action("Vincular Google",async()=>{await api.linkProvider("google");$("dialog").close();$("account").click();});
-   if(!linked.has("github.com"))action("Vincular GitHub",async()=>{await api.linkProvider("github");$("dialog").close();$("account").click();});
-   if(!linked.has("facebook.com"))action("Vincular Facebook",async()=>{await api.linkProvider("facebook");$("dialog").close();$("account").click();});
-   action("Guardar copia privada en Firestore",async()=>{if(!window.confirm("¿Guardar el historial de este navegador en tu cuenta de Google? Se reemplazará la copia anterior."))return;await api.saveHistory({chats,currentId});info.textContent="Copia privada guardada.";});
-   action("Restaurar historial de la cuenta",async()=>{if(!window.confirm("¿Reemplazar el historial local por el guardado en tu cuenta?"))return;const value=await api.loadHistory();if(!value){info.textContent="Todavía no hay una copia guardada.";return;}chats=value.chats;currentId=value.currentId;persist();render();info.textContent="Historial restaurado.";});
-   action("Eliminar copia de la nube",async()=>{if(!window.confirm("¿Eliminar permanentemente el historial guardado en Firestore? La copia local se conserva."))return;await api.eraseHistory();info.textContent="Copia de la nube eliminada.";});
-   action("Cerrar sesión",async()=>{await api.logout();$("dialog").close();});
-  }catch(e){info.textContent="No se pudo conectar: "+e.message;}
- };
+
+// Keep guest and account histories separate; changing accounts never uploads or
+// merges a different person's history.
+function changeScope(uid){
+ const next=uid?STORAGE+":"+uid:STORAGE;if(next===storageKey)return;
+ if(busy){const t=current()?.turns[active?.index];if(t?.status==="pending")t.status="stopped";worker.terminate();ready=false;active=null;setBusy(false);init();}
+ persist();storageKey=next;chats=[];currentId=null;
+ try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(Array.isArray(saved.chats)){chats=saved.chats.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.turns)).slice(0,MAX_CHATS);currentId=chats.some(c=>c.id===saved.currentId)?saved.currentId:null;for(const c of chats)for(const t of c.turns)if(t.status==="pending")t.status="empty";}}catch{}
+ closeEdit();prompt.value="";resize();setScope(uid);render();
+ try{if(uid)localStorage.setItem("nexus-auth-used","1");else localStorage.removeItem("nexus-auth-used");}catch{}
 }
+const hosted=/\.(web\.app|firebaseapp\.com)$/.test(location.hostname);
+const ui=setupSettings({hosted,closeMenu:()=>openMenu(false),getHistory:()=>({chats,currentId}),
+ changeScope,visit:()=>{try{localStorage.setItem("nexus-visited","1");}catch{}},
+ restoreHistory:v=>{if(busy)return;chats=v.chats;currentId=v.currentId;persist();render();},
+ clearHistory:()=>{if(busy)return;chats=[];currentId=null;persist();render();},
+ isBusy:()=>busy,voiceAvailable:()=>!!localVoice(),toggleVoice:()=>$("voice").click(),
+ openTools:showTools,notice:t=>sayNotice("Nexus AI",t)});
+$("about").onclick=()=>ui.settings();$("model-info").onclick=()=>ui.settings();
+$("nav-more").onclick=()=>ui.settings();$("side-more").onclick=()=>ui.settings();
+$("account").hidden=false;$("account").onclick=()=>{if(!busy)ui.account();};
 render();setBusy(false);init();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+try{
+ if(hosted&&localStorage.getItem("nexus-auth-used"))void ui.syncUser();
+ else if(hosted&&!localStorage.getItem("nexus-visited")&&!chats.length)ui.welcome();
+}catch{}

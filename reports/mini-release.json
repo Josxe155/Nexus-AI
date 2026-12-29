@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0-experimental",
+  "model": {
+    "format": 2,
+    "architecture": {
+      "vocab": 758,
+      "context": 96,
+      "width": 64,
+      "heads": 4,
+      "layers": 3,
+      "dropout": 0.0
+    },
+    "training": {
+      "version": "0.1.0-experimental",
+      "experimental": true,
+      "random_initialization": true,
+      "parameters": 203968,
+      "steps": 1800,
+      "trained_tokens": 146895,
+      "train_records": 419,
+      "validation_records": 46,
+      "validation_loss": 1.5183681845664978,
+      "initial_validation_loss": 6.584493160247803,
+      "seen_anchor_exact": 9,
+      "seen_anchor_total": 9,
+      "corpus": "original questions, deterministic arithmetic and conversational examples"
+    },
+    "tokenizer_sha256": "0cb0042e9be01ee4087f233c10abb9068288a7ee993e8bbaaf6c0ffd89f1358c"
+  },
+  "seen_exact": 9,
+  "seen_total": 9,
+  "heldout_exact": 35,
+  "heldout_total": 46,
+  "limitation": "Solo preguntas breves similares a ejemplos. Exactitud por coincidencia textual, no medida general; respuestas incorrectas posibles."
+}

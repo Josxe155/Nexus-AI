@@ -1,0 +1,56 @@
+[
+  {
+    "prompt": "Gracias",
+    "expected": "¡De nada!",
+    "response": "¡De nada!",
+    "exact_seen": true
+  },
+  {
+    "prompt": "Hola",
+    "expected": "¡Hola! ¿Cómo puedo ayudarte?",
+    "response": "¡Hola! ¿Cómo puedo ayudarte?",
+    "exact_seen": true
+  },
+  {
+    "prompt": "¿Cuál es la capital de Ecuador?",
+    "expected": "La capital de Ecuador es Quito.",
+    "response": "La capital de Ecuador es Quito.",
+    "exact_seen": true
+  },
+  {
+    "prompt": "¿Cuánto es 2 + 3?",
+    "expected": "2 + 3 = 5.",
+    "response": "2 + 3 = 5.",
+    "exact_seen": true
+  },
+  {
+    "prompt": "¿Cómo estás?",
+    "expected": "Estoy listo para conversar y practicar.",
+    "response": "Estoy listo para conversar y practicar.",
+    "exact_seen": true
+  },
+  {
+    "prompt": "¿Cómo te llamas?",
+    "expected": "Me llamo Nexus AI.",
+    "response": "Me llamo Nexus AI.",
+    "exact_seen": true
+  },
+  {
+    "prompt": "¿Quién eres?",
+    "expected": "Soy Nexus AI, un modelo experimental entrenado desde cero.",
+    "response": "Soy Nexus AI, un modelo experimental entrenado desde cero.",
+    "exact_seen": true
+  },
+  {
+    "prompt": "¿Qué es Python?",
+    "expected": "Python es un lenguaje de programación.",
+    "response": "Python es un lenguaje de programación.",
+    "exact_seen": true
+  },
+  {
+    "prompt": "¿Qué es la Luna?",
+    "expected": "Es el satélite natural de la Tierra.",
+    "response": "Es el satélite natural de la Tierra.",
+    "exact_seen": true
+  }
+]

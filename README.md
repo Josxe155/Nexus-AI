@@ -12,6 +12,8 @@ pinned: false
 
 # Nexus AI
 
+**Primera edición experimental 0.1.0**: modelo compacto entrenado desde cero solo en CPU, orientado a saludos, identidad, ejercicios básicos y preguntas muy sencillas. No es un asistente general. Los resultados de preguntas vistas y no vistas se documentan por separado; la investigación v2 continúa.
+
 Prototipo experimental de un modelo de lenguaje propio, en español, con arquitectura Transformer autoregresiva, pesos inicializados aleatoriamente y entrenamiento real en Python/PyTorch. No llama a APIs de proveedores de IA. La interfaz usa Gradio.
 
 ## Estado
@@ -52,4 +54,13 @@ python app.py
 
 Para más cómputo utiliza [el cuaderno para Kaggle/Colab](notebooks/nexus-ai-gpu.ipynb). Los entornos gratuitos tienen cuotas y disponibilidad variable. No se usan Spaces ZeroGPU como trabajo continuo de entrenamiento. Mantener los archivos del corpus y sus manifiestos fuera del repositorio público; guardar los checkpoints y atribuciones autorizados antes de desconectarse. El piloto no es un asistente de propósito general y no debe publicarse como definitivo.
 
-El Space principal solo debe activarse tras aprobar la evaluación y la revisión humana; los prototipos se guardan en la rama `prototype-research`. La interfaz acepta pesos v2 (*models/nexus-v2/selected*) y v1 mediante `NEXUS_MODEL_DIR`. El proceso manual de publicación comprueba la evidencia de evaluación para la rama principal.
+Las versiones de propósito general solo se activan tras aprobar la evaluación y revisión humana; la versión inicial 0.1 experimental fue autorizada expresamente como demostración limitada. Los prototipos de investigación v2 se guardan en `prototype-research`. La interfaz acepta pesos v2 (*models/nexus-v2/selected*) y v1 mediante `NEXUS_MODEL_DIR`. El proceso manual distingue la edición inicial limitada de una versión de propósito general.
+
+## Reproducir el primer modelo público
+
+```bash
+python train_mini.py --steps 1800
+python app.py
+```
+
+La primera edición tiene pesos propios y un tokenizador BPE entrenado sobre ejemplos originales. El criterio de publicar como experimento no equivale a aprobar la puerta de calidad de v2. Los checkpoints definitivos siguen sujetos a la evaluación general.

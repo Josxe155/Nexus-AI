@@ -8,7 +8,7 @@ from nexus_ai.model import load_model,prompt_ids,decode as decode_v1
 from nexus_ai.lm import restore,conversation,decode as decode_v2
 
 ROOT=Path(__file__).resolve().parent
-MODEL_DIR=Path(os.getenv("NEXUS_MODEL_DIR",str(ROOT/"models/nexus-v2/selected")))
+MODEL_DIR=Path(os.getenv("NEXUS_MODEL_DIR",str(ROOT/"models/nexus-mini")))
 torch.set_num_threads(min(4,os.cpu_count() or 1))
 model=None
 tokenizer=None
@@ -18,7 +18,7 @@ model_lock=threading.Lock()
 def status():
     if not (MODEL_DIR/"model.safetensors").is_file():
         return "⚠️ Modelo pendiente de entrenamiento y validación. No hay respuestas simuladas."
-    return "Nexus AI experimental: modelo entrenado desde cero. Puede producir respuestas incorrectas o incoherentes."
+    return "**Versión 0.1 experimental** · Modelo compacto entrenado desde cero en CPU. Prueba saludos y preguntas sencillas; aún no tiene conocimiento general y puede responder mal."
 
 def reply(message,history):
     global model,tokenizer,version
@@ -47,6 +47,6 @@ def reply(message,history):
             return "La ventana de contexto es pequeña. Prueba una pregunta más breve."
     return result or "El modelo aún no generó una respuesta. Necesita más entrenamiento."
 
-demo=gr.ChatInterface(fn=reply,title="Nexus AI",description=status(),analytics_enabled=False,examples=["¿Qué es una estrella?","¿Quién eres?","¿Cuánto es 2 + 3?"],cache_examples=False)
+demo=gr.ChatInterface(fn=reply,title="Nexus AI",description=status(),analytics_enabled=False,examples=["Hola","¿Quién eres?","¿Cuánto es 2 + 3?","¿Cuál es la capital de Ecuador?"],examples_label="Prueba Nexus AI",submit_btn="Enviar",stop_btn="Detener",cache_examples=False)
 if __name__=="__main__":
     demo.queue(default_concurrency_limit=1,max_size=16).launch(server_name="0.0.0.0",server_port=int(os.getenv("PORT","7860")))

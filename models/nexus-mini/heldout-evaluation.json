@@ -1,0 +1,278 @@
+[
+  {
+    "prompt": "¿Qué es la Tierra?",
+    "expected": "Es el planeta donde vivimos.",
+    "response": "Es una esfera de gas que emite luz y energía.",
+    "exact": false
+  },
+  {
+    "prompt": "¿Qué es el reciclaje?",
+    "expected": "Es transformar residuos en nuevos materiales.",
+    "response": "Es un cuerpo celeste que orbita una aberar uno con dos divisores positivos.",
+    "exact": false
+  },
+  {
+    "prompt": "¿Qué es un libro?",
+    "expected": "Es una obra escrita que puede contener información o historias.",
+    "response": "Es agua que de pasos 9.",
+    "exact": false
+  },
+  {
+    "prompt": "¿Qué es un reloj?",
+    "expected": "Es un instrumento para medir el tiempo.",
+    "response": "Es una estrella que orbita una estrella.",
+    "exact": false
+  },
+  {
+    "prompt": "¿Cuánto es 2 + 2?",
+    "expected": "2 + 2 = 4.",
+    "response": "2 + 2 = 4.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 2 + 6?",
+    "expected": "2 + 6 = 8.",
+    "response": "2 + 6 = 8.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 4 + 0?",
+    "expected": "4 + 0 = 4.",
+    "response": "4 + 0 = 4.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 4 + 2?",
+    "expected": "4 + 2 = 6.",
+    "response": "4 + 2 = 6.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 4 + 7?",
+    "expected": "4 + 7 = 11.",
+    "response": "4 + 7 = 11.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 5 + 0?",
+    "expected": "5 + 0 = 5.",
+    "response": "5 + 0 = 5.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 5 + 1?",
+    "expected": "5 + 1 = 6.",
+    "response": "5 + 1 = 6.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 6 + 0?",
+    "expected": "6 + 0 = 6.",
+    "response": "6 + 0 = 6.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 6 + 2?",
+    "expected": "6 + 2 = 8.",
+    "response": "6 + 2 = 8.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 6 + 9?",
+    "expected": "6 + 9 = 15.",
+    "response": "6 + 9 = 15.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 7 + 1?",
+    "expected": "7 + 1 = 8.",
+    "response": "7 + 1 = 8.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 7 + 3?",
+    "expected": "7 + 3 = 10.",
+    "response": "7 + 3 = 10.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 7 + 7?",
+    "expected": "7 + 7 = 14.",
+    "response": "7 + 7 = 14.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 8 + 3?",
+    "expected": "8 + 3 = 11.",
+    "response": "8 + 3 = 11.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 5 - 1?",
+    "expected": "5 - 1 = 4.",
+    "response": "5 - 1 = 4.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 5 - 5?",
+    "expected": "5 - 5 = 0.",
+    "response": "5 - 5 = 0.",
+    "exact": true
+  },
+  {
+    "prompt": "Como te llamas",
+    "expected": "Me llamo Nexus AI.",
+    "response": "Me llamo Nexus AI.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Siempre dices la verdad?",
+    "expected": "Puedo equivocarme. Soy un modelo experimental.",
+    "response": "Es un modelo de inteligencia artificial.",
+    "exact": false
+  },
+  {
+    "prompt": "Define la Luna",
+    "expected": "Es el satélite natural de la Tierra.",
+    "response": "La gravedad atrae los cuerpos con masa.",
+    "exact": false
+  },
+  {
+    "prompt": "Dime qué es la Luna",
+    "expected": "Es el satélite natural de la Tierra.",
+    "response": "Es el satélite natural de la Tierra.",
+    "exact": true
+  },
+  {
+    "prompt": "Capital de Ecuador",
+    "expected": "La capital de Ecuador es Quito.",
+    "response": "La capital de Ecuador es Quito.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 0 más 1?",
+    "expected": "El resultado es 1.",
+    "response": "El resultado es 1.",
+    "exact": true
+  },
+  {
+    "prompt": "0 + 2",
+    "expected": "2",
+    "response": "2",
+    "exact": true
+  },
+  {
+    "prompt": "0 + 9",
+    "expected": "9",
+    "response": "9",
+    "exact": true
+  },
+  {
+    "prompt": "1 + 4",
+    "expected": "5",
+    "response": "4",
+    "exact": false
+  },
+  {
+    "prompt": "¿Cuánto es 1 más 6?",
+    "expected": "El resultado es 7.",
+    "response": "El resultado es 7.",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 1 más 7?",
+    "expected": "El resultado es 8.",
+    "response": "El resultado es 8.",
+    "exact": true
+  },
+  {
+    "prompt": "2 + 2",
+    "expected": "4",
+    "response": "4",
+    "exact": true
+  },
+  {
+    "prompt": "2 + 9",
+    "expected": "11",
+    "response": "11",
+    "exact": true
+  },
+  {
+    "prompt": "4 + 1",
+    "expected": "5",
+    "response": "7",
+    "exact": false
+  },
+  {
+    "prompt": "¿Cuánto es 4 más 1?",
+    "expected": "El resultado es 5.",
+    "response": "El resultado es 5.",
+    "exact": true
+  },
+  {
+    "prompt": "4 + 2",
+    "expected": "6",
+    "response": "6",
+    "exact": true
+  },
+  {
+    "prompt": "4 + 8",
+    "expected": "12",
+    "response": "12",
+    "exact": true
+  },
+  {
+    "prompt": "5 + 1",
+    "expected": "6",
+    "response": "6",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 5 más 7?",
+    "expected": "El resultado es 12.",
+    "response": "El resultado es 12.",
+    "exact": true
+  },
+  {
+    "prompt": "5 + 9",
+    "expected": "14",
+    "response": "13",
+    "exact": false
+  },
+  {
+    "prompt": "6 + 1",
+    "expected": "7",
+    "response": "10",
+    "exact": false
+  },
+  {
+    "prompt": "¿Cuánto es 6 más 5?",
+    "expected": "El resultado es 11.",
+    "response": "El resultado es 11.",
+    "exact": true
+  },
+  {
+    "prompt": "7 + 1",
+    "expected": "8",
+    "response": "8",
+    "exact": true
+  },
+  {
+    "prompt": "7 + 2",
+    "expected": "9",
+    "response": "9",
+    "exact": true
+  },
+  {
+    "prompt": "¿Cuánto es 9 más 6?",
+    "expected": "El resultado es 15.",
+    "response": "El resultado es 15.",
+    "exact": true
+  },
+  {
+    "prompt": "9 + 8",
+    "expected": "17",
+    "response": "16",
+    "exact": false
+  }
+]

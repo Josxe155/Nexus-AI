@@ -38,3 +38,18 @@ JSONL: cada línea contiene `{"user":"pregunta","assistant":"respuesta"}`. Usar 
 Crear un Space Gradio si la cuenta ofrece cómputo gratuito, sin contratar almacenamiento. Subir `app.py`, `nexus_ai/`, `requirements.txt`, README y el checkpoint de prueba `models/nexus-demo/{config.json,model.safetensors}`. Los pesos se pueden versionar por separado en un repositorio de modelos. La interfaz avisa cuando no hay checkpoint y no simula respuestas. Producción con cuotas y acceso controlado; no usar el prototipo como servicio crítico.
 
 Para publicar desde GitHub, crear exclusivamente el secreto de Actions `HF_TOKEN` con permiso de escritura al Space `Josue155/Nexus-AI` y ejecutar manualmente el workflow «Publicar Nexus AI en Hugging Face». No guardar el token en archivos ni compartirlo por chat.
+
+## Segunda arquitectura: Nexus AI v2
+
+Nexus AI v2 añade un tokenizador byte-BPE entrenado desde cero, Transformer causal ampliado, preentrenamiento con documentos públicos en español y ajuste de instrucciones sobre conversaciones licenciadas. Todos los pesos son propios, no se llama a un modelo existente. Consulta [DATA_SOURCES.md](DATA_SOURCES.md) y `reports/` para procedencia y resultados.
+
+```bash
+python prepare_corpus.py --wiki 500 --chat 800
+python train_lm.py --context 192 --width 128 --layers 4 --vocab 4096 --pretrain-steps 600 --sft-steps 250 --batch 6 --device cpu
+python evaluate_lm.py --model models/nexus-v2/selected
+python app.py
+```
+
+Para más cómputo utiliza [el cuaderno para Kaggle/Colab](notebooks/nexus-ai-gpu.ipynb). Los entornos gratuitos tienen cuotas y disponibilidad variable. No se usan Spaces ZeroGPU como trabajo continuo de entrenamiento. Mantener los archivos del corpus y sus manifiestos fuera del repositorio público; guardar los checkpoints y atribuciones autorizados antes de desconectarse. El piloto no es un asistente de propósito general y no debe publicarse como definitivo.
+
+El Space principal solo debe activarse tras aprobar la evaluación y la revisión humana; los prototipos se guardan en la rama `prototype-research`. La interfaz acepta pesos v2 (*models/nexus-v2/selected*) y v1 mediante `NEXUS_MODEL_DIR`. El proceso manual de publicación comprueba la evidencia de evaluación para la rama principal.

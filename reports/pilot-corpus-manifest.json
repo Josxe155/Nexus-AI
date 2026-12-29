@@ -1,0 +1,12 @@
+{
+  "seed": 2026,
+  "wiki_source": "https://huggingface.co/datasets/wikimedia/wikipedia",
+  "wiki_license": "CC BY-SA 3.0 / GFDL según artículo",
+  "wiki_config": "20231101.es",
+  "chat_source": "https://huggingface.co/datasets/bertin-project/oasst2_es_instruct_hf",
+  "chat_original": "https://huggingface.co/datasets/OpenAssistant/oasst2",
+  "chat_license": "Apache-2.0",
+  "filter": "research-only, no guarantee",
+  "wiki_documents": 438,
+  "chat_pairs": 184
+}

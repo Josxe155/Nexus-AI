@@ -4,3 +4,7 @@ __pycache__/
 .env
 *.tmp
 .gradio/
+
+data/corpus/
+.hf-cache/
+models/*/optimizer.pt

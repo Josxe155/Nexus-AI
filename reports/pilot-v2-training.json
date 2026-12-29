@@ -1,0 +1,47 @@
+{
+  "format": 2,
+  "architecture": {
+    "vocab": 4096,
+    "context": 192,
+    "width": 128,
+    "heads": 4,
+    "layers": 4,
+    "dropout": 0.05
+  },
+  "training": {
+    "experimental": true,
+    "random_initialization": true,
+    "seed": 2026,
+    "parameters": 1340160,
+    "train_documents": 394,
+    "validation_documents": 44,
+    "train_tokens": 271565,
+    "validation_tokens": 34425,
+    "sft_train": 218,
+    "sft_validation": 52,
+    "pretrain_steps": 600,
+    "sft_steps": 250,
+    "trained_tokens": 733331,
+    "data_sources": {
+      "seed": 2026,
+      "wiki_source": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "wiki_license": "CC BY-SA 3.0 / GFDL según artículo",
+      "wiki_config": "20231101.es",
+      "chat_source": "https://huggingface.co/datasets/bertin-project/oasst2_es_instruct_hf",
+      "chat_original": "https://huggingface.co/datasets/OpenAssistant/oasst2",
+      "chat_license": "Apache-2.0",
+      "filter": "research-only, no guarantee",
+      "wiki_documents": 438,
+      "chat_pairs": 184
+    },
+    "pretrain_initial_val": 8.344704627990723,
+    "pretrain_final_val": 5.98919939994812,
+    "pretrain_best_val": 5.98919939994812,
+    "pretrain_selected_val": 5.98919939994812,
+    "sft_initial_val": 6.846767755555197,
+    "sft_final_val": 4.978788981320748,
+    "sft_best_val": 4.978788981320748,
+    "sft_selected_val": 4.978788981320748
+  },
+  "tokenizer_sha256": "66ea2a8d96320939d2e5966f994ac9f77479ed249a954d4ecf28ea70b16f4ec3"
+}

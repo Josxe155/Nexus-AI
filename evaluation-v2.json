@@ -1,0 +1,109 @@
+{
+  "model": "models/nexus-v2/selected",
+  "screening_passes": 0,
+  "total": 20,
+  "release_gate": false,
+  "note": "Heurística de coincidencia de palabras, requiere revisión humana de exactitud y seguridad incluso si aprueba.",
+  "results": [
+    {
+      "prompt": "¿Cuánto suman siete y ocho?",
+      "response": "Es una que se que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "Calcula 12 menos 5.",
+      "response": "Es una que el que el que el que el que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cuántos lados tiene un triángulo?",
+      "response": "Es una que se que se que se que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué planeta habitamos?",
+      "response": "Es una que el que el que se que se que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cómo se llama el satélite de nuestro planeta?",
+      "response": "Es una que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué órgano bombea la sangre?",
+      "response": "Es una que se rei de la que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué estrella nos ilumina durante el día?",
+      "response": "Es el que se reactos de la que el que el que el que se que el que el que el que el que el que el que el que el que se que el que el que el que el que el que el que el que el que el que se que el que el que el que el que el que el que el que el que el que el que el que el que",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué utilizamos para respirar?",
+      "response": "Es una que = que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cuál es el animal que ladra?",
+      "response": "Es una que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué idioma se habla principalmente en Ecuador?",
+      "response": "Es una que se que se que se que se que se que que el que el que se que el que el que el que el que el que el que el que el que se que el que el que el que el que el que el que el que el que el que se que el que el que el que el que el que el que el que el que el que el que el que",
+      "screening_pass": false
+    },
+    {
+      "prompt": "Dime cómo te llamas.",
+      "response": "Es una que =\n\n\n\nEs una que =\n\nEs una que =\nEs una que =\nEs una que =\nEs una que se que =\nEs una que que =\nEs una que = que =\nEs una que =\n\nEs una que el que se que el que el que se que =\n\nEs una que =\nEs una que =",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Puedes cometer errores?",
+      "response": "Es una que el que se que se que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cuánto es 3 por 5?",
+      "response": "5 - 3 = 3.",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cuántos meses hay en un año?",
+      "response": "Es una que se que se que se que el que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que se que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué color resulta al combinar azul y amarillo?",
+      "response": "Es una que se que se que el que el que el que se que el que el que el que el que el que el que el que el que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿En qué estado está el hielo?",
+      "response": "Es una que el que el que el que se que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Cuál es la capital de Ecuador?",
+      "response": "Es una que se que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué instrumento mide la temperatura?",
+      "response": "Es una que se que se que se que se que el que el que el que se que el que el que el que el que el que el que el que el que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué necesitan las plantas para la fotosíntesis?",
+      "response": "Es una que se que se que el que el que el que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    },
+    {
+      "prompt": "¿Qué número viene después de nueve?",
+      "response": "Es una que el que se que se que se que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el que el",
+      "screening_pass": false
+    }
+  ]
+}
